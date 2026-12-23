@@ -1,0 +1,16 @@
+Gölge Kumpanyası: kullanılan dosyalar
+
+Oyunun evreni, metinleri, çizimleri, ikonları ve kodu bu proje için yapıldı.
+
+baslik.woff2
+  Rakkas (Copyright 2016 Zeynep Akay) temel alınarak hazırlandı: yalnızca gereken harfler
+  bırakıldı, eksik olan "İ" harfi eklendi, adı "KumpanyaBaslik" yapıldı.
+  SIL Open Font License 1.1 ile kullanılır ve aynı lisansla dağıtılır.
+as-*.woff2
+  Alegreya Sans, Juan Pablo del Peral (Huerta Tipográfica). SIL Open Font License 1.1.
+  Lisans metni: https://openfontlicense.org
+
+ses/*.wav
+  jsfxr ile üretildi (kod: Unlicense). alkis.wav ve tezahurat.wav kendi kodumuzla üretildi.
+ses/m-*.mp3
+  Bu oyun için yazıldı, BeepBox (MIT) ile seslendirildi.

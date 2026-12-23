@@ -1,0 +1,22 @@
+name: Site erisim denemesi
+on:
+  push:
+    paths: ['.github/workflows/deneme.yml']
+permissions:
+  contents: write
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p /tmp/o; cd /tmp/o
+          for u in https://www.adanaeo.org.tr/robots.txt https://www.adanaeo.org.tr/nobetci-eczaneler; do
+            n=$(echo $u | tr -c 'a-zA-Z0-9\n' _)
+            curl -sSL -m 60 --compressed -A 'AdanaNobetciEczane/1.0 (kisisel uygulama)' -o $n.txt -w "$u %{http_code} %{size_download} %{time_total}\n" "$u" >> durum.txt 2>&1 || true
+          done
+          cat durum.txt
+      - run: |
+          git checkout --orphan deneme-sonuc && git rm -rfq . && cp /tmp/o/* . && git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm sonuc && git push -f origin deneme-sonuc

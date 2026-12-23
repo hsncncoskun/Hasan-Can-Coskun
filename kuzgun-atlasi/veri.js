@@ -1,0 +1,176 @@
+// Kuzgun Atlası verisi. Koordinatlar bu atlasa özgü şematik düzlemdedir (x sağa, y aşağı).
+// Zaman, bölüm sırasıdır: 1 = 1. sezon 1. bölüm, 73 = 8. sezon 6. bölüm.
+const SEZON=[10,10,10,10,10,10,7,6];
+const bol=(s,b)=>SEZON.slice(0,s-1).reduce((a,x)=>a+x,0)+b;
+
+const KARA=[
+ [[250,-30],[520,-30],[500,60],[480,130],[442,165],[438,205],[452,240],[540,290],[530,335],[470,365],[450,420],[428,465],[435,510],[395,540],[398,590],[440,588],[520,600],[592,650],[580,712],[510,712],[474,726],[500,748],[535,768],[502,784],[488,802],[530,825],[565,850],[562,905],[530,930],[545,960],[572,988],[500,1012],[445,1012],[480,1040],[560,1052],[640,1068],[652,1100],[560,1132],[450,1142],[380,1122],[300,1102],[270,1062],[230,1062],[200,1022],[190,960],[170,900],[200,850],[180,810],[195,740],[250,700],[290,660],[300,610],[330,570],[310,520],[235,500],[230,460],[260,420],[230,370],[225,320],[290,290],[320,240],[325,190],[300,150],[260,90]],
+ [[738,540],[800,528],[850,562],[900,528],[1000,560],[1100,540],[1250,560],[1400,530],[1600,550],[1800,520],[2080,540],[2080,1180],[1960,1190],[1900,1225],[1860,1160],[1780,1150],[1700,1162],[1640,1152],[1560,1120],[1450,1130],[1380,1160],[1300,1172],[1245,1125],[1244,1060],[1252,1000],[1258,950],[1220,948],[1185,1000],[1170,1080],[1160,1150],[1132,1218],[1088,1205],[1080,1130],[1020,1112],[960,1118],[900,1080],[860,1040],[800,1010],[782,960],[770,880],[745,830],[750,790],[735,730],[750,660],[735,600]]
+];
+// Adalar: x, y, yarıçap
+const ADA=[[235,262,17],[212,646,12],[235,672,13],[197,676,11],[566,746,14],[604,858,18],[186,1114,20],[522,212,20],[472,556,9],[690,1062,10],[716,1042,9],[742,1066,9],[738,988,15],[792,1126,15],[1400,1216,16],[862,496,12]];
+
+const BOLGE={ // ad, renk, tohum noktaları, etiket yeri
+ otesi:['Duvar’ın Ötesi','#e6edf0',[[380,90],[300,60],[450,60],[380,170],[520,212]],[400,30]],
+ kuzey:['Kuzey','#b7c9c4',[[350,300],[280,350],[340,420],[440,330],[270,470],[400,480],[345,520],[235,262],[500,310],[385,230]],[360,335]],
+ vadi:['Vadi','#a9b6d3',[[500,650],[560,690],[470,600]],[525,632]],
+ nehir:['Nehir Toprakları','#7fb3a1',[[340,650],[400,690],[330,710],[350,600]],[365,660]],
+ demir:['Demir Adalar','#8d97a0',[[212,646],[235,672],[197,676]],[175,630]],
+ bati:['Batı Toprakları','#e0a78a',[[220,770],[270,740],[230,820]],[245,812]],
+ tac:['Taç Toprakları','#e4cf92',[[460,780],[520,765],[566,746],[430,770]],[425,765]],
+ menzil:['Menzil','#a8c274',[[300,880],[230,920],[260,1000],[370,850],[330,950],[186,1114]],[300,875]],
+ firtina:['Fırtına Toprakları','#8fae8c',[[500,880],[440,920],[540,970],[604,858]],[480,925]],
+ dorne:['Dorne','#e7bd7c',[[400,1060],[320,1060],[500,1090],[600,1090]],[455,1090]],
+ ozgur:['Özgür Şehirler','#cdb5c9',[[780,600],[880,620],[780,800],[1000,680],[850,930],[960,1050],[930,820],[738,988],[792,1126],[862,496]],[870,780]],
+ dothrak:['Dothraki Denizi','#c5cc82',[[1200,700],[1350,700],[1500,650],[1250,840],[1420,800]],[1320,690]],
+ valirya:['Valirya','#a98a86',[[1110,1170],[1120,1080]],[1120,1120]],
+ korfez:['Köle Körfezi','#dfae95',[[1270,970],[1270,1080],[1320,1130],[1200,960],[1400,1216]],[1335,1050]],
+ lhazar:['Lhazar','#b3bd8f',[[1420,900],[1380,960]],[1420,935]],
+ col:['Kızıl Çöl','#d98a6c',[[1530,960],[1500,1080],[1600,900]],[1520,930]],
+ qarth:['Qarth Kıyıları','#ecd3a2',[[1660,1120],[1740,1080]],[1745,1105]],
+ dogu:['Uzak Doğu','#9fa3b0',[[1800,700],[1850,950],[1720,800],[1900,1150]],[1830,800]]
+};
+const DENIZ=[['Dar Deniz',668,640],['Gün Batımı Denizi',105,520],['Titreyen Deniz',1020,440],['Yaz Denizi',980,1262],['Yeşim Denizi',1700,1250],['Isırık Körfezi',500,532]];
+const DAG=[[[290,30],[285,100],[312,160]],[[290,318],[335,335]],[[445,612],[500,628],[520,668]],[[222,742],[290,752],[262,790]],[[300,1035],[360,1010],[430,1030]],[[900,690],[965,635]],[[1600,570],[1650,720],[1610,880]],[[1105,1130],[1125,1195]],[[1355,985],[1350,1080]],[[1850,1080],[1960,1130]]];
+const ORMAN=[[[335,95],[430,105],[410,165]],[[268,372],[312,352]],[[470,845],[515,858]],[[520,955],[552,975]],[[1010,745],[1090,690]],[[300,695],[345,675]],[[430,265],[470,300]]];
+const NEHIR=[[[360,590],[352,625],[385,680],[440,700],[485,722]],[[270,735],[325,705],[385,692],[440,700]],[[300,800],[400,812],[492,796]],[[400,850],[340,890],[285,925],[175,925]],[[370,340],[385,420],[405,490],[445,520]],[[900,690],[930,800],[925,960],[985,1118]],[[1420,850],[1340,900],[1252,952]],[[300,975],[225,1034],[195,1020]]];
+const KRALYOLU=[[540,890],[505,835],[470,790],[420,680],[375,600],[355,530],[348,460],[345,385],[384,280],[384,200]];
+
+// kimlik: [Türkçe ad, özgün ad, x, y, tür, önem, açıklama]
+const YER={
+ karakale:['Kara Kale','Castle Black',384,200,'kale',1,'Gece Nöbetçileri’nin ana üssü. Kralyolu burada biter, Duvar burada geçilir.'],
+ golge:['Gölge Kulesi','Shadow Tower',342,200,'kale',3,'Duvar’ın batı ucundaki nöbet kalesi.'],
+ gecekalesi:['Gece Kalesi','Nightfort',363,200,'harabe',3,'Nöbetçilerin çoktan terk ettiği en eski kale. Altında gizli bir geçit bulunur.'],
+ dogugozcu:['Doğu Gözcüsü','Eastwatch-by-the-Sea',430,200,'kale',2,'Duvar’ın denizle buluştuğu yerdeki kale ve liman.'],
+ craster:['Craster’ın Kalesi','Craster’s Keep',378,150,'yer',3,'Duvar’ın kuzeyinde, devriyelerin gönülsüzce uğradığı tek çatı.'],
+ yumruk:['İlk İnsanların Yumruğu','Fist of the First Men',358,108,'doga',2,'Çevresine hâkim, eski surlarla çevrili tepe.'],
+ donukdag:['Donuk Dişler','Frostfangs',300,90,'doga',3,'Yabanıllar’ın toplandığı sert dağ sırası.'],
+ magara:['Kuzgunun Mağarası','Cave of the Three-Eyed Raven',415,62,'doga',2,'Büyük bir büvet ağacının kökleri altındaki mağara.'],
+ cetinev:['Çetin Ev','Hardhome',474,112,'harabe',2,'Yabanıllar’ın sığındığı kıyı yerleşimi.'],
+ ayiadasi:['Ayı Adası','Bear Island',235,262,'kale',3,'Mormont hanesinin küçük ve yoksul, ama inatçı yurdu.'],
+ sonocak:['Son Ocak','Last Hearth',405,278,'kale',3,'Umber hanesinin kalesi, Duvar’dan önceki son büyük durak.'],
+ karhold:['Karhold','Karhold',502,310,'kale',3,'Kuzey’in doğu ucunda Karstark hanesinin kalesi.'],
+ korkukale:['Korkukale','The Dreadfort',428,350,'kale',2,'Bolton hanesinin kalesi. Stark’larla eski bir husumeti vardır.'],
+ derinorman:['Derinorman Kalesi','Deepwood Motte',262,332,'kale',3,'Glover hanesinin ormanla çevrili ahşap kalesi.'],
+ kisyari:['Kışyarı','Winterfell',345,385,'kale',1,'Stark hanesinin kalesi ve Kuzey’in merkezi. Sıcak su kaynakları surlarını ısıtır.'],
+ torrhen:['Torrhen Meydanı','Torrhen’s Square',292,432,'kale',3,'Tallhart hanesinin göl kıyısındaki kalesi.'],
+ beyazliman:['Beyaz Liman','White Harbor',408,488,'sehir',2,'Kuzey’in tek gerçek şehri ve denize açılan kapısı.'],
+ moat:['Moat Cailin','Moat Cailin',355,530,'harabe',2,'Bataklığın ortasındaki yıkık kuleler. Kuzey’e karadan giren herkes önünden geçer.'],
+ ikizler:['İkizler','The Twins',352,622,'kale',1,'Frey hanesinin nehir üstünde karşılıklı duran iki kalesi. Geçiş ücretlidir.'],
+ nehirova:['Nehirova','Riverrun',325,706,'kale',2,'Tully hanesinin iki nehrin birleştiği yerdeki kalesi.'],
+ fisildayan:['Fısıldayan Orman','Whispering Wood',318,680,'doga',3,'Nehirova’nın kuzeyindeki sık orman.'],
+ kavsak:['Kavşak Hanı','Inn at the Crossroads',420,682,'yer',2,'Kralyolu’nun doğu ve nehir yollarıyla kesiştiği yerdeki han.'],
+ harrenhal:['Harrenhal','Harrenhal',400,722,'harabe',1,'Diyarın en büyük kalesi. Ejderha ateşi kulelerini eritmiştir, uğursuz sayılır.'],
+ kartalyuvasi:['Kartal Yuvası','The Eyrie',482,652,'kale',1,'Arryn hanesinin dağ başındaki, neredeyse erişilmez kalesi.'],
+ kanlikapi:['Kanlı Kapı','Bloody Gate',452,674,'kale',3,'Vadi’ye karadan girişi tutan dar geçit.'],
+ martikasabasi:['Martı Kasabası','Gulltown',568,692,'sehir',3,'Vadi’nin ana limanı.'],
+ pyke:['Pyke','Pyke',235,672,'kale',2,'Greyjoy hanesinin denizin parçaladığı kayalar üstündeki kalesi.'],
+ casterly:['Casterly Kayası','Casterly Rock',204,768,'kale',1,'Lannister hanesinin altın madenleri üstüne oyulmuş kalesi.'],
+ lannisport:['Lannis Limanı','Lannisport',206,792,'sehir',3,'Batı kıyısının büyük ticaret limanı.'],
+ altindis:['Altın Diş','Golden Tooth',275,732,'kale',3,'Batı Toprakları’nın doğu geçidini tutan kale.'],
+ kralsehri:['Kral Şehri','King’s Landing',470,790,'sehir',1,'Yedi Krallık’ın başkenti. Kızıl Kale ve Demir Taht buradadır.'],
+ ejderkayasi:['Ejderha Kayası','Dragonstone',566,746,'kale',1,'Targaryen hanesinin volkanik ada kalesi. Altında ejderha camı yatar.'],
+ karasu:['Karasu Yolu','Blackwater Rush',405,812,'doga',3,'Başkente batıdan inen nehir ve yanındaki ikmal yolu.'],
+ yuksekbahce:['Yüksekbahçe','Highgarden',285,918,'kale',1,'Tyrell hanesinin verimli topraklar ortasındaki kalesi.'],
+ boynuztepe:['Boynuztepe','Horn Hill',305,980,'kale',3,'Tarly hanesinin kalesi, Samwell’in doğduğu yer.'],
+ eskisehir:['Eski Şehir','Oldtown',222,1028,'sehir',1,'Üstatların yetiştiği Hisar’ın bulunduğu, Westeros’un en eski şehri.'],
+ arbor:['Arbor','The Arbor',186,1114,'yer',3,'Şaraplarıyla ünlü ada.'],
+ firtinaburnu:['Fırtına Burnu','Storm’s End',545,890,'kale',1,'Baratheon hanesinin hiçbir fırtınanın yıkamadığı kalesi.'],
+ tarth:['Tarth','Tarth',604,858,'yer',2,'Brienne’in memleketi olan ada. Suları safir rengiyle bilinir.'],
+ yazsalonu:['Yaz Kalesi','Summerhall',440,918,'harabe',3,'Bir yangınla yok olan eski Targaryen sarayı.'],
+ nesekulesi:['Neşe Kulesi','Tower of Joy',405,988,'harabe',2,'Dorne sınırında, Robert’ın İsyanı’nın son çarpışmalarından birinin yeri.'],
+ yildizdusumu:['Yıldızdüşümü','Starfall',312,1078,'kale',3,'Dayne hanesinin kalesi.'],
+ gunesmizragi:['Güneş Mızrağı','Sunspear',632,1086,'kale',1,'Martell hanesinin başkenti.'],
+ subahceleri:['Su Bahçeleri','Water Gardens',600,1104,'yer',2,'Martell’lerin havuzlu yazlık sarayı.'],
+ braavos:['Braavos','Braavos',752,556,'sehir',1,'Kanallar şehri. Demir Banka ve Yüzü Olmayan Adamlar buradadır.'],
+ lorath:['Lorath','Lorath',862,496,'sehir',3,'Soğuk denizdeki küçük ada şehri.'],
+ pentos:['Pentos','Pentos',762,790,'sehir',1,'Dar Deniz kıyısında varlıklı tüccarların yönettiği şehir.'],
+ norvos:['Norvos','Norvos',925,655,'sehir',3,'Büyük çanlarıyla bilinen tepe şehri.'],
+ qohor:['Qohor','Qohor',1030,690,'sehir',3,'Demircileri ve büyük ormanıyla bilinen şehir.'],
+ myr:['Myr','Myr',800,935,'sehir',2,'Cam ustaları ve halılarıyla ünlü şehir.'],
+ tyrosh:['Tyrosh','Tyrosh',738,988,'sehir',3,'Boyalı saçları ve paralı askerleriyle bilinen ada şehri.'],
+ lys:['Lys','Lys',792,1126,'sehir',3,'Ilıman iklimli ada şehri.'],
+ volantis:['Volantis','Volantis',985,1096,'sehir',1,'Özgür Şehirler’in en eskisi ve en büyüğü. Uzun Köprü iki yakasını bağlar.'],
+ chroyane:['Chroyane','Chroyane',925,960,'harabe',3,'Rhoyne üstünde sisler içindeki batık şehir.'],
+ valirya:['Eski Valirya','Old Valyria',1118,1176,'harabe',1,'Kıyamet’le yok olan ejderha efendilerinin başkenti.'],
+ vaesdothrak:['Vaes Dothrak','Vaes Dothrak',1500,640,'sehir',1,'Dothraki’lerin tek şehri. İçinde silah çekmek ve kan dökmek yasaktır.'],
+ cayir:['Büyük Çayır','The Great Grass Sea',1200,720,'doga',3,'Dothraki kabilelerinin at koşturduğu uçsuz bucaksız ot denizi.'],
+ meereen:['Meereen','Meereen',1282,946,'sehir',1,'Köle Körfezi’nin en büyük şehri. Piramitleriyle tanınır.'],
+ yunkai:['Yunkai','Yunkai',1270,1014,'sehir',2,'Sarı surlu şehir, Meereen’in komşusu ve rakibi.'],
+ astapor:['Astapor','Astapor',1264,1082,'sehir',2,'Lekesizler adlı asker kölelerin yetiştirildiği şehir.'],
+ lhazar:['Lhazar','Lhazar',1430,890,'yer',2,'Barışçı çobanların ülkesi.'],
+ kizilcol:['Kızıl Çöl','The Red Waste',1540,1010,'doga',2,'Susuz, geçit vermez kızıl topraklar.'],
+ qarth:['Qarth','Qarth',1662,1134,'sehir',1,'Üç sıra surla çevrili zengin liman şehri.'],
+ asshai:['Asshai','Asshai',1915,1185,'sehir',2,'Bilinen dünyanın doğu ucunda, gölgelerin ve büyücülerin şehri.']
+};
+
+// kimlik: [ad, renk, duraklar]. Durak: [zaman, yer kimliği] ya da ara nokta [zaman, x, y]
+const YOL={
+ daenerys:['Daenerys Targaryen','#d8284b',[[1,'pentos'],[2,960,790],[3,'cayir'],[5,'vaesdothrak'],[7.5,'vaesdothrak'],[8,'lhazar'],[10,'lhazar'],[12,'kizilcol'],[14,'qarth'],[20,'qarth'],[20.6,1450,1190],[21,'astapor'],[24,'astapor'],[27,'yunkai'],[30,'yunkai'],[33,'meereen'],[49,'meereen'],[50,1380,790],[53,'vaesdothrak'],[54,'vaesdothrak'],[58,'meereen'],[60,'meereen'],[60.2,1212,1060],[60.4,1180,1236],[60.6,960,1190],[60.8,700,1110],[60.9,665,900],[61,'ejderkayasi'],[63.5,'ejderkayasi'],[64,'karasu'],[65,'ejderkayasi'],[65.5,640,480],[66,440,100],[66.4,640,480],[66.7,'ejderkayasi'],[67,'kralsehri'],[67.3,640,740],[67.6,600,560],[67.8,'beyazliman'],[68,'kisyari'],[70,'kisyari'],[70.4,'beyazliman'],[70.7,610,580],[71,'ejderkayasi'],[72,'kralsehri'],[73,'kralsehri']],1],
+ jon:['Jon Snow','#22313f',[[1,'kisyari'],[3,'karakale'],[10,'karakale'],[11,'craster'],[14,'yumruk'],[16,318,120],[21,'donukdag'],[26,352,190],[29,395,240],[30,'karakale'],[34,'karakale'],[35,'craster'],[36,'karakale'],[47,'karakale'],[47.5,'dogugozcu'],[48,'cetinev'],[48.6,'dogugozcu'],[49,'karakale'],[54,'karakale'],[57,'ayiadasi'],[59,'kisyari'],[62,'kisyari'],[62.4,'beyazliman'],[62.7,610,580],[63,'ejderkayasi'],[64.6,'ejderkayasi'],[64.8,640,420],[65,'dogugozcu'],[66,440,100],[66.3,'dogugozcu'],[66.6,640,420],[67,'kralsehri'],[67.3,640,740],[67.6,600,560],[67.8,'beyazliman'],[68,'kisyari'],[70,'kisyari'],[70.4,'beyazliman'],[70.7,610,580],[71,'ejderkayasi'],[72,'kralsehri'],[73,'kralsehri'],[73.3,640,560],[73.6,'dogugozcu'],[73.8,'karakale'],[74,385,120]]],
+ arya:['Arya Stark','#7a4fc2',[[1,'kisyari'],[2,'kavsak'],[3,'kralsehri'],[10,'kralsehri'],[13,420,750],[14,'harrenhal'],[17,'harrenhal'],[22,365,705],[25,375,680],[29,'ikizler'],[31,'kavsak'],[38,'kanlikapi'],[40,560,722],[41,660,640],[42,'braavos'],[58,'braavos'],[59,640,590],[60,'ikizler'],[62,'kavsak'],[64,'kisyari'],[70,'kisyari'],[71,'kavsak'],[72,'kralsehri'],[73,'kralsehri'],[74,130,850]]],
+ sansa:['Sansa Stark','#e0742c',[[1,'kisyari'],[2,'kavsak'],[3,'kralsehri'],[32,'kralsehri'],[33,570,790],[34,620,690],[35,'kartalyuvasi'],[41,'kartalyuvasi'],[43,'moat'],[43.5,'kisyari'],[50,'kisyari'],[54,'karakale'],[57,'ayiadasi'],[59,'kisyari'],[72,'kisyari'],[73,'kralsehri'],[74,'kisyari']]],
+ tyrion:['Tyrion Lannister','#b8860b',[[1,'kisyari'],[3,'karakale'],[4,'kisyari'],[4.5,'kavsak'],[5,'kartalyuvasi'],[6,'kartalyuvasi'],[9,390,660],[11,'kralsehri'],[40,'kralsehri'],[40.5,640,790],[41,'pentos'],[42,890,900],[43,'volantis'],[45,'valirya'],[46,1200,1050],[47,'meereen'],[60,'meereen'],[60.2,1212,1060],[60.4,1180,1236],[60.6,960,1190],[60.8,700,1110],[60.9,665,900],[61,'ejderkayasi'],[66.6,'ejderkayasi'],[67,'kralsehri'],[67.3,640,740],[67.6,600,560],[67.8,'beyazliman'],[68,'kisyari'],[70,'kisyari'],[70.4,'beyazliman'],[70.7,610,580],[71,'ejderkayasi'],[72,'kralsehri'],[73,'kralsehri']]],
+ jaime:['Jaime Lannister','#c0982f',[[1,'kisyari'],[2,'kavsak'],[3,'kralsehri'],[7,'altindis'],[9,'fisildayan'],[10,'nehirova'],[18,320,730],[22,360,740],[24,'harrenhal'],[27,'harrenhal'],[30,'kralsehri'],[43,'kralsehri'],[43.5,650,820],[44,665,1000],[46,'subahceleri'],[50,'gunesmizragi'],[50.5,665,900],[51,'kralsehri'],[56,'kralsehri'],[57,'nehirova'],[58,'nehirova'],[60,'ikizler'],[60.6,'kralsehri'],[62,'kralsehri'],[63,'yuksekbahce'],[64,'karasu'],[65,'kralsehri'],[67,'kralsehri'],[68,'kisyari'],[71,'kisyari'],[72,'kralsehri']],1],
+ bran:['Bran Stark','#2f8a5b',[[1,'kisyari'],[20,'kisyari'],[25,385,300],[30,'gecekalesi'],[35,'craster'],[40,'magara'],[55,'magara'],[60,365,192],[61,'karakale'],[63,'kisyari'],[72,'kisyari'],[73,'kralsehri']]],
+ ned:['Eddard Stark','#5f7480',[[1,'kisyari'],[2,'kavsak'],[3,'kralsehri'],[9,'kralsehri']],1],
+ robb:['Robb Stark','#3c6fb5',[[1,'kisyari'],[8,'moat'],[9,'ikizler'],[9.5,'fisildayan'],[10,'nehirova'],[14,250,755],[18,262,722],[21,'harrenhal'],[23,'nehirova'],[27,'nehirova'],[29,'ikizler']],1],
+ stannis:['Stannis Baratheon','#a5522d',[[11,'ejderkayasi'],[13,620,810],[14,'firtinaburnu'],[17,590,800],[19,'kralsehri'],[20,'ejderkayasi'],[36,'ejderkayasi'],[36.5,680,650],[37,'braavos'],[38,620,360],[39,'dogugozcu'],[40,'karakale'],[45,'karakale'],[49,365,330],[50,'kisyari']],1],
+ theon:['Theon Greyjoy','#16808f',[[1,'kisyari'],[8,'moat'],[9,'ikizler'],[10,'nehirova'],[12,'pyke'],[15,210,450],[16,'kisyari'],[20,'kisyari'],[23,'korkukale'],[37,'korkukale'],[38,'moat'],[43,'kisyari'],[50,'kisyari'],[54,'pyke'],[55,'pyke'],[55.5,130,900],[56,150,1160],[56.5,650,1175],[57,'volantis'],[58,1080,1236],[58.6,1200,1150],[59,'meereen'],[60,'meereen'],[60.2,1212,1060],[60.4,1180,1236],[60.6,960,1190],[60.8,700,1110],[60.9,665,900],[61,'ejderkayasi'],[62,650,850],[64,'ejderkayasi'],[67,'kralsehri'],[68,600,560],[69,'kisyari'],[70,'kisyari']],1],
+ sam:['Samwell Tarly','#8a6a52',[[4,'karakale'],[10,'karakale'],[11,'craster'],[14,'yumruk'],[21,'yumruk'],[24,'craster'],[30,'gecekalesi'],[30.4,'karakale'],[50,'karakale'],[51,'dogugozcu'],[52,630,420],[54,650,900],[55,660,1140],[55.5,420,1175],[55.8,215,1080],[56,'boynuztepe'],[60,'eskisehir'],[65,'eskisehir'],[67,'kisyari'],[72,'kisyari'],[73,'kralsehri']]]
+};
+
+// [sezon, bölüm, yer kimliği, başlık, kısa bilgi]
+const OLAY=[
+ [1,1,'kisyari','Kral Kuzey’e gelir','Robert Baratheon, Eddard Stark’a Kral Eli görevini önerir.'],
+ [1,1,'pentos','Dothraki düğünü','Daenerys, Khal Drogo ile evlendirilir.'],
+ [1,2,'kavsak','Nehir kıyısında kavga','Arya ile Joffrey arasındaki olay iki haneyi birbirine düşürür.'],
+ [1,3,'karakale','Jon Kara Kale’de','Jon Snow, Gece Nöbetçileri arasında eğitime başlar.'],
+ [1,4,'kavsak','Tyrion yakalanır','Catelyn Stark, Tyrion’ı oğluna suikast şüphesiyle tutuklar.'],
+ [1,6,'kartalyuvasi','Dövüşle yargılama','Tyrion’ın özgürlüğünü Bronn’un kılıcı kazandırır.'],
+ [1,6,'vaesdothrak','Altın taç','Viserys, istediği taca hiç ummadığı biçimde kavuşur.'],
+ [1,9,'fisildayan','Fısıldayan Orman Savaşı','Robb Stark, Jaime Lannister’ı esir alır.'],
+ [1,9,'kralsehri','Ned Stark’ın idamı','Joffrey’nin kararı savaşı geri dönülmez hâle getirir.'],
+ [1,10,'lhazar','Ejderhalar doğar','Daenerys ateşten üç yavru ejderhayla çıkar.'],
+ [1,10,'nehirova','Kuzey’in Kralı','Sancak beyleri Robb’u kral ilan eder.'],
+ [2,1,'ejderkayasi','Stannis taht iddiasında','Stannis, Joffrey’nin meşru olmadığını bütün diyara duyurur.'],
+ [2,5,'firtinaburnu','Renly’nin ölümü','Baratheon kardeşlerin çekişmesi bir gölgeyle sona erer.'],
+ [2,6,'kisyari','Theon Kışyarı’nı alır','Theon, birlikte büyüdüğü aileye karşı harekete geçer.'],
+ [2,9,'kralsehri','Karasu Savaşı','Çılgın ateş, Stannis’in donanmasını körfezde durdurur.'],
+ [2,10,'qarth','Ölümsüzler Evi','Daenerys çalınan ejderhalarını geri alır.'],
+ [2,10,'yumruk','Ölüler yürüyor','Ak Gezenler’in ordusu Gece Nöbetçileri’nin üstüne gelir.'],
+ [3,3,'harrenhal','Jaime elini kaybeder','Esir düşen Jaime kılıç elinden olur.'],
+ [3,4,'astapor','Lekesizler özgür','Daenerys orduyu alır, köle efendilerini devirir.'],
+ [3,6,'karakale','Duvar’a tırmanış','Jon ve Ygritte, yabanıllarla Duvar’ı aşar.'],
+ [3,9,'ikizler','Kızıl Düğün','Frey ve Bolton haneleri, konukları olan Stark’lara ihanet eder.'],
+ [3,10,'yunkai','Yunkai’nin kapıları','Azat edilenler Daenerys’i şehrin önünde karşılar.'],
+ [4,2,'kralsehri','Mor Düğün','Joffrey kendi düğün şöleninde zehirlenir.'],
+ [4,3,'meereen','Meereen kuşatması','Daenerys şehrin kölelerini ayaklanmaya çağırır.'],
+ [4,8,'kralsehri','Dağ ile Yılan','Oberyn Martell, Tyrion’ın savunucusu olarak dövüşür.'],
+ [4,9,'karakale','Kara Kale Savaşı','Az sayıda nöbetçi, yabanıl ordusunu bir gece boyunca tutar.'],
+ [4,10,'magara','Bran mağaraya ulaşır','Uzun yolculuk Üç Gözlü Kuzgun’un yanında biter.'],
+ [4,10,'kralsehri','Tywin’in sonu','Tyrion zindandan kaçar ve babasıyla hesaplaşır.'],
+ [5,2,'braavos','Siyah Beyaz Ev','Arya, Yüzü Olmayan Adamlar’ın kapısını çalar.'],
+ [5,5,'valirya','Taş Adamlar','Tyrion ile Jorah yıkıntıların arasında saldırıya uğrar.'],
+ [5,8,'cetinev','Çetin Ev Katliamı','Jon, Gece Kralı’nın gerçek gücünü ilk kez görür.'],
+ [5,9,'meereen','Dövüş çukurunda ejderha','Drogon, Daenerys’i pusudan kurtarır.'],
+ [5,10,'kisyari','Stannis’in son yürüyüşü','Kar ve açlıkla eriyen ordu Bolton’lara yenilir.'],
+ [5,10,'karakale','Jon’a ihanet','Yeminli kardeşleri Jon’u hançerler.'],
+ [6,2,'karakale','Jon’un dönüşü','Melisandre’nin ayini Jon’u hayata döndürür.'],
+ [6,4,'vaesdothrak','Yanan tapınak','Daenerys, khal’ları yok edip kabilelerin başına geçer.'],
+ [6,5,'magara','Hodor’un kapısı','Bran’ın kaçışı ağır bir bedelle mümkün olur.'],
+ [6,9,'kisyari','Piçler Savaşı','Jon ile Sansa, Kışyarı’nı Ramsay Bolton’dan geri alır.'],
+ [6,10,'kralsehri','Baelor Septi’nin yıkılışı','Cersei rakiplerini çılgın ateşle yok edip taca uzanır.'],
+ [6,10,'nesekulesi','Bir sırrın kökeni','Bran görüsünde Jon’un gerçek ailesini öğrenir.'],
+ [7,1,'ejderkayasi','Eve dönüş','Daenerys doğduğu adaya ayak basar.'],
+ [7,3,'yuksekbahce','Yüksekbahçe düşer','Lannister ordusu Tyrell’lerin kalesini alır.'],
+ [7,4,'karasu','Ganimet yolunda baskın','Drogon ve Dothraki’ler Lannister konvoyunu dağıtır.'],
+ [7,6,'yumruk','Duvar’ın ötesine sefer','Bir ölü yakalamak için çıkılan yol bir ejderhaya mal olur.'],
+ [7,7,'kralsehri','Ejderha Çukuru buluşması','Düşmanlar aynı masada ateşkes arar.'],
+ [7,7,'dogugozcu','Duvar yıkılır','Gece Kralı ölü ejderhayla geçidi açar.'],
+ [8,3,'kisyari','Uzun Gece','Yaşayanlar Kışyarı’nda ölülere karşı durur. Son darbeyi Arya vurur.'],
+ [8,4,'ejderkayasi','Pusu','Euron’un donanması Rhaegal’ı düşürür.'],
+ [8,5,'kralsehri','Şehrin yanışı','Daenerys teslim olan başkenti ateşe verir.'],
+ [8,6,'kralsehri','Demir Taht’ın sonu','Taht erir, Bran kral seçilir.'],
+ [8,6,'kisyari','Kuzey’in Kraliçesi','Sansa bağımsız Kuzey’in başına geçer.']
+].map((o,i)=>({i,s:o[0],b:o[1],t:bol(o[0],o[1]),yer:o[2],ad:o[3],bilgi:o[4]})).sort((a,b)=>a.t-b.t||a.i-b.i);

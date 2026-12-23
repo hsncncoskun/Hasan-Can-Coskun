@@ -1,6 +1,6 @@
 """Adana Eczacı Odası nöbet sayfasını okuyup veri.json dosyasını günceller."""
 import html, json, os, re, sys, urllib.request
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 
 URL = 'https://www.adanaeo.org.tr/nobetci-eczaneler'
 YOL = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'veri.json')
@@ -40,12 +40,22 @@ def ayikla(t):
         raise ValueError(f'Liste eksik görünüyor: {len(liste)}/{adet}')
     return gun, liste
 
+def ulasilamadi(e):
+    # Site arada bir yanıt vermiyor; bir sonraki saat yeniden denenir.
+    # Öğlene kadar bugünün listesi gelmediyse iş hata verir, GitHub e-posta atar.
+    simdi = datetime.now(timezone(timedelta(hours=3)))
+    try: var = simdi.date().isoformat() in json.load(open(YOL, encoding='utf-8'))['gunler']
+    except FileNotFoundError: var = False
+    print('::warning::Siteye ulaşılamadı:', e)
+    if simdi.hour >= 12 and not var: sys.exit('Bugünün listesi hâlâ yok')
+
 def main():
     if len(sys.argv) > 1:
         t = open(sys.argv[1], encoding='utf-8').read()
     else:
         r = urllib.request.Request(URL, headers={'User-Agent': 'AdanaNobetciEczane/1.0 (kisisel uygulama)'})
-        t = urllib.request.urlopen(r, timeout=60).read().decode('utf-8')
+        try: t = urllib.request.urlopen(r, timeout=45).read().decode('utf-8')
+        except OSError as e: return ulasilamadi(e)
     gun, liste = ayikla(t)
     try: eski = json.load(open(YOL, encoding='utf-8'))
     except FileNotFoundError: eski = {'gunler': {}}

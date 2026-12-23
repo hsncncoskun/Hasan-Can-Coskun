@@ -1,9 +1,7 @@
 Topaç Arena'da kullanılan kaynaklar
 
 - three.js 0.188.0, MIT (kullanılan parçaları three.min.js içinde)
-- İkonlar: game-icons.net, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)
-  Lorc: edged-shield, power-lightning, trophy, crossed-swords, tinker, cog. Skoll: spinning-top.
-  Delapouite: speaker, speaker-off. Guard13007: pause-button.
+- İkonlar bu oyun için çizildi.
 - Ses efektleri jsfxr ile, müzik BeepBox motoruyla bu oyun için üretildi.
 - Yazı tipleri: Pixelify Sans, Press Start 2P (yalnızca rakamlar), SIL OFL 1.1
 

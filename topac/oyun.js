@@ -78,8 +78,7 @@ function ayarlar(geri) {
   const s = (k, ad, a, b) => `<div class="ay"><span>${ad}</span><button class="b" id="y_${k}" aria-pressed="${ayar[k]}">${ayar[k] ? a : b}</button></div>`;
   const cevir = k => () => { ayar[k] = !ayar[k]; yaz('ayar', ayar); S.st.calm = !ayar.sars; sesAc(); sesAyar(); ayarlar(geri); };
   pen(`<h2>Ayarlar</h2>${s('ses', 'Ses efektleri', 'Açık', 'Kapalı')}${s('muzik', 'Müzik', 'Açık', 'Kapalı')}${s('sars', 'Ekran sarsıntısı ve parlama', 'Açık', 'Kapalı')}${s('yavas', 'Oyun hızı', 'Yavaş', 'Normal')}
-  <button class="b ana" id="pT">Tamam</button><h2 style="font-size:21px;margin-top:8px">Emeği geçenler</h2>
-  <p class="eg">İkonlar: Lorc, Delapouite, Skoll ve Guard13007, <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a> (CC BY 3.0). Yazı tipleri: Pixelify Sans ve Press Start 2P (OFL). Ses efektleri jsfxr, müzik BeepBox ile üretildi. 3B: three.js (MIT). Fikir, Faruk'un (@farukbfx) GYRODASH oyunundan esinlendi.</p>`,
+  <button class="b ana" id="pT">Tamam</button>`,
   { y_ses: cevir('ses'), y_muzik: cevir('muzik'), y_sars: cevir('sars'), y_yavas: cevir('yavas'), pT: geri || (() => pen()) });
 }
 function tekMac() {

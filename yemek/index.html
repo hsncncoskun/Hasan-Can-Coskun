@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Bu akşam ne yesek</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Ne yesek">
+<meta name="theme-color" content="#2f6fd6" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#10264d" media="(prefers-color-scheme:dark)">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#2f6fd6,#10264d);--paper:light-dark(#fff,#191c1f);--ink:light-dark(#15191c,#eff3f5);--mute:light-dark(#5d666c,#a7b1b7);--line:light-dark(#e6eaec,#33393d);--late:light-dark(#c4200f,#ff9385);--act:light-dark(#1f57b3,#8fb8ff);--acton:light-dark(#fff,#0b1214)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}.in{max-width:560px;margin:auto}
+.p{min-height:48px;padding:0 18px;border-radius:14px;background:var(--line);font-weight:600;font-size:15px}.go{background:var(--act);color:var(--acton)}.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.src{color:var(--mute);font-size:14px;margin-top:16px}
+dialog{border:0;padding:22px 18px calc(24px + env(safe-area-inset-bottom));background:var(--paper);color:var(--ink);width:100%;max-width:520px;border-radius:22px 22px 0 0;margin:auto auto 0;max-height:92vh;overflow:auto}dialog::backdrop{background:#000a}@media(min-width:600px){dialog{margin:auto;border-radius:22px}}dialog h2{font-size:24px;line-height:1.2;font-weight:800}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:14px}label input,label select,label textarea{display:block;width:100%;height:50px;margin-top:4px;padding:0 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font-size:16px}label textarea{height:84px;padding:10px 12px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#msg{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:6px 18px;min-height:48px;border-radius:14px;width:max-content;max-width:92vw;display:flex;gap:16px;align-items:center;z-index:9}#msg button{font-weight:700;text-decoration:underline;height:44px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+#msg[popover]{inset:auto;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));margin:0;border:0}
+.top{padding:calc(20px + env(safe-area-inset-top)) 16px 26px;background-color:light-dark(#fff,#1a2a48);--k:light-dark(#2f6fd68c,#0a1428a0);background-image:linear-gradient(90deg,var(--k) 50%,#0000 0),linear-gradient(var(--k) 50%,#0000 0);background-size:44px 44px;text-align:center;overflow:hidden}
+h1{display:inline-block;background:var(--paper);border-radius:14px;padding:8px 18px;font-size:27px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+#wh{position:relative;width:min(86vw,370px);aspect-ratio:1;margin:18px auto 0}#wh svg.d{width:100%;height:100%;display:block;transition:transform 4.2s cubic-bezier(.12,.7,.08,1);filter:drop-shadow(0 8px 10px #0005)}#wh .ok{position:absolute;left:50%;top:-6px;width:34px;margin-left:-17px;z-index:2}
+#sp{position:absolute;inset:0;margin:auto;width:92px;height:92px;border-radius:50%;background:#e23b2e;color:#fff;font-weight:800;font-size:18px;box-shadow:0 4px 0 #8f1c13}#sp:active{transform:translateY(3px)}#sp:disabled{opacity:.8}
+#sm{display:inline-block;background:var(--paper);border-radius:12px;padding:6px 14px;margin-top:16px;font-weight:600;font-size:15px}
+.low{background:var(--paper);padding:24px 16px calc(48px + env(safe-area-inset-bottom))}h2.t{font-size:21px;font-weight:800;margin-bottom:4px}.sec{margin-top:30px}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.ch button{min-height:44px;padding:0 14px;border-radius:12px;background:var(--line);font-size:15px;font-weight:500}.ch [aria-pressed=true]{background:var(--act);color:var(--acton);font-weight:700}
+.fl{overflow-x:auto;flex-wrap:nowrap;margin-inline:-16px;padding:3px 16px;scrollbar-width:none}.fl button{flex:none}
+#list li{display:flex;align-items:center;border-bottom:1px solid var(--line)}#list .o{flex:1;text-align:left;padding:14px 0;min-height:60px}#list b{display:block;font-size:17px;font-weight:600}#list small{color:var(--mute);font-size:14px}#list .g{color:var(--act);font-weight:700}
+.ht{width:48px;height:48px;flex:none;display:grid;place-items:center}.ht svg{width:26px;fill:none;stroke:var(--mute);stroke-width:2}.ht[aria-pressed=true] svg{fill:#e23b2e;stroke:#e23b2e}
+#sl li{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);min-height:50px}#sl button{flex:none;width:44px;height:44px;font-size:22px;color:var(--mute)}#sl span{flex:1}
+.ml{margin:14px 0 0}.ml li{padding:7px 0;display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}.ml em{font-style:normal;color:var(--mute)}.ml .n{color:var(--late);font-weight:600}
+</style></head><body>
+<div class="top"><h1>Bu akşam ne yesek?</h1><div id="wh"><svg class="ok" viewBox="0 0 34 44"><path d="M17 44L2 12a16 12 0 0 1 30 0z" fill="#e23b2e" stroke="#fff" stroke-width="3"/></svg><svg class="d" viewBox="-100 -100 200 200" aria-hidden="true"></svg><button id="sp">Çevir</button></div><p id="sm"></p></div>
+<div class="low"><div class="in"><h2 class="t">Evde ne var?</h2><p class="src" style="margin-top:0">Yağ, tuz ve baharatı var sayıyorum.</p><div class="ch" id="mz"></div>
+<div class="sec"><h2 class="t">Öneriler</h2><div class="ch fl" id="fl" role="group" aria-label="Süzgeç"></div><ul id="list"></ul><button class="p" id="mo" style="margin-top:14px;width:100%" hidden>Hepsini göster</button></div>
+<div class="sec" id="ss" hidden><h2 class="t">Alışveriş listesi</h2><ul id="sl"></ul><div class="bar" style="margin-top:12px"><button class="p go" id="sh">Listeyi gönder</button><button class="p" id="sx">Temizle</button></div></div>
+<div class="bar" style="margin-top:32px"><button class="p" id="nw">Kendi yemeğini ekle</button><button class="p" id="no">Yemediklerimiz</button><button class="p" id="bk">Yedek al</button><button class="p" id="rs">Geri yükle</button></div><p class="src" id="ins" hidden>Ana ekrana eklemek için Safari'de Paylaş, sonra Ana Ekrana Ekle.</p></div></div>
+<dialog id="vw" aria-labelledby="vh"><h2 id="vh"></h2><p class="src" id="vi" style="margin-top:6px"></p><ul class="ml" id="vm"></ul><p id="vt" style="margin-top:16px"></p><div class="bar"><button class="p go" id="vy">Bunu yapıyoruz</button><button class="p" id="va">Eksikleri listeye ekle</button><button class="p" id="ve">Düzenle</button><button class="p" id="vk">Kapat</button></div></dialog>
+<dialog id="ed" aria-label="Kendi yemeğin"><form id="ef" autocomplete="off"><h2 style="margin-bottom:16px">Kendi yemeğin</h2><label>Yemeğin adı<input id="ea" maxlength="50"></label><label>Kaç dakika sürer<input id="ed2" type="number" inputmode="numeric" min="5" max="600" value="40"></label><p class="src" style="margin:0">Gerekli malzemeler</p><div class="ch" id="em"></div><label style="margin-top:16px">Tarif (isteğe bağlı)<textarea id="et" maxlength="1200"></textarea></label><div class="bar" style="margin-top:0"><button class="p go">Kaydet</button><button type="button" class="p" id="ex">Sil</button><button type="button" class="p" id="ek">Vazgeç</button></div></form></dialog>
+<dialog id="nd" aria-labelledby="nh"><h2 id="nh">Yemediklerimiz</h2><p class="src" style="margin-top:6px">Seçtiklerini içeren yemekler hiç önerilmez. Süt seçince yoğurt ve peynir, un seçince ekmek ve makarna kendiliğinden seçilmez, onları ayrıca işaretle. Alerji varsa hazır ürünlerin etiketini ve tarifin tamamını yine de kontrol et.</p><div class="ch" id="nm"></div><div class="bar"><button class="p go" id="nk">Tamam</button></div></dialog>
+<input id="rf" type="file" accept=".json,application/json" hidden>
+<div id="msg" role="status" hidden popover="manual"><span></span><button hidden></button></div>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),two=n=>String(n).padStart(2,'0'),lo=s=>s.toLocaleLowerCase('tr');
+const AY='Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık'.split(' ');
+const iso=d=>d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate()),par=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},today=()=>iso(new Date()),gap=(a,b)=>Math.round((par(b)-par(a))/864e5),fd=s=>{const d=par(s);return`${d.getDate()} ${AY[d.getMonth()]} ${d.getFullYear()}`};
+let tt;function toast(m,b,fn){const t=$('msg'),k=t.children[1];t.children[0].textContent=m;k.hidden=!b;k.textContent=b||'';k.onclick=()=>{t.hidden=true;fn()};t.hidden=false;try{t.hidePopover?.();t.showPopover?.()}catch{}clearTimeout(tt);tt=setTimeout(()=>{t.hidden=true;try{t.hidePopover?.()}catch{}},6000)}
+function down(f){const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}
+async function share(f){if(navigator.canShare?.({files:f})){try{await navigator.share({files:f})}catch(e){if(e.name!=='AbortError')f.forEach(down)}}else f.forEach(down)}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+const MZ='Kıyma|Kuşbaşı et|Tavuk|Balık|Sucuk|Yumurta|Peynir|Yoğurt|Süt|Soğan|Sarımsak|Domates|Biber|Patates|Patlıcan|Kabak|Havuç|Ispanak|Pırasa|Karnabahar|Taze fasulye|Bezelye|Mantar|Limon|Maydanoz|Salça|Pirinç|Bulgur|Makarna|Şehriye|Kırmızı mercimek|Yeşil mercimek|Nohut|Kuru fasulye|Un|Yufka|Ekmek|Lavaş'.split('|');
+// ad | dakika | türler (e etli, s sebzeli, h hızlı, c çorba) | gerekli | olursa iyi | tarif
+const DB=`Mercimek çorbası|35|sc|Kırmızı mercimek,Soğan|Havuç,Patates,Salça,Limon|Soğanı kavur, yıkanmış mercimek ve sebzeleri ekle. Yumuşayana kadar kaynat, blenderdan geçir. Naneli, kırmızı biberli yağ gezdir.
+Ezogelin çorbası|45|sc|Kırmızı mercimek,Bulgur,Salça,Soğan|Pirinç,Sarımsak|Soğanı salçayla kavur, mercimek, bulgur ve sıcak suyu ekle. Kısık ateşte koyulaşana kadar pişir, kuru nane ekle.
+Yayla çorbası|35|c|Yoğurt,Pirinç,Un,Yumurta||Pirinci haşla. Yoğurt, un ve yumurtayı çırp, sıcak sudan azar azar ekleyerek ılıştır. Tencereye kat, sürekli karıştırarak kaynat. Naneli tereyağı gezdir.
+Tavuk suyu çorba|45|ec|Tavuk,Şehriye|Limon,Havuç,Maydanoz|Tavuğu haşla ve didikle. Suyunda şehriyeyi pişir, tavuğu geri ekle, limonla servis et.
+Domates çorbası|30|sch|Domates,Un|Süt,Peynir,Salça|Unu yağda kavur, rendelenmiş domatesi ekle. Su ile açıp pişir, blenderdan geçir, süt ve kaşarla bitir.
+Kuru fasulye|100|s|Kuru fasulye,Soğan,Salça|Biber,Kuşbaşı et|Fasulyeyi geceden ıslat ve haşla. Soğan ve salçayı kavur, fasulyeyi ekleyip kısık ateşte suyu koyulaşana kadar pişir.
+Nohut yemeği|90|s|Nohut,Soğan,Salça|Kuşbaşı et,Limon|Nohutu geceden ıslat ve haşla. Soğan, salça ve varsa etle birlikte yumuşayana kadar pişir.
+Yeşil mercimek yemeği|50|s|Yeşil mercimek,Soğan,Salça|Havuç,Şehriye,Patates|Mercimeği bir taşım haşlayıp süz. Soğan ve salçayı kavur, mercimek ve sebzeyi ekle, üstünü geçecek suyla pişir.
+Taze fasulye|50|s|Taze fasulye,Domates,Soğan|Sarımsak|Soğanı zeytinyağında çevir, ayıklanmış fasulye ve domatesi ekle. Az suyla, kapağı kapalı, kısık ateşte pişir.
+Etli patates yemeği|75|e|Kuşbaşı et,Patates,Soğan,Salça|Havuç,Biber|Eti suyunu çekene kadar kavur, soğan ve salçayı ekle. Sıcak suyla yumuşat, son 25 dakikada patatesi kat.
+Kıymalı patates|40|e|Kıyma,Patates,Soğan|Salça,Biber,Domates|Kıymayı soğanla kavur, salçayı ekle. Küp patatesi kat, üstünü geçecek kadar sıcak suyla yumuşayana kadar pişir.
+Fırında köfte patates|60|e|Kıyma,Patates,Soğan,Ekmek|Yumurta,Domates,Biber,Salça|Kıyma, rende soğan ve bayat ekmekle köfte yap. Patates dilimleriyle tepsiye diz, salçalı su gezdir, 200 derecede köfteler tamamen pişene kadar tut.
+İzmir köfte|60|e|Kıyma,Patates,Soğan,Ekmek,Salça|Biber,Domates,Yumurta|Parmak köfteleri ve patatesi hafif kızart. Tepsiye al, salçalı sos dök, fırında 30 dakika pişir.
+Karnıyarık|70|es|Patlıcan,Kıyma,Soğan,Domates|Biber,Sarımsak,Salça|Patlıcanları közle ya da kızart. Kıymayı soğan ve domatesle kavurup içlerine doldur, az suyla fırında 25 dakika pişir.
+Musakka|60|es|Patlıcan,Kıyma,Soğan,Domates|Patates,Biber,Salça|Patlıcanı küp doğrayıp kızart. Kıymalı domatesli harcı hazırla, patlıcanla kat kat dizip kısık ateşte 20 dakika pişir.
+Kabak mücver|35|sh|Kabak,Yumurta,Un|Peynir,Maydanoz,Havuç,Yoğurt|Kabağı rendele, tuzlayıp suyunu sık. Yumurta, un ve peynirle karıştır, kaşıkla döküp iki yüzünü kızart. Yoğurtla iyi gider.
+Zeytinyağlı kabak|40|s|Kabak,Soğan,Pirinç|Domates,Limon,Havuç|Soğanı zeytinyağında çevir, kabak ve pirinci ekle. Az suyla kısık ateşte pişir, soğuk ya da ılık servis et.
+Ispanak yemeği|35|s|Ispanak,Soğan,Pirinç|Yoğurt,Kıyma,Salça|Soğanı kavur, iyice yıkanmış ıspanağı ve pirinci ekle. Kendi suyunda pişir, yoğurtla servis et.
+Yumurtalı ıspanak|20|sh|Ispanak,Yumurta,Soğan||Soğanı kavur, ıspanağı ekleyip suyunu çektir. Yuva açıp yumurtaları kır, kapağı kapatıp pişir.
+Zeytinyağlı pırasa|45|s|Pırasa,Havuç,Pirinç|Limon|Havuç ve pırasayı zeytinyağında çevir, pirinci ve az su ekle. Kısık ateşte pişir, limonla servis et.
+Fırında karnabahar|45|s|Karnabahar,Yumurta,Süt,Peynir|Un|Karnabaharı hafif haşla, tepsiye diz. Süt, yumurta ve peyniri çırpıp üstüne dök, kızarana kadar pişir.
+Etli bezelye|60|es|Bezelye,Soğan,Salça|Kuşbaşı et,Patates,Havuç|Soğanı (varsa etle) kavur, salçayı ekle. Bezelye, havuç ve patatesi kat, az suyla pişir.
+Menemen|15|sh|Yumurta,Domates,Biber|Soğan,Peynir|Biberi kavur, domatesi ekleyip suyunu çektir. Yumurtaları kırıp hafifçe karıştırarak pişir.
+Sucuklu yumurta|10|eh|Sucuk,Yumurta||Sucuğu kendi yağında iki yüzünü pişir, yumurtaları üstüne kır, kapağını kapat.
+Peynirli omlet|10|h|Yumurta,Peynir|Süt,Maydanoz,Mantar|Yumurtaları çırp, kızgın tavaya dök. Altı tutunca peyniri serpip ikiye katla.
+Çılbır|15|h|Yumurta,Yoğurt|Sarımsak|Yumurtaları sirkeli suda poşe pişir. Sarımsaklı yoğurdun üstüne al, kırmızı biberli yağ gezdir.
+Tavuk sote|35|eh|Tavuk,Biber,Domates|Soğan,Sarımsak,Mantar|Tavuğu yüksek ateşte sotele. Soğan, biber ve domatesi ekle, tavuk tamamen pişene kadar kısık ateşte tut.
+Fırında tavuk patates|70|e|Tavuk,Patates|Yoğurt,Salça,Havuç,Sarımsak|Tavuğu yoğurt, salça ve baharatla harmanla. Patatesle tepsiye yay, 200 derecede tavuk tamamen pişene kadar tut.
+Kremalı mantarlı tavuk|35|eh|Tavuk,Mantar,Süt,Un|Soğan,Makarna|Tavuk ve mantarı sotele. Un serpip çevir, sütü azar azar ekle, sos koyulaşıp tavuk pişene kadar karıştır.
+Tavuklu pilav|50|e|Tavuk,Pirinç|Nohut,Şehriye|Tavuğu haşla, didikle. Pilavı tavuk suyuyla yap, tavuk ve nohutla servis et.
+Etli bulgur pilavı|50|e|Bulgur,Kuşbaşı et,Soğan,Salça|Domates,Biber,Nohut|Eti yumuşayana kadar pişir, soğan ve salçayı ekle. Bulguru kat, iki katı sıcak suyla demle.
+Domatesli bulgur pilavı|30|sh|Bulgur,Soğan,Domates|Biber,Salça,Yoğurt|Soğan ve biberi kavur, domatesi ekle. Bulguru kat, iki katı sıcak suyla kısık ateşte pişirip demle.
+Kıymalı makarna|30|eh|Makarna,Kıyma,Soğan|Salça,Domates,Sarımsak|Kıymayı soğanla kavur, salça ve domatesle sos yap. Haşlanmış makarnayla karıştır.
+Domatesli makarna|20|sh|Makarna,Domates|Sarımsak,Peynir|Sarımsağı yağda çevir, rende domatesi koyulaştır. Haşlanmış makarnayı sosa al, peynir serp.
+Yoğurtlu makarna|20|h|Makarna,Yoğurt|Sarımsak,Kıyma|Makarnayı haşla. Sarımsaklı yoğurt dök, naneli kırmızı biberli yağ gezdir.
+Fırın makarna|60||Makarna,Süt,Un,Yumurta,Peynir|Kıyma|Beşamel yap, haşlanmış makarna, yumurta ve peynirle karıştır. Tepside üstü kızarana kadar pişir.
+Peynirli börek|50||Yufka,Peynir,Süt,Yumurta|Maydanoz,Yoğurt|Süt, yumurta ve yağı çırp. Yufkaları sosla kat kat diz, arasına peynir koy, 180 derecede kızart.
+Kıymalı börek|60|e|Yufka,Kıyma,Soğan,Yumurta|Yoğurt,Süt|Kıymayı soğanla kavur. Yufkalara sosu sür, içi yay ve sar. Üstüne yumurta sürüp 180 derecede pişir.
+Fırında balık|45|e|Balık,Limon,Soğan|Patates,Domates,Maydanoz|Balığı soğan ve limon dilimlerinin üstüne yerleştir, yağ gezdir. 200 derecede, eti kılçıktan kolay ayrılana kadar pişir.
+Balık tava|25|eh|Balık,Un|Limon,Soğan|Balığı kurula, tuzla, una bula. Kızgın yağda iki yüzünü kızart, limonla servis et.
+Kıymalı biber dolması|75|es|Biber,Kıyma,Pirinç,Soğan|Domates,Salça,Yoğurt|Kıyma, pirinç, soğan ve salçayı karıştırıp biberlere doldur. Yarısına kadar suyla kısık ateşte pişir.
+Tavuk dürüm|30|eh|Tavuk,Lavaş|Biber,Domates,Soğan,Yoğurt|İnce doğranmış tavuğu baharatla sotele, tamamen pişsin. Sebze ve yoğurtla lavaşa sar.
+Tava lahmacunu|25|eh|Lavaş,Kıyma,Soğan,Domates|Biber,Maydanoz,Salça,Limon|Kıyma, soğan, domates ve biberi iyice ince çek. Lavaşa incecik sür, kapaklı tavada kıyma tamamen pişene kadar tut.
+Patates oturtma|60|e|Patates,Kıyma,Soğan,Salça|Biber,Domates|Patates dilimlerini hafif kızart, tepsiye diz. Kıymalı harcı üstüne yay, salçalı suyla fırında pişir.
+Mantar sote|20|sh|Mantar,Biber|Soğan,Domates,Peynir|Mantarı yüksek ateşte suyunu çekene kadar sotele. Soğan ve biberi ekle, kaşar serpip erit.`.split('\n').map((l,i)=>{const[a,d,t,m,o,r]=l.split('|');return{id:'y'+i,a,d:+d,t,m:m.split(','),o:o?o.split(','):[],r}});
+const K='yemek-v1';let S={ev:[],fav:[],son:{},own:[],no:[],al:[]};
+const okd=x=>x&&typeof x.a==='string'&&x.a&&Array.isArray(x.m),norm=s=>({ev:arr(s?.ev),fav:arr(s?.fav),no:arr(s?.no),al:arr(s?.al),son:Object.fromEntries(Object.entries(s?.son||{}).filter(([,v])=>/^\d{4}-\d\d-\d\d$/.test(v))),own:(Array.isArray(s?.own)?s.own:[]).filter(okd).map(x=>({id:String(x.id),a:x.a.slice(0,50),d:+x.d||30,t:'',m:arr(x.m),o:[],r:String(x.r||'').slice(0,1200),k:1}))}),arr=x=>(Array.isArray(x)?x:[]).filter(y=>typeof y==='string');
+try{S=norm(JSON.parse(localStorage.getItem(K)||'{}'))}catch{}
+let flt='',all=false,cur=null,rot=0,pie=[],mark=[],busy=false;
+const Z={},zar=i=>Z[i]??=Math.random();
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch{toast('Kaydedilemedi')}draw()},tog=(a,x)=>a.includes(x)?a.filter(y=>y!==x):[...a,x];
+const miss=x=>x.m.filter(m=>!S.ev.includes(m)),ago=x=>S.son[x.id]?gap(S.son[x.id],today()):99,isF=x=>S.fav.includes(x.id);
+function rank(){return[...S.own,...DB].filter(x=>![...x.m,...x.o].some(m=>S.no.includes(m))&&(!flt||(flt==='f'?isF(x):flt==='k'?x.d<=30:x.t.includes(flt)))).map(x=>{const e=miss(x).length,h=x.m.length-e;return{x,e,s:(S.ev.length?h*2-e*3+x.o.filter(o=>S.ev.includes(o)).length*.5:0)+(isF(x)?2:0)-(ago(x)<4?8:ago(x)<8?3:0)}}).sort((a,b)=>b.s-a.s||a.x.a.localeCompare(b.x.a,'tr'))}
+const chips=(el,sel,fn)=>{el.innerHTML=MZ.map(m=>`<button type="button" aria-pressed="${sel().includes(m)}">${m}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;fn(b.textContent);b.setAttribute('aria-pressed',sel().includes(b.textContent))}};
+const FL=[['','Hepsi'],['f','Sevdiklerimiz'],['k','30 dakikada'],['e','Etli, tavuklu, balıklı'],['s','Sebze ve bakliyat'],['c','Çorba']],HC=['#f5b62e','#e8643c','#3f9b5b','#2f7fd6','#c94f86','#7b5bd0','#1f9a9a','#b98146'];
+function draw(){
+  const r=rank(),rd=r.filter(y=>!y.e);$('fl').innerHTML=FL.map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===flt}">${n}</button>`).join('');
+  const v=all?r:r.slice(0,10);$('list').innerHTML=v.map(({x,e})=>{const s=ago(x);return`<li><button class="o" data-id="${esc(x.id)}"><b>${esc(x.a)}</b><small>${x.d} dk${S.ev.length?', '+(e?'eksik: '+esc(lo(miss(x).join(', '))):'<span class="g">malzemen tamam</span>'):''}${s<8?`, ${s?s+' gün önce yediniz':'bugünün yemeği'}`:''}</small></button><button class="ht" data-h="${esc(x.id)}" aria-pressed="${isF(x)}" aria-label="${esc(x.a)}, sevdiklerimiz"><svg viewBox="0 0 24 24"><path d="M12 20S3 14.500 3 8.500A4.700 4.700 0 0 1 12 6.500a4.700 4.700 0 0 1 9 2c0 6-9 11.500-9 11.500z"/></svg></button></li>`}).join('')||'<li style="padding:16px 0;color:var(--mute)">Bu seçime uyan yemek yok.</li>';$('mo').hidden=all||r.length<=10;$('mo').textContent=`Hepsini göster (${r.length})`;
+  $('ss').hidden=!S.al.length;$('sl').innerHTML=S.al.map((m,i)=>`<li><span>${esc(m)}</span><button data-i="${i}" aria-label="${esc(m)} listeden çıkar">×</button></li>`).join('');
+  if(!busy){const src=S.ev.length&&rd.length>=2?rd:r;pie=[...src].sort((a,b)=>b.s-a.s||zar(a.x.id)-zar(b.x.id)).slice(0,8).map(y=>y.x);wheel();$('sm').textContent=!r.length?'Süzgeci değiştir':S.ev.length?rd.length?`Evdekilerle ${rd.length} yemek hazır`:'Birer ikişer eksiği olan yemekler':'Çevir, ya da aşağıdan evdekileri seç'}$('sp').disabled=busy||!pie.length}
+function wheel(){const n=pie.length,w=360/Math.max(n,1),P=(a,r)=>{const t=(a-90)*Math.PI/180;return`${(r*Math.cos(t)).toFixed(2)} ${(r*Math.sin(t)).toFixed(2)}`};
+  document.querySelector('#wh .d').innerHTML='<circle r="98" fill="#fff"/><circle r="93" fill="none" stroke="#c9d3e2" stroke-width="1.5"/>'+pie.map((x,i)=>{const a=i*w,m=a+w/2,L=x.a.split(' '),t=[];for(const q of L)t.length&&(t.at(-1)+' '+q).length<=13?t[t.length-1]+=' '+q:t.push(q);return(n===1?`<circle r="88" fill="${HC[0]}"/>`:`<path d="M0 0L${P(a,88)}A88 88 0 0 1 ${P(a+w,88)}Z" fill="${HC[i%8]}" stroke="#fff" stroke-width="1.5"/>`)+`<g transform="rotate(${m-90}) translate(57 0)"><text text-anchor="middle" font-size="7.6" font-weight="700" fill="#fff" font-family="-apple-system,system-ui,sans-serif" paint-order="stroke" stroke="#0005" stroke-width="1">${t.slice(0,3).map((q,k,A)=>`<tspan x="0" y="${((k-(A.length-1)/2)*8.6+2.7).toFixed(1)}">${esc(q)}</tspan>`).join('')}</text></g>`}).join('')}
+$('sp').onclick=()=>{if(busy||!pie.length)return;const n=pie.length,i=Math.floor(Math.random()*n),w=360/n,d=document.querySelector('#wh .d'),to=360-(i*w+w/2+(Math.random()-.5)*w*.7);rot+=1800+((to-rot%360)+360)%360;busy=true;$('sp').disabled=true;$('sm').textContent='Dönüyor…';d.style.transform=`rotate(${rot}deg)`;
+  setTimeout(()=>{busy=false;for(const k in Z)delete Z[k];const x=pie[i];$('sm').textContent=x.a;$('sp').disabled=false;view(x)},matchMedia('(prefers-reduced-motion:reduce)').matches?100:4400)};
+const get=id=>[...S.own,...DB].find(x=>x.id===id);
+function view(x){cur=x;const e=miss(x),s=ago(x);$('vh').textContent=x.a;$('vi').textContent=`Yaklaşık ${x.d} dakika${s<99?s?`, en son ${s} gün önce yediniz`:', bugünün yemeği':''}`;$('vm').innerHTML=x.m.map(m=>`<li>${esc(m)}<em class="${e.includes(m)&&S.ev.length?'n':''}">${S.ev.length?e.includes(m)?'eksik':'var':''}</em></li>`).join('')+x.o.map(m=>`<li>${esc(m)}<em>${S.ev.includes(m)?'var':'olursa iyi'}</em></li>`).join('');$('vt').textContent=x.r;$('va').hidden=!e.length;$('ve').hidden=!x.k;$('vw').showModal()}
+$('vk').onclick=()=>$('vw').close();
+$('vy').onclick=()=>{const x=cur,was=S.son[x.id];S.son[x.id]=today();$('vw').close();save();toast('Afiyet olsun! Birkaç gün geri planda kalacak','Geri al',()=>{if(was)S.son[x.id]=was;else delete S.son[x.id];save()})};
+$('va').onclick=()=>{const e=miss(cur);S.al=[...new Set([...S.al,...e])];$('vw').close();save();toast(e.length+' malzeme listeye eklendi')};
+$('fl').onclick=e=>{const b=e.target.closest('button');if(b){flt=b.dataset.k;all=false;const l=$('fl').scrollLeft;draw();$('fl').scrollLeft=l}};$('mo').onclick=()=>{all=true;draw()};
+$('list').onclick=e=>{const o=e.target.closest('[data-id]'),h=e.target.closest('[data-h]');if(o)view(get(o.dataset.id));else if(h){S.fav=tog(S.fav,h.dataset.h);save()}};
+$('sl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=S.al[b.dataset.i];S.al=S.al.filter(x=>x!==m);if(MZ.includes(m)&&!S.ev.includes(m)){S.ev.push(m);chips($('mz'),()=>S.ev,ev);toast(m+' evde olarak işaretlendi')}save()};
+$('sx').onclick=()=>{const o=S.al;S.al=[];save();toast('Liste temizlendi','Geri al',()=>{S.al=o;save()})};
+$('sh').onclick=async()=>{const t='Alışveriş listesi:\n'+S.al.map(m=>'- '+m).join('\n');if(navigator.share)try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(t);toast('Liste kopyalandı')}catch{toast('Gönderilemedi')}};
+const ev=m=>{S.ev=tog(S.ev,m);save()};chips($('mz'),()=>S.ev,ev);
+$('no').onclick=()=>{chips($('nm'),()=>S.no,m=>{S.no=tog(S.no,m);save()});$('nd').showModal()};$('nk').onclick=()=>$('nd').close();
+function form(x){cur=x;$('ea').value=x?.a||'';$('ed2').value=x?.d||40;$('et').value=x?.r||'';mark=[...(x?.m||[])];$('ex').hidden=!x;chips($('em'),()=>mark,m=>mark=tog(mark,m));$('ed').showModal()}
+$('nw').onclick=()=>form(null);$('ve').onclick=()=>{$('vw').close();form(cur)};$('ek').onclick=()=>$('ed').close();
+$('ef').onsubmit=e=>{e.preventDefault();const a=$('ea').value.trim();if(!a)return toast('Yemeğin adını yaz');if(!mark.length)return toast('En az bir malzeme seç');const x={id:cur?.id||'k'+uid(),a,d:Math.min(600,Math.max(5,+$('ed2').value||30)),t:'',m:mark,o:[],r:$('et').value.trim(),k:1};if(!cur)S.fav.push(x.id);S.own=[...S.own.filter(y=>y.id!==x.id),x];$('ed').close();save();toast(a+' eklendi')};
+$('ex').onclick=()=>{const x=cur;S.own=S.own.filter(y=>y.id!==x.id);$('ed').close();save();toast('Silindi','Geri al',()=>{S.own.push(x);save()})};
+$('bk').onclick=()=>share([new File([JSON.stringify({v:1,...S},null,1)],'ne-yesek-yedek-'+today()+'.json',{type:'application/json'})]);$('rs').onclick=()=>$('rf').click();
+$('rf').onchange=async()=>{const f=$('rf').files[0];$('rf').value='';if(!f)return;try{const j=JSON.parse(await f.text());if(!Array.isArray(j.own)||!Array.isArray(j.fav))throw 0;const o=S;S=norm(j);chips($('mz'),()=>S.ev,ev);save();toast('Yedek geri yüklendi','Geri al',()=>{S=o;chips($('mz'),()=>S.ev,ev);save()})}catch{toast('Bu dosya geçerli bir yedek değil')}};
+draw();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy)draw()});window.__D=[DB,MZ];
+$('ins').hidden=!!(navigator.standalone||matchMedia('(display-mode:standalone)').matches);
+navigator.storage?.persist?.().catch(()=>{});navigator.serviceWorker?.register('sw.js').catch(()=>{});
+}</script></body></html>

@@ -10,8 +10,8 @@ Siteler ağ ayarında engelliyse "Nereden" sütunundaki kaynaktan al.
 
 | Kaynak | Nereden | Lisans ve kural |
 |---|---|---|
-| game-icons.net (4 binden fazla ikon) | npm `@iconify-json/game-icons` veya `github.com/game-icons/icons` | CC BY 3.0, birkaç çizer CC0. "Icons made by {çizer}" yazılmalı. Çizer npm paketinde yok, GitHub deposundaki klasör adıdır |
-| sfxr.me (retro ses efekti) | npm `jsfxr` | Kod Unlicense. Üretilen sesler için açık bir lisans ifadesi bulunamadı |
+| game-icons.net (4 binden fazla ikon) | npm `@iconify-json/game-icons` veya `github.com/game-icons/icons` | CC BY 3.0, birkaç çizer CC0. "Icons made by {çizer}" yazılmalı. Çizer npm paketinde yok, GitHub deposundaki klasör adıdır (`badges` çizer değildir) |
+| sfxr.me (retro ses efekti) | npm `jsfxr` | Kod Unlicense. Üretilen sesler için açık bir lisans ifadesi bulunamadı; kullanılabilir, ama oyun satılacaksa kullanıcıya hatırlat |
 | beepbox.co (chiptune müzik) | npm `beepbox` | MIT. Çalma denenmedi |
 | fonts.google.com | npm `@fontsource/<font>` veya `fonts.googleapis.com` | Çoğu OFL, fonta göre kontrol et. Türkçe karakterleri (ğ ş ı İ) dene |
 | freesound.org (ses efekti) | Yalnızca site | Dosya dosya değişir. CC0 tercih et, CC BY ise kaynak yaz, NonCommercial kullanma |
@@ -38,4 +38,4 @@ Siteler ağ ayarında engelliyse "Nereden" sütunundaki kaynaktan al.
 
 - Kullanılan dosyaları depoya ekle, dış siteden yükleme: oyunlar `sw.js` ile çevrimdışı da çalışıyor. Dosya eklenir veya değişirse `sw.js` içindeki listeyi ve önbellek sürümünü güncelle.
 - Kaynak ve çizer adı gerektiren her dosya için oyunun içine görünür bir "Emeği geçenler" bölümü koy.
-- Lisansı belli olmayan dosyayı kullanma.
+- Bunların dışında, lisansı belli olmayan dosyayı kullanma.

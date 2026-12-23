@@ -1,0 +1,26 @@
+User-agent: *
+
+Disallow: /yonetim
+Disallow: /eczaci
+Disallow:/dosyalar
+Disallow:/dosyalar/file
+Disallow:/dosyalar/file/haber
+Disallow:/dosyalar/file/evrak
+Disallow:/dosyalar/file/nkart
+Disallow:/dosyalar/file/recete
+Disallow:/dosyalar/file/sut
+Disallow:/dosyalar/file/upload
+Disallow:/dosyalar/image
+Disallow:/dosyalar/image/haber
+Disallow:/dosyalar/image/etkinlik
+Disallow:/dosyalar/image/bilanco
+Disallow:/dosyalar/image/oda
+Disallow:/dosyalar/image/sut
+Disallow:/dosyalar/image/reklam
+Disallow:/dosyalar/image/uyeler
+Disallow:/dosyalar/image/uresim
+
+
+Allow: /
+User-agent: SemrushBot
+Disallow: /

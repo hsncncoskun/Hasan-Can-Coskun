@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="tr">
+<head>
+<meta charset="utf-8">
+<base href="https://www.adanaeo.org.tr/" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>
+Adana Eczacı Odası</title>
+<meta name="description" content="Türk Eczacıları Birliği 4.Bölge Adana Eczacı Odası">
+<meta name="keywords" content="eczane,eczacı,nöbetçi eczane,ilaç,nöbet,sgk,teb,adana eczacı odası,adana">
+<meta name="robots" content="index, follow">
+<meta name="revisit-after" content="1 days">
+<meta name="author" content="Oben Teknoloji">
+<link rel="shortcut icon" href="img/favicon.ico" />
+<meta property="og:image" content="https://www.adanaeo.org.tr/img/addthis.jpg" />
+<meta name="google-site-verification" content="O0j3S3XWrI0vOSpTlJcgcgtc8O8us1FvoN5hya5cyx8" />
+<link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+<link rel="stylesheet" href="css/fontawesome-stars-o.min.css">
+<link rel="stylesheet" href="style-2026.css">
+<link rel="stylesheet" href="css/responsive-style.css">
+<link rel="stylesheet" href="css/colors/theme-color-5.css" id="changeColorScheme">
+<script src="https://code.jquery.com/jquery-1.9.1.min.js"></script> 
+<script language="Javascript" type="text/javascript"> 
+			  function temizle(temizle){  return temizle.replace(/(<([^>]+)>)/ig,""); } 
+			  $(function() {	
+									document.title = temizle($(".breadcrumb .active").html());
+					
+				  var title = document.title;
+						var alttitle = "Adana Eczacı Odası";
+						window.onblur = function () { document.title = alttitle; };
+						window.onfocus = function () { document.title = title; };
+				        var root = document.querySelector(':root');
+					    var rootStyles = getComputedStyle(root);
+				  
+				});
+
+$(document).ready(function () {
+	$('.fadeinn img:gt(0)').hide();
+	setInterval(function(){$('.fadeinn :first-child').fadeOut().next('img').fadeIn().end().appendTo('.fadeinn');}, 5000);
+});
+</script>
+</head>
+<body class="boxed" data-bg-img="img/bg.png">
+<div class="wrapper">
+  <header class="header--section header--style-1"> 
+            <div class="header--topbar bg--color-2">
+                <div class="container">
+                    <div class="float--left float--xs-none text-xs-center">
+						
+                        <ul class="header--topbar-info nav">
+                            <li><i class="fa fm fa-map-marker"></i>Reşatbey Mah. Adalet Cad. No:24 Seyhan / Adana </li>
+                            <li><i class="fa fm fa-phone"></i>0322 458 10 40</li>
+							<li><i class="fa fm fa-envelope"></i>yonetim@adanaeo.org.tr</li>
+							<li><i class="fa fm fa-print"></i>adanaeczaciodasi@hs03.kep.tr</li>
+                        </ul>
+						
+                    </div>
+
+                    <div class="float--right float--xs-none text-xs-center">
+                        <ul class="header--topbar-action nav">
+                            <li><a href="eczaci" target="_blank"><i class="fa fm fa-user-o"></i>ÜYE GİRİŞİ</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+			
+            <div class="header--mainbar">
+                <div class="container">
+					
+                    <div class="header--logo float--left float--sm-none text-sm-center">
+                        <h1 class="h1">
+                            <a href="https://www.adanaeo.org.tr/" class="btn-link">
+                                <img src="img/logo.png" alt="Adana Eczacı Odası">
+                                <span class="hidden">Adana Eczacı Odası</span>
+                            </a>
+                        </h1>
+                    </div>
+                </div>
+            </div>
+			
+            <div class="header--navbar navbar bd--color-1 bg--color-1" data-trigger="sticky">
+                <div class="container">
+                    <div class="navbar-header">
+                        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#headerNav" aria-expanded="false" aria-controls="headerNav">
+                            <span class="sr-only">Menu</span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </button>
+                    </div>
+
+                    <div id="headerNav" class="navbar-collapse collapse float--left">
+                        <ul class="header--menu-links nav navbar-nav" data-trigger="hoverIntent">
+							<li><a href="#"><i class="fa fa-home"></i></a></li>
+							
+							<li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-users"></i> ODAMIZ<i class="fa flm fa-angle-down"></i></a>
+
+                                <ul class="dropdown-menu">
+                                    									<li><a href="odamiz/yonetim-kurulu"><i class="fa fa-users"></i> Yönetim Kurulu</a></li>
+																		<li><a href="odamiz/denetleme-kurulu"><i class="fa fa-users"></i> Denetleme Kurulu</a></li>
+																		<li><a href="odamiz/haysiyet-divani"><i class="fa fa-users"></i> Haysiyet Divanı</a></li>
+																		<li><a href="odamiz/buyuk-kongre-delegeleri"><i class="fa fa-users"></i> Büyük Kongre Delegeleri</a></li>
+									                                </ul>
+                            </li>
+							
+								<li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-bullhorn"></i> DUYURULAR<i class="fa flm fa-angle-down"></i></a>
+
+                                <ul class="dropdown-menu">
+										   					  <li><a href="duyurular/baskandan" title="Başkandan"><i class="fa fa-arrow-circle-right"></i> Başkandan</a></li>
+				   					  <li><a href="duyurular/guncel-haberler" title="Güncel Haberler"><i class="fa fa-arrow-circle-right"></i> Güncel Haberler</a></li>
+				   					  <li><a href="duyurular/oda-haberleri" title="Oda Haberleri"><i class="fa fa-arrow-circle-right"></i> Oda Haberleri</a></li>
+				   					  <li><a href="duyurular/teb-haberleri" title="Teb'den Gelen Haberler "><i class="fa fa-arrow-circle-right"></i> Teb'den Gelen Haberler </a></li>
+				   					  <li><a href="duyurular/ilac-geri-cekme" title="İlaç Geri Çekme"><i class="fa fa-arrow-circle-right"></i> İlaç Geri Çekme</a></li>
+				   					  <li><a href="duyurular/sgk-duyurulari" title="Sgk'dan Gelen Haberler"><i class="fa fa-arrow-circle-right"></i> Sgk'dan Gelen Haberler</a></li>
+				   					  <li><a href="duyurular/oda-faaliyetleri" title="Oda Faaliyetleri"><i class="fa fa-arrow-circle-right"></i> Oda Faaliyetleri</a></li>
+				   					  <li><a href="duyurular/uyelere-duyurular" title="Üyelere Duyurular"><i class="fa fa-arrow-circle-right"></i> Üyelere Duyurular</a></li>
+				                                    <li><a href="duyurular/tumu" title="Tüm Duyurular"><i class="fa fa-arrows"></i> Tüm Duyurular</a></li>
+                                </ul>
+                            </li>
+							
+							<li class="dropdown megamenu">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-bank"></i> ECZANE İŞLEMLERİ<i class="fa flm fa-angle-down"></i></a>
+								
+                                <ul class="dropdown-menu">
+                                    <li class="dropdown col-md-4">
+                                        <a href="#" class="main-color"><i class="fa fa-bullhorn"></i> ECZACI REHBERİ</a>
+
+                                        <ul class="dropdown-menu">
+											 										<li><a href="eczane-rehberi/1" title="Eczacı Rehberi"><i class="fa fa-book"></i> Eczane İşlemleri</a></li>
+				  										<li><a href="eczane-rehberi/2" title="Eczacı Rehberi"><i class="fa fa-book"></i> Oda İşlemleri</a></li>
+				  										<li><a href="eczane-rehberi/3" title="Eczacı Rehberi"><i class="fa fa-book"></i> Önemli Bilgiler</a></li>
+				  										<li><a href="eczane-rehberi/4" title="Eczacı Rehberi"><i class="fa fa-book"></i> Kurum Sözleşmeleri</a></li>
+				  										<li><a href="eczane-rehberi/5" title="Eczacı Rehberi"><i class="fa fa-book"></i> Diğer İşlemler</a></li>
+				  											<li><a href="hesaplamalar"><i class="fa fa-subscript"></i> Hesaplamalar</a></li>
+                                        </ul>
+                                    </li>
+									
+									<li class="dropdown col-md-4">
+                                        <a href="#" class="main-color"><i class="fa fa-user-md"></i> ÜYELERE ÖZEL İŞLEMLER</a>
+
+                                        <ul class="dropdown-menu">
+                                            <li><a href="eczaci" target="_blank"><i class="fa fa-user-md"></i>  Üye Girişi</a></li>
+											<li><a href="eczaci/kullanici-girisi-recete-odeme;C"  target="_blank"><i class="fa fa-credit-card"></i> C Grubu Reçete Bildir</a></li>
+											<li><a href="eczaci/kullanici-girisi-recete-odeme;K"  target="_blank"><i class="fa fa-credit-card"></i> Kan Ürünü Reçete Bildir</a></li>
+											<li><a href="eczaci/kullanici-girisi-recete-odeme;G"  target="_blank"><i class="fa fa-credit-card"></i> Göç İdaresi Reçete Bildir</a></li>
+											<li><a href="eczaci/kullanici-girisi-recete-odeme;sut-danisma"  target="_blank"><i class="fa fa-question"></i> Sut Danışma</a></li>
+											
+                                        </ul>
+                                    </li>
+									
+									<li class="dropdown col-md-4">
+                                        <a href="#" class="main-color"><i class="fa fa-bullhorn"></i> İLAN PANOSU</a>
+
+                                        <ul class="dropdown-menu">
+                                               									<li>
+                                    <a href="ilanlar/1" title="Devir Eczane">
+                                    <i class="fa fa-bullhorn"></i> Devir Eczane</a>
+									</li>
+                                    									<li>
+                                    <a href="ilanlar/2" title="Eleman">
+                                    <i class="fa fa-bullhorn"></i> Eleman</a>
+									</li>
+                                    									<li>
+                                    <a href="ilanlar/3" title="Mesul Müdür">
+                                    <i class="fa fa-bullhorn"></i> Mesul Müdür</a>
+									</li>
+                                    									<li>
+                                    <a href="ilanlar/4" title="Yardımcı Eczacı">
+                                    <i class="fa fa-bullhorn"></i> Yardımcı Eczacı</a>
+									</li>
+                                    									<li>
+                                    <a href="ilanlar/5" title="Diğer">
+                                    <i class="fa fa-bullhorn"></i> Diğer</a>
+									</li>
+                                                                        <li><a href="ilanlar" title="İlanlar"><i class="fa fa-arrows"></i> Tüm İlanlar</a></li>
+                              <li><a href="eczaci/kullanici-girisi-recete-odeme;ilan-islemleri"  target="_blank"><i class="fa fa-edit"></i> İlan Ekle</a></li>
+                                        </ul>
+                                    </li>
+									
+									
+                                    
+                                </ul>
+                            </li>
+							
+							
+							<li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-folder"></i> DOSYALAR<i class="fa flm fa-angle-down"></i></a>
+
+                                <ul class="dropdown-menu">
+                                    
+                                                                 <li><a href="dosyalar/dilekceler" title="Dilekçeler">
+													<i class="fa fa-file"></i> Dilekçeler</a></li>
+                                                                 <li><a href="dosyalar/receteler" title="Reçeteler">
+													<i class="fa fa-file"></i> Reçeteler</a></li>
+                                                                 <li><a href="dosyalar/formlar" title="Formlar">
+													<i class="fa fa-file"></i> Formlar</a></li>
+                                                                 <li><a href="dosyalar/suriye-receteleri-dilekce-ornekleri" title="Suriye Reçeteleri Dilekçe Örnekleri">
+													<i class="fa fa-file"></i> Suriye Reçeteleri Dilekçe Örnekleri</a></li>
+                                                                 </ul>
+                            </li>
+                            
+							<li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-book"></i> YAYINLAR<i class="fa flm fa-angle-down"></i></a>
+
+                                <ul class="dropdown-menu">
+                                    <li><a href="adeob" title="ADEOB"><i class="fa fa-file"></i> ADEOB</a></li>
+                                                                    <li><a href="dosyalar/calisma-raporlari" title="Çalışma Raporları">
+													<i class="fa fa-file"></i> Çalışma Raporları</a></li>
+                                                                 <li><a href="dosyalar/panel" title="Panel">
+													<i class="fa fa-file"></i> Panel</a></li>
+                                                                 <li><a href="dosyalar/ehaber" title="E-Haber">
+													<i class="fa fa-file"></i> E-Haber</a></li>
+                                 									<li><a href="aylik-faaliyetler" title="Aylık Faaliyetler"><i class="fa fa-file"></i> Aylık Faaliyetler</a></li>
+									<li><a href="yasa-ve-yonetmelikler" title="Eczacılık Yönetmelik"><i class="fa fa-book"></i> Yasa ve Yönetmelikler</a></li>
+                                </ul>
+                            </li>
+							
+								<li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-link"></i> BAĞLANTILAR<i class="fa flm fa-angle-down"></i></a>
+
+                                <ul class="dropdown-menu">
+                                  										<li><a href="baglantilar/hizli-erisim" title="Sık Kullanılanlar">Sık Kullanılanlar</a></li>
+				 										<li><a href="baglantilar/eczaci-odalari" title="Eczacı Odaları">Eczacı Odaları</a></li>
+				 										<li><a href="baglantilar/diger-baglantilar" title="Diğer Bağlantılar">Diğer Bağlantılar</a></li>
+				                                 </ul>
+                            </li>
+							
+							<li><a href="iletisim-bilgilerimiz"><i class="fa fa-map-marker"></i> İLETİŞİM</a></li>
+                            
+                        </ul>
+                    </div>
+
+                    <form action="site-ici-arama" class="header--search-form float--right" autocomplete="off" method="POST" data-form="validate">
+                        <input type="search" name="arama" placeholder="SİTE İÇİ ARAMA" class="header--search-control form-control" required>
+                        <button type="submit" class="header--search-btn btn"><i class="header--search-icon fa fa-search"></i></button>
+                    </form>
+					  
+                </div>
+            </div>
+			
+</header>
+  <div class="main-content--section pbottom--30">
+    <div class="container">
+              
+        
+        
+      <div class="row">
+                <div style="min-height: 800px;">
+          
+
+<style>
+.nobetci { border:solid 1px #b8b7b7;padding:1%; min-height:200px; background-color:#f9f9f9; margin-bottom: 2%;}
+</style>
+
+
+<div class="main--breadcrumb">
+            <div class="container">
+                <ul class="breadcrumb">
+                    <li><a href="/" class="btn-link"><i class="fa fm fa-home"></i>Anasayfa</a></li>
+                    <li class="active"><span>Nöbetçi Eczaneler</span></li>
+                </ul>
+            </div>
+        </div>
+        
+
+
+
+        
+	<h2 class="text-danger mbottom--20 text-center"><strong>Adana 23 Aralık 2026 Bugün Nöbetçi Eczaneler</strong></h2>
+    <div class="col-md-12">
+	<div class="alert alert-success text-center">
+        <h4><strong>Adana Nöbetçi Eczaneleri Akıllı Telefonunuzda!</strong><h4>
+			<p>
+Nöbetçi eczane uygulamasına akıllı telefonlarınıza Google Play Store ve Appstore'dan
+"Nöbetçi Eczane Adana" uygulamasını indirerek ulaşabilirsiniz.<br>
+			<a href="/mobil-uygulama" class="btn btn-md btn-primary" target="_blank"><strong>Detaylı bilgi için tıklayınız.</strong></a></p>
+        </div></div>
+		
+	
+	<div class="col-md-12 mbottom--10">
+				
+		
+               <div class="col-md-4">
+                <h4 class="main-color"><a class="btn btn-block btn-lg btn-default" href="dosyalar/file/nkart/2026-12-23-0-kart.pdf" target="_blank"> <i class="fa fa-print"></i> Adana Günlük Nöbet Kartı</a></h4>
+			</div>
+							    <div class="col-md-4">
+                <h4 class="main-color"><a class="btn btn-block btn-lg btn-default"  href="dosyalar/file/nkart/2026-12-23-1-kart.pdf"  target="_blank"> <i class="fa fa-print"></i> Ceyhan Haftalık Nöbet Kartı</a></h4></div>
+			    			    <div class="col-md-4">
+                <h4 class="main-color"><a class="btn btn-block btn-lg btn-default"  href="dosyalar/file/nkart/2026-12-21-2-kart.pdf"  target="_blank"> <i class="fa fa-print"></i> Kozan Haftalık Nöbet Kartı</a></h4></div>
+			    		</div>			
+		
+							<div class="col-md-12">
+        <h4 class="main-color mbottom--10"><strong>SEYHAN BUGÜN NÖBETÇİ ECZANELER</strong></h4>
+							
+							 								<div class="col-md-6 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>ADIGÜZEL ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											GÜRSELPAŞA MAH. 75001 SOK.GÜRSELPAŞA 1 NO'LU (ROTARY)SAĞLIK OCAĞI KARŞISI SEMT PAZAR ALANI ARKASI											<br>
+											<a class="btn btn-md btn-default" href="tel:05062916263"><i class='fa fa-phone main-color'></i>  05062916263</a>
+										 <a class="btn btn-md btn-default" href="tel:03222616263">03222616263</a>											
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q=37.0131710,35.2799250" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+															<div class="col-md-6 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>ŞAHİNDAL ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											MÜCAHİTLER BULVARI MAS KEBAP VE ZÜBEYDE HANIM ANAOKULU ARKASI 75. YIL SAĞLIK OCAĞI YANI											<br>
+											<a class="btn btn-md btn-default" href="tel:03224539079"><i class='fa fa-phone main-color'></i>  03224539079</a>
+																					
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q=36.999582,35.317545" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+															<div class="col-md-6 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>SOYTOPRAK ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											ŞAKİRPAŞA CAD. ÖMÜR HASTANESİ YANI SİVASLI KAHVESİ KARŞISI											<br>
+											<a class="btn btn-md btn-default" href="tel:03224286565"><i class='fa fa-phone main-color'></i>  03224286565</a>
+																					
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q=36.988168,35.274801" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+															<div class="col-md-6 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>ZAMBAK ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											SÜMER MAH. ŞEHİT YÜZBAŞI BÜLENT ANGIN BULV. NO:67/C BARAJYOLU HASAN USTA KEBAP KARŞISI(SEYHAN DEVLET HASTANESİ CİVARI)											<br>
+											<a class="btn btn-md btn-default" href="tel:05331947208"><i class='fa fa-phone main-color'></i>  05331947208</a>
+																					
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q= 37.020481,35.315723" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+															<div class="col-md-6 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>ORHAN ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											HASTANELER KAVŞAĞI PARK PLAZA OTEL VE YAPI KREDİ BANKASINA VARMADAN SAĞDA NO:69/B											<br>
+											<a class="btn btn-md btn-default" href="tel:03224586902"><i class='fa fa-phone main-color'></i>  03224586902</a>
+																					
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q=37.013768,35.322305" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+															<div class="col-md-6 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>YAREN CİNGÖZ ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											NAMIK KEMAL MAH. NESRİN OLGUN SOK. NO: 60A ESER MARKET ARASI NAMIK KEMAL SAĞLIK OCAĞI ÇAPRAZI											<br>
+											<a class="btn btn-md btn-default" href="tel:03224532946"><i class='fa fa-phone main-color'></i>  03224532946</a>
+																					
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q=37.008726,35.313345" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+															<div class="col-md-6 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>BİLGE ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											YEŞİLEVLER MAH.EMİN DONDURMA 100 MT. İLERİSİ YEŞİLEVLER 2 NOLU ASM YANI											<br>
+											<a class="btn btn-md btn-default" href="tel:03224313161"><i class='fa fa-phone main-color'></i>  03224313161</a>
+																					
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q=37.000264,35.288206" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+															<div class="col-md-6 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>YAREN ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											DAĞLIOĞLU MAH. 14018 SOK. DAĞLIOĞLU 2 NOLU ASM YANI ŞEHİT İDRİS GÜLER ORTAOKULU KARŞISI YENİ YOL GİRİŞİ											<br>
+											<a class="btn btn-md btn-default" href="tel:05013494343"><i class='fa fa-phone main-color'></i>  05013494343</a>
+																					
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q=36.97511672973633,35.31143569946289" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+															<div class="col-md-6 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>ARIKAN ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											FATİH MAH. MÜCAHİTLER CAD. BETİN UN DEĞİRMENİ YAKINI BOĞALAR MAĞAZASI KARŞISI 											<br>
+											<a class="btn btn-md btn-default" href="tel:05382516982"><i class='fa fa-phone main-color'></i>  05382516982</a>
+																					
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q=37.022073,35.292551" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+															<div class="col-md-6 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>YAĞMUR ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											HURMALI MH.BAKIMYURDU CD. NO:86/A MEYDAN ÇOCUK HASTANESİ KARŞISI											<br>
+											<a class="btn btn-md btn-default" href="tel:03224313647"><i class='fa fa-phone main-color'></i>  03224313647</a>
+										 <a class="btn btn-md btn-default" href="tel:05067630597">05067630597</a>											
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q=36.987498,35.315401" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+							                </div>
+													
+							<div class="col-md-12">
+        <h4 class="main-color mbottom--10"><strong>ÇUKUROVA BUGÜN NÖBETÇİ ECZANELER</strong></h4>
+							
+							 								<div class="col-md-6 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>EMREGÜN ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											MAVİ BULVAR ÜZERİ YENİ ÇETİNKAYA KAVŞAĞI İKRAM DONDURMA YANI											<br>
+											<a class="btn btn-md btn-default" href="tel:03222280041"><i class='fa fa-phone main-color'></i>  03222280041</a>
+																					
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q=37.029750,35.299447" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+															<div class="col-md-6 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>PAPATYA ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											KENAN EVREN BULVARI ÜZERİ, YENİ DERMANCAN TIP MERKEZİ KARŞI ÇAPRAZI, BİZİM BÖREKÇİLİK KARŞISI											<br>
+											<a class="btn btn-md btn-default" href="tel:05454228732"><i class='fa fa-phone main-color'></i>  05454228732</a>
+										 <a class="btn btn-md btn-default" href="tel:03224228732">03224228732</a>											
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q=37.044740,35.300867" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+															<div class="col-md-6 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>KÜÇÜKOĞLU ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											ALPARSLAN TÜRKEŞ BULVARI HASAN USTADAN ŞEHİR MERKEZİNE GİDEN METRO YOLU ÜZERİ 500 METREDE HUZUREVLERİ ASM CİVARI											<br>
+											<a class="btn btn-md btn-default" href="tel:03222471414"><i class='fa fa-phone main-color'></i>  03222471414</a>
+																					
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q=37.043518,35.283027" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+															<div class="col-md-6 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>GÜNSER ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											TURGUT ÖZAL BULVARI ÖZEL MEDLİNE ADANA HASTANESİ KARŞISI 											<br>
+											<a class="btn btn-md btn-default" href="tel:3222484800"><i class='fa fa-phone main-color'></i>  3222484800</a>
+																					
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q=37.052033,35.254144" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+							                </div>
+													
+							<div class="col-md-12">
+        <h4 class="main-color mbottom--10"><strong>YÜREĞİR BUGÜN NÖBETÇİ ECZANELER</strong></h4>
+							
+							 								<div class="col-md-6 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>AYDINDAĞ ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											DADALOĞLU MAH.BAŞKENT HASTANESİ OTO PARKI KARŞISI											<br>
+											<a class="btn btn-md btn-default" href="tel:03223299549"><i class='fa fa-phone main-color'></i>  03223299549</a>
+																					
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q=37.003285,35.362473" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+															<div class="col-md-6 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>KÜRŞAT ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											KARATAŞ YOLU ÜZERİ HAVUTLUDA TRAFİK IŞIKLARINDAN SAĞA GİRİLECEK 1 KM İÇERİDE.											<br>
+											<a class="btn btn-md btn-default" href="tel:03223363343"><i class='fa fa-phone main-color'></i>  03223363343</a>
+																					
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q=36.927280,35.341715" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+															<div class="col-md-6 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>KANIK ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											LEVENT MAH. LEVENT GÖÇMEN SAĞLIĞI MERKEZİ YANI KÖPRÜBAŞI KARAKOLU ÇAPRAZI											<br>
+											<a class="btn btn-md btn-default" href="tel:05350510555"><i class='fa fa-phone main-color'></i>  05350510555</a>
+																					
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q=36.980417,35.370284" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+															<div class="col-md-6 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>ILGIN ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											PTT EVLERİ SAĞLIK OCAĞI CİVARI											<br>
+											<a class="btn btn-md btn-default" href="tel:3223297135"><i class='fa fa-phone main-color'></i>  3223297135</a>
+																					
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q=37.019212,35.371614" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+															<div class="col-md-6 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>GERGİN ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											GÜNEŞLİ MAH. 538 SOK. YAMAÇLI SAĞLIK OCAĞI KARŞISI 1000 SOKAK											<br>
+											<a class="btn btn-md btn-default" href="tel:3224533343"><i class='fa fa-phone main-color'></i>  3224533343</a>
+																					
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q=36.975841,35.346088" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+							                </div>
+													
+							<div class="col-md-12">
+        <h4 class="main-color mbottom--10"><strong>SARIÇAM BUGÜN NÖBETÇİ ECZANELER</strong></h4>
+							
+							 								<div class="col-md-6 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>KESKİN ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											ERTUĞRULGAZİ MAH. 18013 SOK NO:14 AYTEKİN KURU ASM YANI											<br>
+											<a class="btn btn-md btn-default" href="tel:03225158483"><i class='fa fa-phone main-color'></i>  03225158483</a>
+										 <a class="btn btn-md btn-default" href="tel:05551603497">05551603497</a>											
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q=37.078076845534596,35.41504525418071" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+															<div class="col-md-6 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>KOZAN SAĞLIK ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											YILDIRIM BEYAZIT MAH.KOZAN CAD.NO:755 ÖZEL BATIKENT CERRAHİ TIP MERKEZİ ÖNÜ											<br>
+											<a class="btn btn-md btn-default" href="tel:03223413113"><i class='fa fa-phone main-color'></i>  03223413113</a>
+																					
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q=37.027260,35.401590" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+							                </div>
+													
+							<div class="col-md-12">
+        <h4 class="main-color mbottom--10"><strong>CEYHAN BUGÜN NÖBETÇİ ECZANELER</strong></h4>
+							
+							 								<div class="col-md-6 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>DOĞA ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											BELEDİYEEVLERİ MAH. İNÖNÜ BULV. NO:319 NO:Z/3 ALİ EKİNCİ SAĞLIK OCAĞI KARŞISI											<br>
+											<a class="btn btn-md btn-default" href="tel:5456059845"><i class='fa fa-phone main-color'></i>  5456059845</a>
+										 <a class="btn btn-md btn-default" href="tel:5400056575">5400056575</a>											
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q=37.04824773625162,35.81129835232697" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+															<div class="col-md-6 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>TEKELİ ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											MODERN EVLER MAHALLESİ ÖZMAYA(LASEFFRE) KARŞI SOKAĞI MURADİYE SAĞLIK OCAĞI YANI											<br>
+											<a class="btn btn-md btn-default" href="tel:03226135474"><i class='fa fa-phone main-color'></i>  03226135474</a>
+										 <a class="btn btn-md btn-default" href="tel:3226123800_">3226123800_</a>											
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q=37.01795928040819,35.80325515611555" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+							                </div>
+													
+							<div class="col-md-12">
+        <h4 class="main-color mbottom--10"><strong>YUMURTALIK BUGÜN NÖBETÇİ ECZANELER</strong></h4>
+							
+							 								<div class="col-md-12 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>AYAS KORKMAZ ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											DERVİŞİYE MAHALLESİ ATATÜRK CADDESİ NO:74 BAYRAK DİREĞİ YANI											<br>
+											<a class="btn btn-md btn-default" href="tel:03226712002"><i class='fa fa-phone main-color'></i>  03226712002</a>
+																					
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q=36.774401,35.793648" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+							                </div>
+													
+							<div class="col-md-12">
+        <h4 class="main-color mbottom--10"><strong>POZANTI BUGÜN NÖBETÇİ ECZANELER</strong></h4>
+							
+							 								<div class="col-md-12 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>ÖZTÜRK ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											POZANTI MERKEZ ASM KARŞISI PAZARTESİ PAZARI SOKAĞI											<br>
+											<a class="btn btn-md btn-default" href="tel:03225813121"><i class='fa fa-phone main-color'></i>  03225813121</a>
+																					
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q=37.433653,34.873299" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+							                </div>
+													
+							<div class="col-md-12">
+        <h4 class="main-color mbottom--10"><strong>İMAMOĞLU BUGÜN NÖBETÇİ ECZANELER</strong></h4>
+							
+							 								<div class="col-md-12 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>TOKLU ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											KOYUN EVİ YOLU LİSE CİVARI											<br>
+											<a class="btn btn-md btn-default" href="tel:03228914636"><i class='fa fa-phone main-color'></i>  03228914636</a>
+																					
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q=37.267400,35.661112" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+							                </div>
+													
+							<div class="col-md-12">
+        <h4 class="main-color mbottom--10"><strong>KOZAN BUGÜN NÖBETÇİ ECZANELER</strong></h4>
+							
+							 								<div class="col-md-6 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>AKÇA ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											HACIUŞAĞI MAH.2 NOLU ASM YANI BÜYÜK CAMİ (HOŞKADEM CAMİ) 250 MT. İLERİSİ YUKARI ÇARŞI İLERİSİ											<br>
+											<a class="btn btn-md btn-default" href="tel:03225162626"><i class='fa fa-phone main-color'></i>  03225162626</a>
+																					
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q=37.443963,35.817310" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+															<div class="col-md-6 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>GEZER ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											ŞEVKİYE MH. GÜNERİ CD. NO:43 ÇARŞAMBA PAZARI CİVARI CUMHURİYET İLKÖĞRETİM OKULU VE  YENİ SAĞLIK OCAĞI KARŞISI											<br>
+											<a class="btn btn-md btn-default" href="tel:03225151341"><i class='fa fa-phone main-color'></i>  03225151341</a>
+																					
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q=37.45107725394055, 35.803299850838194" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+							                </div>
+													
+							<div class="col-md-12">
+        <h4 class="main-color mbottom--10"><strong>TEKİR BUGÜN NÖBETÇİ ECZANELER</strong></h4>
+							
+							 								<div class="col-md-12 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>ŞAHİN ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											TEKİR GİŞELERİ SEMT POLİKLİNİĞİ YANI											<br>
+											<a class="btn btn-md btn-default" href="tel:05425843030"><i class='fa fa-phone main-color'></i>  05425843030</a>
+																					
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q=37.328768,34.793521" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+							                </div>
+													
+							<div class="col-md-12">
+        <h4 class="main-color mbottom--10"><strong>SAİMBEYLİ BUGÜN NÖBETÇİ ECZANELER</strong></h4>
+							
+							 								<div class="col-md-12 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>DEVA ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											SAİMBEYLİ KAYMAKAMLIĞI CİVARI											<br>
+											<a class="btn btn-md btn-default" href="tel:03227612300"><i class='fa fa-phone main-color'></i>  03227612300</a>
+																					
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q=37.984965,36.089012" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+							                </div>
+													
+							<div class="col-md-12">
+        <h4 class="main-color mbottom--10"><strong>KARAİSALI BUGÜN NÖBETÇİ ECZANELER</strong></h4>
+							
+							 								<div class="col-md-12 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>YENİ HASTANE ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											KARAİSALI DEVLET HASTANESİ ACİL KARŞISI											<br>
+											<a class="btn btn-md btn-default" href="tel:03225513400"><i class='fa fa-phone main-color'></i>  03225513400</a>
+																					
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q=37.257336,35.058017" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+							                </div>
+													
+							<div class="col-md-12">
+        <h4 class="main-color mbottom--10"><strong>ALADAĞ BUGÜN NÖBETÇİ ECZANELER</strong></h4>
+							
+							 								<div class="col-md-12 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>ALADAĞ ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											ALADAĞ SAĞLIK OCAĞI CİVARI											<br>
+											<a class="btn btn-md btn-default" href="tel:03225912641"><i class='fa fa-phone main-color'></i>  03225912641</a>
+																					
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q=37.547320,35.395053" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+							                </div>
+													
+							<div class="col-md-12">
+        <h4 class="main-color mbottom--10"><strong>TUFANBEYLİ BUGÜN NÖBETÇİ ECZANELER</strong></h4>
+							
+							 								<div class="col-md-12 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>EMRE ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											İSTİKLAL MH.GİRNE CD.NO:95/A SAĞLIK OCAĞI YANI											<br>
+											<a class="btn btn-md btn-default" href="tel:03227818575"><i class='fa fa-phone main-color'></i>  03227818575</a>
+																					
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q=38.253770,36.217922" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+							                </div>
+													
+							<div class="col-md-12">
+        <h4 class="main-color mbottom--10"><strong>KARATAŞ BUGÜN NÖBETÇİ ECZANELER</strong></h4>
+							
+							 								<div class="col-md-12 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>DEMİRAY ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											KEMALİYE MAH. ATATÜRK CAD. TEDAŞ VE ESKİ POLİS LOJMANI KARŞISI											<br>
+											<a class="btn btn-md btn-default" href="tel:03226814141"><i class='fa fa-phone main-color'></i>  03226814141</a>
+																					
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q=36.570701,35.383230" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+							                </div>
+													
+							<div class="col-md-12">
+        <h4 class="main-color mbottom--10"><strong>FEKE BUGÜN NÖBETÇİ ECZANELER</strong></h4>
+							
+							 								<div class="col-md-12 mbottom--10">
+								<div class="col-md-12 nobetci">
+
+								<div class="col-md-2 ptop--15"><img class="reklam-resim" src="img/epano.gif" alt="Nöbetçi Eczane" title="Nöbetçi Eczane" />
+									</div>
+								<div class=" col-md-10">
+										<h4 class="red"><strong>MERVE ECZANESİ</strong></h4>
+										<p><i class='fa fa-home main-color'></i> 
+											FEKE İLÇE DEVLET HASTANESİ KARŞI ÇAPRAZI											<br>
+											<a class="btn btn-md btn-default" href="tel:03227412424"><i class='fa fa-phone main-color'></i>  03227412424</a>
+																					
+											<a class="btn btn-md btn-default" href="https://www.google.com/maps?q=37.81665761790038,35.92016834603217" target="_blank" title=" Eczanesi Harita Konumu"> <i class="fa fa-map-marker main-color"></i> Harita Konum</a>
+											
+																				</p>
+									</div>
+									<hr>
+									</div>
+									</div>
+							                </div>
+														
+		
+		<div class="col-md-12 ptop--15">
+			<h3 class="bottom--10"><strong>Nöbetçi Eczane Ara</strong></h3><hr>
+
+							<div class="col-md-12 ">
+							<form action=""  name="ara" method="post" autocomplete="off">
+           					<fieldset class="form-group">
+            <div class="col-md-3"><input type="date" name="tarih1" class="form-control" value="2026-12-23" placeholder="Tarih"> </div>
+			<div class="col-md-3"><input type="date" name="tarih2" class="form-control" value="2026-12-23" placeholder="Tarih"> </div>
+            
+            <div class="col-md-3">
+				<select name="ilce" class="form-control">
+					<option value="">İLÇE</option>
+                  					<option value="10">SEYHAN</option>
+										<option value="14">ÇUKUROVA</option>
+										<option value="13">YÜREĞİR</option>
+										<option value="17">SARIÇAM</option>
+										<option value="18">KAMU</option>
+										<option value="19">İCAP NÖBETİ</option>
+										<option value="20">DOĞANKENT</option>
+										<option value="21">TEKİR</option>
+										<option value="22">İNCİRLİK</option>
+										<option value="23">SULUCA</option>
+										<option value="24">KÜRKÇÜLER</option>
+										<option value="25">MİSİS</option>
+										<option value="26">YAKAPINAR</option>
+										<option value="27">GEÇİTLİ</option>
+										<option value="28">KÜÇÜK DİKİLİ</option>
+										<option value="1">ALADAĞ</option>
+										<option value="16">MUSTAFABEYLİ</option>
+										<option value="2">CEYHAN</option>
+										<option value="3">FEKE</option>
+										<option value="4">İMAMOĞLU</option>
+										<option value="5">KARAİSALI</option>
+										<option value="6">KARATAŞ</option>
+										<option value="7">KOZAN</option>
+										<option value="8">POZANTI</option>
+										<option value="9">SAİMBEYLİ</option>
+										<option value="11">TUFANBEYLİ</option>
+										<option value="12">YUMURTALIK</option>
+										<option value="15">NÖBET DIŞI</option>
+										<option value="29">SALBAŞ</option>
+					                              
+					</select>
+								</div>
+            <div class="col-md-3"><input type="submit" name="gnr" class="btn btn-primary" value="ARA"></div>
+								</fieldset>
+						    </form>
+								<hr>
+						    </div>
+					</div>
+        </div>
+                  
+          
+          
+          
+      </div>
+    </div>
+  </div>
+    
+    
+    
+  <footer class="footer--section">
+    <div class="footer--copyright bg--color-1">
+      <div class="social--bg bg--color-1"></div>
+      <div class="container">
+        <p class="text float--left">&copy; 2023 <a style="color:#fff;"  href="/">Adana Eczacı Odası</a>. Tüm hakları saklıdır.</p>
+        <ul class="nav social float--right">
+          <li><a href="https://www.obenteknoloji.com" target="_blank"><i class="fa fa-code"></i> OBEN</a></li>
+        </ul>
+        <ul class="nav links float--right">
+          <li><a href="/">Anasayfa</a></li>
+          <li><a href="eczaci" target="_blank">Üye Girişi</a></li>
+          <li><a href="iletisim-bilgilerimiz">İletişim</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+    
+    
+    
+</div>
+<div id="stickySocial" class="sticky--right">
+  <ul class="nav">
+    <li> <a href="https://www.facebook.com/4bolgeadeo/" target="_blank"> <i class="fa fa-facebook"></i> <span>Facebook Sayfamız</span> </a> </li>
+    <li> <a href="https://twitter.com/adanaeczaciodas" target="_blank"> <i class="fa fa-twitter"></i> <span>Twitter Hesabımız</span> </a> </li>
+    <li> <a href="https://www.instagram.com/adanaeczaciodasi/" target="_blank"> <i class="fa fa-instagram"></i> <span>Instagram Hesabımız</span> </a> </li>
+    <li> <a href="https://www.youtube.com/@adanaeczacodas5554" target="_blank"> <i class="fa fa-youtube-play"></i> <span>Youtube Kanalımız</span> </a> </li>
+  </ul>
+</div>
+    
+    
+<link rel="stylesheet" href="css/tabs.css" />
+<script src="js/tabs.jquery.js"></script>
+
+	
+	<style>
+             
+                
+		.modal1 {
+                    display: none;
+                    position: fixed;
+                    z-index: 1005;
+                    padding-bottom: 0;
+                    bottom: 0px; left: 0px; right: 0px;
+                    width: 100%;
+                    overflow: hidden;
+                    background-color: rgb(0, 0, 0);
+                    background-color: rgba(0, 0, 0, 0);
+                }
+
+                .modal-content {
+                    background-color: #fefefe;
+                    margin: auto;
+                    padding: 0 5px;
+                    border: 1px solid #eded;
+                    width: 97%;
+
+                }
+
+                .modal-content>.header h4 {
+                    margin-block-start: 0.8em !important;
+                    margin-block-end: 0.8em !important;
+                    text-align: center;
+                }
+
+                .modal-content>.header {
+                    display: flex;
+                    justify-content: space-between;
+                }
+
+                .modal-content>.header .close {
+                    font-size: 28px;
+                    cursor: pointer;
+                    font-weight: bolder;
+
+                }
+
+                .modal-inner {
+                    display: flex;
+                    margin: 2px;
+                    justify-content: space-between;
+                    flex-wrap: no-wrap;
+                }
+
+                .modal-inner .hide {
+                    display: none;
+                }
+
+                .modal-inner>.col-left,
+                .modal-inner>.col {
+                    min-width: 30%;
+                    max-width: 70%;
+                    float: left;
+                    text-align: justify;
+                    padding: 5px;
+                    margin: 5px;
+                }
+
+                .modal-inner>.col-right {
+                    max-width: 30%;
+                    display: inline;
+                    padding: 5px;
+                    margin: 5px;
+                }
+
+                .modal-content button {
+                    min-width: 80px;
+                    height: 50px;
+                    font-size: 14px;
+                    border: 0;
+                    border-radius: 3px;
+                    margin: 3px 0;
+                    font-weight: 500;
+                    cursor: pointer;
+                }
+
+                .modal-content button:hover,
+                .modal-content button:focus {
+                    border-bottom: 2px solid #000;
+                    color: #000;
+                }
+
+
+
+                .col.management>div {
+                    width: 98%;
+                    background-color: #6495ed44;
+                    margin: 3px;
+                    padding: 3px;
+                    display: flex;
+                    flex-wrap: wrap;
+                    float: left;
+                }
+
+                .col.management>div>div:nth-child(1),
+                .col.management>div>div:nth-child(2) {
+                    min-width: 49%;
+                }
+
+                .col.management>div>div:nth-child(1) {
+                    text-align: start;
+                    text-indent: 0.3em;
+                    font-weight: 700;
+                }
+
+                .col.management>div>div:nth-child(2) {
+                    text-align: end;
+                    text-indent: 1em;
+                }
+
+                .col.management>div>div:nth-child(3) {
+                    min-width: 98%;
+                    font-size: smaller;
+                }
+            </style>
+	<div id="myModal" class="modal1">
+                    <div class="modal-content">
+                        <div class="header">
+                            <div>
+                                <h4><strong>Çerez Ayarları</strong></h4>
+                            </div>
+                            <div>
+                                <span class="close">×</span>
+                            </div>
+                        </div>
+                        <div class="modal-inner">
+                            <div class="col-left">
+                                <p>
+                                    Web sitemizdeki içeriklerden en iyi şekilde yararlanmanızı sağlamak için 6698 Sayılı Kişisel Verilerin korunması Kanunu'na (KVKK) ve Avrupa Birliği Veri Koruma Tüzüğü'ne (GDPR) uygun olarak çerezleri kullanıyoruz. Sitenin düzgün çalışması için gerekli zorunlu çerezlerin kullanılmasını istemiyorsanız ziyaretinizi sonlandırmalısınız. Diğer çerezler yönünden ise lütfen tercihlerinizi belirleyiniz.
+
+                                </p>
+                                <p>
+                                    <a target="_new" class="btn btn-block btn-success" href="https://www.adanaeo.org.tr/cerez-aydinlatma-metni">Çerez Aydınlatma Metni</a>
+                                </p>
+
+                            </div>
+                            <div class="col management">
+                                <div>
+                                    <div class="subject">Zorunlu Çerezler</div>
+                                    <div class="check" style="color:#198754">Her zaman aktif</div>
+                                    <div class="detail">
+                                        Kullanıcı deneyiminin tutarlılığı için bir tarayıcı oturumu sırasında bir kullanıcı durumunu korumak için kullanılır. Tarayıcı oturumu sona erdiğinde varsayılan olarak çerez yok edilir.
+                                    </div>
+
+                                </div>
+                                <div>
+                                    <div class="subject">Analitik Çerezler</div>
+                                    <div class="check">
+                                        <input type="checkbox" id="statCheck">
+                                    </div>
+                                    <div class="detail">
+                                        Kullanıcılarımız için web sitesi deneyimini optimize etmek için analitik çerezler kullanıyoruz. Bu analitik çerezler ile web sitemizin kullanımı hakkında bilgi ediniyoruz.
+                                    </div>
+
+                                </div>
+                                <div>
+                                    <div class="subject">Fonksiyonel Çerezler</div>
+                                    <div class="check">
+                                        <input type="checkbox" id="statCheckOpt">
+                                    </div>
+                                    <div class="detail">
+                                        Bu tanımlama bilgisi, ziyaretçilerin bir dizi ağ ve paylaşım platformuyla içerik paylaşmasını sağlamak için web sitelerine yaygın olarak gömülü olan AddThis sosyal paylaşım aracıyla ilişkilidir. Güncellenmiş bir sayfa paylaşım sayısını saklar. İnternet sitesinde yer alan haberlerin sosyal medyada paylaşılması için kullanılmaktadır.
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="col-right">
+                                <button type="button" class="allowAll btn btn-md btn-success">Tümünü Onayla</button>
+                                <button type="button" class="openOption btn btn-md btn-info">Tercihleri Belirle</button>
+                                <button type="button" class="allow btn btn-md btn-primary">Tercihlerimi Kaydet</button>
+                                <button type="button" class="deny btn btn-md btn-danger">Reddet</button>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+	
+
+	<script>
+		   $(function () {
+            $("#tabNews").organicTabs({
+                "speed": 200
+            });
+
+        });
+		  
+		
+            let analiz = false;
+            function cookieStatus() {
+                let lsStatus = localStorage.getItem('cmc_status');
+                return (lsStatus != "allow") ? false : true;
+            }
+            analiz = cookieStatus();
+            if (analiz) {
+            (function (i, s, o, g, r, a, m) {
+                i['GoogleAnalyticsObject'] = r;
+                i[r] = i[r] || function () {
+                    (i[r].q = i[r].q || []).push(arguments)
+                }, i[r].l = 1 * new Date();
+                a = s.createElement(o),
+                        m = s.getElementsByTagName(o)[0];
+                a.async = 1;
+                a.src = g;
+                m.parentNode.insertBefore(a, m)
+            })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
+            
+                ga('create', 'UA-10777232-1', 'auto');
+                ga('send', 'pageview');
+            }
+
+                let modal = document.getElementById("myModal");
+
+                let closeBtn = document.querySelector(".close");
+                let optionBtn = document.querySelector("button.openOption");
+                let allowAllBtn = document.querySelector("button.allowAll");
+                let denyBtn = document.querySelector("button.deny");
+                let allowBtn = document.querySelector("button.allow");
+
+                allowAllBtn.onclick = function () {
+                    saveAndExit('allowAll')
+                };
+                allowBtn.onclick = function () {
+                    saveAndExit('allow')
+                };
+                denyBtn.onclick = function () {
+                    saveAndExit('deny')
+                };
+		        document.querySelector('.management').style.display = "none";
+		allowBtn.style.display = "none";
+                optionBtn.onclick = function () {
+                    document.querySelector('.management').style.display = "grid";
+                    optionBtn.style.display = "none";
+					allowBtn.style.display = "block";
+                    document.querySelector('button.allow').style.display = "block";
+                }; 
+                closeBtn.onclick = function () {
+                    modal.style.display = "none";
+                }
+
+
+                function saveAndExit(type) {
+
+                    if (type == "allowAll") {
+                        localStorage.setItem('cmc_status', 'allow');
+                        localStorage.setItem('_cmc_status', 'allow');
+                    } else if (type == "deny") {
+                        localStorage.setItem('cmc_status', 'deny');
+                        localStorage.setItem('_cmc_status', 'deny');
+                    } else if (type == "allow") {
+                        let check = document.getElementById("statCheck").checked;
+                        if (check) {
+                            localStorage.setItem('cmc_status', 'allow');
+                        } else {
+                            localStorage.setItem('cmc_status', 'deny');
+                        }
+                        checkOpt = document.getElementById("statCheckOpt").checked;
+                        if (checkOpt) {
+                            localStorage.setItem('_cmc_status', 'allow');
+                        } else {
+                            localStorage.setItem('_cmc_status', 'deny');
+                        }
+                    }
+                    modal.style.display = "none";
+                }
+
+                function showCookieWindow() {
+                    let lsStatus = localStorage.getItem('cmc_status');
+                    if (lsStatus == "allow" || lsStatus == "deny") {
+                        return false;
+                    }
+                    return true;
+                }
+
+
+                if (showCookieWindow()) {
+                    modal.style.display = "block";
+                }
+            </script>
+	
+    
+<div id="backToTop"> <a href="#"><i class="fa fa-angle-double-up"></i></a> </div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script> 
+<script src="js/jquery.sticky.min.js"></script> 
+<script src="js/jquery.hoverIntent.min.js"></script> 
+<script src="js/jquery.marquee.min.js"></script> 
+<script src="js/jquery.validate.min.js"></script> 
+<script src="js/isotope.min.js"></script> 
+<script src="js/resizesensor.min.js"></script> 
+<script src="js/theia-sticky-sidebar.min.js"></script> 
+<script src="js/jquery.zoom.min.js"></script> 
+    <script src="js/retina.min.js"></script>
+<script src="js/jquery.barrating.min.js"></script> 
+<script src="js/main.js"></script> 
+    
+    
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-10777232-1"></script> 
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'UA-10777232-1');
+</script>
+</body>
+</html>

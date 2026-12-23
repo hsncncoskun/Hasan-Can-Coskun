@@ -1,0 +1,2 @@
+https://www.adanaeo.org.tr/robots.txt 200 187 1.302721
+https://www.adanaeo.org.tr/nobetci-eczaneler 200 11765 1.106607

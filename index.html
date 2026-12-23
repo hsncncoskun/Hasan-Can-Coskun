@@ -110,8 +110,8 @@ label input,label select{display:block;width:100%;height:48px;margin-top:4px;pad
 <label>Ad<input id="name" maxlength="40" placeholder="Örn. Netflix"></label>
 <div class="two"><label>Tutar<input id="price" inputmode="decimal" placeholder="149,99"></label>
 <label>Para birimi<select id="cur"><option value="TRY">₺ Lira</option><option value="USD">$ Dolar</option><option value="EUR">€ Euro</option><option value="GBP">£ Sterlin</option></select></label></div>
-<div class="two"><label>Sıklık<select id="cyc"><option value="m">Her ay</option><option value="w">Her hafta</option><option value="q">3 ayda bir</option><option value="y">Her yıl</option></select></label>
-<label>Ödeme tarihi<input id="start" type="date"></label></div>
+<label>Sıklık<select id="cyc"><option value="m">Her ay</option><option value="w">Her hafta</option><option value="q">3 ayda bir</option><option value="y">Her yıl</option></select></label>
+<div class="two"><label>Ödeme tarihi<input id="start" type="date"></label><label>Son ödeme (isteğe bağlı)<input id="end" type="date"></label></div>
 <div id="cols" role="group" aria-label="Renk"></div><p id="err" role="alert"></p>
 <div class="act"><button type="button" id="del">Sil</button><button type="button" id="can">Vazgeç</button><button class="go">Kaydet</button></div></form></dialog>
 <dialog id="dd" aria-labelledby="dt"><h2 id="dt"></h2><div id="dl"></div><div class="act"><button id="dc">Kapat</button><button class="go" id="da">Bu güne ekle</button></div></dialog>
@@ -120,7 +120,7 @@ label input,label select{display:block;width:100%;height:48px;margin-top:4px;pad
 <div class="two"><label>Ne zaman<select id="rw"><option value="1">1 gün önce</option><option value="0">Ödeme günü</option><option value="2">İkisi de</option></select></label>
 <label>Saat<input id="rt" type="time" value="09:00"></label></div>
 <div class="act"><button class="go" id="ics">Takvime ekle</button><button id="icss">Dosyayı paylaş</button></div>
-<h2 style="margin-top:28px">Yedek</h2><div class="act"><button id="bk">Yedek al</button><button id="rs">Geri yükle</button><button id="sc">Kapat</button></div>
+<h2 style="margin-top:28px">Yedek</h2><div class="act"><button id="bk">Yedek al</button><button id="rs">Geri yükle</button><button id="sc">Kapat</button></div><p style="margin-top:14px;font-size:14px;color:var(--mute)">Geri yükleme mevcut kayıtlarını silmez, dosyadakileri ekler. Sürüm 2</p>
 <input id="fi" type="file" accept=".json,application/json" hidden></dialog>
 <div id="toast" role="status" hidden><span></span><button>Geri al</button></div>
 <script>{
@@ -137,11 +137,12 @@ const fmt=(n,c)=>{try{return new Intl.NumberFormat('tr-TR',{style:'currency',cur
 const DEMO=[['Müzik',99.9,'m',3,3],['Dizi ve film',229.9,'m',28,0],['Bulut depolama',49.9,'m',24,5],['Spor salonu',1250,'m',11,7],['İnternet',649,'m',19,2],['Gazete',75,'m',26,6]].map(([name,price,cyc,d,c],i)=>({id:'demo'+i,name,price,cur:'TRY',cyc,start:iso(new Date(day().getFullYear(),day().getMonth()-2,d)),color:c}));
 let subs=[],demo=true,ready=false,Y=day().getFullYear(),M=day().getMonth(),by='d',edit=null,color=0,busy=false,store=null,openDay=null;
 
-const occ=(s,y,m)=>{ // o ayın ödeme günleri
+const occ=(s,y,m)=>{const e=s.end?par(s.end):null;return days(s,y,m).filter(d=>!e||new Date(y,m,d)<=e)};
+const days=(s,y,m)=>{ // o ayın ödeme günleri
   const a=par(s.start),df=(y-a.getFullYear())*12+m-a.getMonth();if(!(df>=0))return[];
   if(s.cyc==='w'){const r=[];for(let d=1;d<=dim(y,m);d++){const g=gap(a,new Date(y,m,d));if(g>=0&&g%7===0)r.push(d)}return r}
   return df%({m:1,q:3,y:12}[s.cyc]||1)?[]:[Math.min(a.getDate(),dim(y,m))]};
-const next=s=>{const t=day();for(let i=0;i<13;i++){const b=new Date(t.getFullYear(),t.getMonth()+i,1);for(const d of occ(s,b.getFullYear(),b.getMonth())){const x=new Date(b.getFullYear(),b.getMonth(),d);if(x>=t)return x}}return par(s.start)};
+const next=s=>{const t=day();for(let i=0;i<13;i++){const b=new Date(t.getFullYear(),t.getMonth()+i,1);for(const d of occ(s,b.getFullYear(),b.getMonth())){const x=new Date(b.getFullYear(),b.getMonth(),d);if(x>=t)return x}}return s.end&&par(s.end)<t?null:par(s.start)};
 const list=()=>demo&&ready?DEMO:subs;
 const month=(y,m)=>list().flatMap(s=>occ(s,y,m).map(d=>({s,d})));
 const sums=a=>{const o={};for(const[c,v]of a)o[c]=(o[c]||0)+v;return o};
@@ -170,10 +171,10 @@ function head(){
   $('lab').textContent=k===0?'Bu ay kalan':AY[M]+(k<0?' ayında ödenen':' ayında ödenecek');
   $('oth').textContent=Object.keys(o).filter(c=>c!==mc).map(c=>'+ '+fmt(o[c],c)).join('  ')}
 function low(){
-  const t=day(),a=list().map(s=>({s,n:next(s)})).sort((x,y)=>by==='d'?x.n-y.n:y.s.price-x.s.price);
+  const t=day(),a=list().map(s=>({s,n:next(s)})).sort((x,y)=>!x.n-!y.n||(by==='d'?x.n-y.n:y.s.price-x.s.price));
   $('sort').textContent=by==='d'?'Tarihe göre':'Tutara göre';
-  $('list').innerHTML=a.map(({s,n})=>{const g=gap(t,n);return`<li><button data-id="${esc(s.id)}">${tile(s)}<span class="nm"><b>${esc(s.name)}</b><small class="${g<4?'soon':''}">${n.getDate()} ${AY[n.getMonth()]}, ${g===0?'bugün':g===1?'yarın':g+' gün sonra'}</small></span><span class="pr"><b>${esc(fmt(s.price,s.cur))}</b><small>${CYC[s.cyc]||''}</small></span></button></li>`}).join('');
-  const o=sums(list().map(s=>[s.cur,s.price*(AVG[s.cyc]||1)])),j=f=>Object.keys(o).map(c=>esc(fmt(o[c]*f,c))).join(' + ');
+  $('list').innerHTML=a.map(({s,n})=>{const g=n?gap(t,n):99;return`<li><button data-id="${esc(s.id)}">${tile(s)}<span class="nm"><b>${esc(s.name)}</b><small class="${g<4?'soon':''}">${n?`${n.getDate()} ${AY[n.getMonth()]}${n.getFullYear()>t.getFullYear()+(n.getMonth()>t.getMonth()?0:1)?' '+n.getFullYear():''}, ${g===0?'bugün':g===1?'yarın':g+' gün sonra'}`:'Bitti'}</small></span><span class="pr"><b>${esc(fmt(s.price,s.cur))}</b><small>${CYC[s.cyc]||''}</small></span></button></li>`}).join('');
+  const o=sums(a.filter(x=>x.n).map(({s})=>[s.cur,s.price*(AVG[s.cyc]||1)])),j=f=>Object.keys(o).map(c=>esc(fmt(o[c]*f,c))).join(' + ');
   $('tot').innerHTML=a.length?`<p><b>${j(1)}</b>aylık ortalama</p><p><b>${j(12)}</b>yıllık toplam</p>`:''}
 function draw(){if(!busy)$('pA').innerHTML=page(Y,M);head();low()}
 
@@ -217,9 +218,9 @@ $('cols').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.i)}
 function form(s,start,v){
   if(!ready)return toast('Kayıtlar henüz yüklenmedi');
   edit=s?s.id:null;$('ft').textContent=s?'Aboneliği düzenle':'Yeni abonelik';$('del').hidden=!s;$('pre').hidden=!!s;$('pre').style.display=s?'none':'';$('err').textContent='';
-  const x=v||(s?{...s,price:String(s.price).replace('.',',')}:{name:'',price:'',cur:mainCur(),cyc:'m',start:start||iso(day()),color:Math.floor(Math.random()*8)});
-  for(const k of['name','price','cur','cyc','start'])$(k).value=x[k];pick(x.color);$('fd').showModal()}
-const vals=()=>({name:$('name').value,price:$('price').value,cur:$('cur').value,cyc:$('cyc').value,start:$('start').value,color});
+  const x=v||(s?{...s,price:String(s.price).replace('.',',')}:{name:'',price:'',cur:mainCur(),cyc:'m',start:start||iso(day()),end:'',color:Math.floor(Math.random()*8)});
+  for(const k of['name','price','cur','cyc','start','end'])$(k).value=x[k]||'';pick(x.color);$('fd').showModal()}
+const vals=()=>({name:$('name').value,price:$('price').value,cur:$('cur').value,cyc:$('cyc').value,start:$('start').value,end:$('end').value,color});
 const open=id=>{if(id.startsWith('demo'))return form(null);const s=subs.find(x=>x.id===id);if(s)form(s)};
 $('add').onclick=()=>form(null);$('can').onclick=()=>$('fd').close();
 $('list').onclick=e=>{const b=e.target.closest('[data-id]');if(b)open(b.dataset.id)};
@@ -227,7 +228,7 @@ $('dl').onclick=e=>{const b=e.target.closest('[data-id]');if(b){$('dd').close();
 $('sort').onclick=()=>{by=by==='d'?'p':'d';low()};
 const num=s=>{s=s.replace(/[^\d.,]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return s?Number(s):NaN};
 $('f').onsubmit=e=>{e.preventDefault();const v=vals(),p=num(v.price);v.name=v.name.trim();
-  if(!v.name)return $('err').textContent='Bir ad yaz.';if(!(p>0&&p<1e8))return $('err').textContent='Tutarı 149,99 gibi yaz.';if(!v.start)return $('err').textContent='Ödeme tarihini seç.';
+  if(!v.name)return $('err').textContent='Bir ad yaz.';if(!(p>0&&p<1e8))return $('err').textContent='Tutarı 149,99 gibi yaz.';if(!v.start)return $('err').textContent='Ödeme tarihini seç.';if(v.end&&v.end<v.start)return $('err').textContent='Son ödeme, ödeme tarihinden önce olamaz.';
   const s={...v,price:Math.round(p*100)/100,id:edit||'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)};$('fd').close();put(s)};
 $('del').onclick=()=>{const s=subs.find(x=>x.id===edit);$('fd').close();if(s)drop(s)};
 let tt;function toast(m,undo){const t=$('toast');t.children[0].textContent=m;t.children[1].hidden=!undo;t.children[1].onclick=()=>{t.hidden=true;undo()};t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,6000)}
@@ -249,7 +250,7 @@ function rule(s){const a=par(s.start),d=a.getDate(),dd=d>28?'BYMONTHDAY='+Array.
 function ics(){const w=$('rw').value,t=($('rt').value||'09:00').replace(':','')+'00',now=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
   const al=(x,s)=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+et(s.name),'TRIGGER:'+x,'END:VALARM'];
   const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Abonelik takvimi//TR','CALSCALE:GREGORIAN'];
-  for(const s of subs)L.push('BEGIN:VEVENT','UID:'+s.id+'@abonelik','DTSTAMP:'+now,'DTSTART:'+D8(next(s))+'T'+t,'DURATION:PT15M','RRULE:'+rule(s),'SUMMARY:'+et(s.name+' ödemesi: '+fmt(s.price,s.cur)),'TRANSP:TRANSPARENT',...(w!=='0'?al('-P1D',s):[]),...(w!=='1'?al('PT0S',s):[]),'END:VEVENT');
+  for(const s of subs.filter(next))L.push('BEGIN:VEVENT','UID:'+s.id+'@abonelik','DTSTAMP:'+now,'DTSTART:'+D8(next(s))+'T'+t,'DURATION:PT15M','RRULE:'+rule(s)+(s.end?';UNTIL='+D8(par(s.end))+'T235959':''),'SUMMARY:'+et(s.name+' ödemesi: '+fmt(s.price,s.cur)),'TRANSP:TRANSPARENT',...(w!=='0'?al('-P1D',s):[]),...(w!=='1'?al('PT0S',s):[]),'END:VEVENT');
   L.push('END:VCALENDAR');return give('abonelikler.ics','text/calendar',L.join('\r\n')+'\r\n')}
 const need=f=>()=>{if(!subs.length){$('sd').close();return toast('Önce bir abonelik ekle')}f()};
 $('more').onclick=()=>$('sd').showModal();$('sc').onclick=()=>$('sd').close();
@@ -257,9 +258,9 @@ $('ics').onclick=need(()=>down(ics()));$('icss').onclick=need(()=>share(ics()));
 $('bk').onclick=need(()=>share(give('abonelik-yedek-'+iso(day())+'.json','application/json',JSON.stringify({v:1,subs},null,1))));
 $('rs').onclick=()=>$('fi').click();
 $('fi').onchange=async()=>{const f=$('fi').files[0];$('fi').value='';$('sd').close();if(!f)return;
-  try{const a=JSON.parse(await f.text()).subs.filter(ok).map(s=>({id:String(s.id),name:s.name.slice(0,40),price:s.price,cur:['TRY','USD','EUR','GBP'].includes(s.cur)?s.cur:'TRY',cyc:CYC[s.cyc]?s.cyc:'m',start:s.start,color:COL[s.color]?+s.color:7}));if(!a.length)throw 0;
-    const old=subs;save(a,write,a.length+' abonelik geri yüklendi',()=>save(old,write,'Geri alındı'))}catch{toast('Bu dosya geçerli bir yedek değil')}};
-function boot(){let a=[];try{a=JSON.parse(localStorage.getItem(K))||[]}catch{}set(a.filter(ok));navigator.storage?.persist?.().catch(()=>{});navigator.serviceWorker?.register('sw.js').catch(()=>{})}
+  try{const a=JSON.parse(await f.text()).subs.filter(ok).map(s=>({id:String(s.id),name:s.name.slice(0,40),price:s.price,cur:['TRY','USD','EUR','GBP'].includes(s.cur)?s.cur:'TRY',cyc:CYC[s.cyc]?s.cyc:'m',start:s.start,end:/^\d{4}-\d\d-\d\d$/.test(s.end)?s.end:'',color:COL[s.color]?+s.color:7}));if(!a.length)throw 0;
+    const old=subs,nm=s=>s.name.trim().toLocaleLowerCase('tr'),keep=subs.filter(s=>!a.some(x=>x.id===s.id||nm(x)===nm(s)));save([...keep,...a],write,a.length+' kayıt eklendi',()=>save(old,write,'Geri alındı'))}catch{toast('Bu dosya geçerli bir yedek değil')}};
+function boot(){let a=[];try{a=JSON.parse(localStorage.getItem(K))||[]}catch{}set(a.filter(ok));navigator.storage?.persist?.().catch(()=>{});const sw=navigator.serviceWorker;if(sw){const had=sw.controller;sw.addEventListener('controllerchange',()=>{if(had&&!document.querySelector('dialog[open]'))location.reload()});sw.register('sw.js').catch(()=>{})}}
 boot();
 let td=iso(day());document.addEventListener('visibilitychange',()=>{if(!document.hidden&&iso(day())!==td){td=iso(day());draw()}});
 }</script></body></html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Adana nöbetçi eczane</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Eczane">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#cf2e1c" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#38100b" media="(prefers-color-scheme:dark)">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#cf2e1c,#38100b);--on:light-dark(#fff,#ffe9e4);--paper:light-dark(#fff,#211c1b);--ink:light-dark(#1b1412,#f6ece9);--mute:light-dark(#6f6461,#b3a5a1);--line:light-dark(#efe9e7,#3a3230);--under:light-dark(#eadfdc,#171312);--roll1:light-dark(#fff,#5a4f4c);--roll2:light-dark(#c9bebb,#1a1514);--act:light-dark(#cf2e1c,#ff8a76);--acton:light-dark(#fff,#2a0a05)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+a{color:inherit;text-decoration:none}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+h1,h2,h3,p{margin:0}[hidden]{display:none!important}
+.in{max-width:440px;margin:auto}
+.top{color:var(--on);padding:calc(18px + env(safe-area-inset-top)) 16px 34px}.top :focus-visible{outline-color:var(--on)}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+h1{font-size:18px;font-weight:600}
+#near{height:44px;padding:0 18px;border-radius:22px;background:var(--on);color:var(--bg);font-weight:600}
+.cal{position:relative;color:var(--ink);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.cal::before{content:"";position:absolute;inset:14px 5px -6px;border-radius:20px;background:var(--under);box-shadow:0 14px 26px #0004}
+.pg{position:relative;z-index:1;background:var(--paper);border-radius:18px;padding:28px 18px 0;min-height:216px;display:flex;flex-direction:column}
+#pB{position:absolute;inset:0;z-index:2}
+#roll{position:absolute;z-index:3;left:-7px;right:-7px;top:0;border-radius:9px/50%;background:linear-gradient(var(--roll2),var(--roll1) 38%,var(--roll1) 55%,var(--roll2));box-shadow:0 12px 18px -4px #0006;display:none;pointer-events:none}
+#rings{position:absolute;z-index:4;top:-11px;left:26px;right:26px;display:flex;justify-content:space-between;pointer-events:none}
+#rings i{width:7px;height:27px;border-radius:4px;background:linear-gradient(90deg,#55504f,#f4f1f0 45%,#77706e);box-shadow:0 2px 2px #0004}
+.day{display:flex;gap:18px;align-items:center;flex:1}
+.day b{font-size:104px;line-height:.95;font-weight:700;letter-spacing:-.05em;color:var(--act);font-variant-numeric:tabular-nums}
+.day h2{font-size:23px;line-height:1.15}.day p{color:var(--mute);margin-top:4px}
+.ft{display:flex;align-items:center;justify-content:space-between;height:48px;margin:0 -8px 0 -10px}
+.nav{width:44px;height:44px;border-radius:50%}.nav:disabled{opacity:.25}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.ft span{flex:1;text-align:center;color:var(--mute);font-size:14px}
+.low{background:var(--paper);padding:20px 16px calc(40px + env(safe-area-inset-bottom));min-height:60vh}
+.warn{background:var(--act);color:var(--acton);border-radius:14px;padding:12px 16px;margin-bottom:16px;font-weight:500}.warn a{text-decoration:underline}
+#q{width:100%;height:48px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);padding:0 14px;font-size:16px}
+#chips{display:flex;gap:8px;overflow-x:auto;margin:12px -16px 4px;padding:3px 16px;scrollbar-width:none}
+#chips button{flex:none;height:44px;padding:0 16px;border-radius:22px;background:var(--line);font-size:15px;font-weight:500}
+#chips [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#list{list-style:none;margin:0;padding:0}
+#list li{padding:18px 0;border-bottom:1px solid var(--line)}
+.h{display:flex;justify-content:space-between;gap:12px;align-items:baseline}h3{font-size:18px}
+.h span{flex:none;font-size:14px;color:var(--mute)}.h .km{color:var(--act);font-weight:600}
+#list p{color:var(--mute);margin:4px 0 12px;font-size:15px}
+.go{display:flex;gap:8px;flex-wrap:wrap}.go a{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 16px;border-radius:23px;background:var(--line);font-weight:600;font-size:15px}
+.go a{white-space:nowrap}.go .c{flex:1 0 auto;background:var(--act);color:var(--acton)}
+.src{color:var(--mute);font-size:14px;margin-top:20px}.src a{text-decoration:underline}
+@media(min-width:860px){.app{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}.top{padding:32px}.low{padding:36px 40px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="app"><section class="top"><div class="in">
+<div class="bar"><h1>Adana nöbetçi eczane</h1><button id="near">En yakın</button></div>
+<div class="cal" id="cal"><div class="pg" id="pA"></div><div class="pg" id="pB" hidden></div><div id="roll"></div><div id="rings"></div></div>
+</div></section>
+<section class="low"><div class="in">
+<p class="warn" id="warn" role="status" hidden></p>
+<input id="q" type="search" placeholder="Eczane, mahalle ya da cadde ara" aria-label="Ara" autocomplete="off">
+<div id="chips" role="group" aria-label="İlçe"></div>
+<ul id="list"></ul>
+<p class="src">Kaynak: <a href="https://www.adanaeo.org.tr/nobetci-eczaneler">Adana Eczacı Odası</a>. Nöbetler gün içinde değişebilir, gitmeden önce ara. <span id="ins" hidden>Ana ekrana eklemek için Safari'de Paylaş, sonra Ana Ekrana Ekle.</span></p>
+</div></section></div>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const AY='Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık'.split(' '),GUN='Pazar Pazartesi Salı Çarşamba Perşembe Cuma Cumartesi'.split(' ');
+const SRC='https://raw.githubusercontent.com/hsncncoskun/Hasan-Can-Coskun/main/nobetci-eczane/veri.json',SITE='https://www.adanaeo.org.tr/nobetci-eczaneler';
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('nobet-'+k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem('nobet-'+k,JSON.stringify(v))}catch{}};
+const par=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},add=(s,n)=>{const d=par(s);d.setDate(d.getDate()+n);return iso(d)};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+// Türkiye saati: sabah 08.30'dan önce hâlâ bir önceki günün nöbeti sürer
+const trNow=()=>new Date(Date.now()+3*36e5),today=()=>trNow().toISOString().slice(0,10);
+const night=()=>{const d=trNow();return d.getUTCHours()*60+d.getUTCMinutes()<510};
+const duty=()=>night()?add(today(),-1):today();
+const valid=d=>d&&d.gunler&&typeof d.gunler==='object'&&Object.keys(d.gunler).length&&Object.entries(d.gunler).every(([k,v])=>/^\d{4}-\d\d-\d\d$/.test(k)&&Array.isArray(v));
+let data=get('veri',null),day=null,ilce=get('ilce',''),pos=null,busy=false,tried=false;if(!valid(data))data=null;
+const days=()=>data?Object.keys(data.gunler).sort():[];
+const pick=()=>{const a=days();return a.includes(duty())?duty():a.at(-1)||null};
+
+function page(g){
+  if(!g)return`<div class="day"><div><h2>${tried?'Liste alınamadı':'Liste yükleniyor…'}</h2><p>${tried?'İnternet bağlantını kontrol et.':''}</p></div></div>`;
+  const d=par(g),n=par(add(g,1)),a=days(),i=a.indexOf(g),now=g===duty();
+  return`<div class="day"><b>${d.getDate()}</b><div><h2>${AY[d.getMonth()]}<br>${GUN[d.getDay()]}</h2><p>${GUN[n.getDay()]} sabahına kadar</p></div></div>
+<div class="ft"><button class="nav" data-n="-1" aria-label="Önceki gün" ${i<1?'disabled':''}><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span>${now?'Şu anki nöbet':g<duty()?'Geçmiş nöbet':'Sıradaki nöbet'}, ${data.gunler[g].length} eczane</span><button class="nav" data-n="1" aria-label="Sonraki gün" ${i>=a.length-1?'disabled':''}><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>`}
+const km=(a,b)=>{const r=Math.PI/180,x=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+const tel=t=>t.replace(/^(\d{4})(\d{3})(\d\d)(\d\d)$/,'$1 $2 $3 $4'),low=s=>s.toLocaleLowerCase('tr');
+const ios=/iP(hone|ad|od)|Mac/.test(navigator.platform||navigator.userAgent);
+const map=e=>{const q=encodeURIComponent(e.konum?e.konum.join(','):`${e.ad} ${e.ilce} Adana`);return ios?'https://maps.apple.com/?daddr='+q:'https://www.google.com/maps/dir/?api=1&destination='+q};
+function list(){
+  const all=day?data.gunler[day]:[],il=[...new Set(all.map(e=>e.ilce))];
+  if(ilce&&day&&!il.includes(ilce))ilce='';
+  $('chips').innerHTML=(day?['',...il]:[]).map(x=>`<button data-i="${esc(x)}" aria-pressed="${x===ilce}">${esc(x||'Tümü')}</button>`).join('');
+  const w=low($('q').value.trim()).split(/\s+/).filter(Boolean);
+  let a=all.filter(e=>(!ilce||e.ilce===ilce)&&w.every(x=>low(e.ad+' '+e.adres+' '+e.ilce).includes(x))).map(e=>({...e,km:pos&&e.konum?km(pos,e.konum):null}));
+  if(pos)a.sort((x,y)=>(x.km??1e9)-(y.km??1e9));
+  $('list').innerHTML=a.map(e=>{const t=(Array.isArray(e.tel)?e.tel:[]).filter(x=>/^\d{10,11}$/.test(x));return`<li><div class="h"><h3>${esc(e.ad)}</h3>${e.km!=null?`<span class="km">${e.km.toLocaleString('tr-TR',{maximumFractionDigits:1})} km</span>`:`<span>${esc(e.ilce)}</span>`}</div><p>${esc(e.adres)}${e.km!=null?', '+esc(e.ilce):''}</p><div class="go">${t.map((x,i)=>`<a class="${i?'':'c'}" href="tel:${x}"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>${tel(x)}</a>`).join('')}<a href="${esc(map(e))}"><svg viewBox="0 0 24 24"><path d="M21 3L3 10.5l7.5 3L13.500 21z"/></svg>Yol tarifi</a></div></li>`}).join('')||(day?'<li>Aramana uyan nöbetçi eczane yok.</li>':'')}
+function warn(){
+  const w=$('warn');let t='';
+  if(day&&!days().includes(duty())){const d=par(duty());t=`${d.getDate()} ${AY[d.getMonth()]} listesi henüz gelmedi. Aşağıdaki liste eski, güncelini <a href="${SITE}">Eczacı Odası sitesinde</a> bulabilirsin.`}
+  else if(!day&&tried)t=`Listeye ulaşılamadı. <a href="${SITE}">Eczacı Odası sitesini aç</a>`;
+  else if(day&&day!==duty())t=day<duty()?'Bu, bitmiş bir nöbetin listesi.':'Bu nöbet henüz başlamadı.';
+  w.innerHTML=t;w.hidden=!t}
+function draw(){if(!busy)$('pA').innerHTML=page(day);list();warn()}
+
+// sayfa kıvrılması
+const pA=$('pA'),pB=$('pB'),roll=$('roll');
+function curl(p){const H=pB.offsetHeight,W=pB.offsetWidth,y=H+12-p*(H+20),a=-4.5*Math.sin(Math.PI*Math.min(1,p*1.05)),k=Math.tan(a*Math.PI/180)*W/2,r=14+24*Math.sin(Math.PI*Math.min(1,p*.8+.1));
+  pB.style.clipPath=`polygon(0 0,100% 0,100% ${y+k}px,0 ${y-k}px)`;roll.style.height=r+'px';roll.style.transform=`translateY(${y-r/2}px) rotate(${a}deg)`;roll.style.opacity=Math.min(1,p*12,(1-p)*9)}
+function flip(dir){
+  const a=days(),n=a[a.indexOf(day)+dir];if(busy||!n)return;const o=day;day=n;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return draw();
+  busy=true;pB.innerHTML=page(dir>0?o:n);pA.innerHTML=page(dir>0?n:o);pB.hidden=false;roll.style.display='block';list();warn();
+  const t0=performance.now(),f=x=>{const q=Math.min(1,Math.max(0,(x-t0)/750)),e=q<.5?2*q*q:1-2*(1-q)**2;curl(dir>0?e:1-e);if(q<1)requestAnimationFrame(f);else{pB.hidden=true;roll.style.display='none';busy=false;draw()}};curl(dir>0?0:1);requestAnimationFrame(f)}
+$('rings').innerHTML='<i></i>'.repeat(12);
+$('cal').onclick=e=>{const n=e.target.closest('[data-n]');if(n)flip(+n.dataset.n)};
+let sw=null;$('cal').onpointerdown=e=>sw=[e.clientX,e.clientY];$('cal').onpointerup=e=>{if(!sw)return;const x=e.clientX-sw[0],y=e.clientY-sw[1];sw=null;if(Math.abs(x)>45&&Math.abs(x)>1.5*Math.abs(y))flip(x<0?1:-1)};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;ilce=b.dataset.i;put('ilce',ilce);const s=$('chips').scrollLeft;list();$('chips').scrollLeft=s};
+$('q').oninput=list;
+$('near').onclick=()=>{const b=$('near');if(pos){pos=null;b.textContent='En yakın';return list()}
+  if(!navigator.geolocation)return b.textContent='Konum yok';b.textContent='Aranıyor…';
+  navigator.geolocation.getCurrentPosition(p=>{pos=[p.coords.latitude,p.coords.longitude];ilce='';b.textContent='Sırayı sıfırla';list()},e=>{b.textContent=e.code===1?'Konum izni kapalı':'Konum bulunamadı';setTimeout(()=>b.textContent='En yakın',3000)},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})};
+
+async function load(){
+  let got=null;for(const u of[SRC+'?t='+Math.floor(Date.now()/3e5),'veri.json']){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),8000),r=await fetch(u,{signal:c.signal,cache:'no-cache'});const j=r.ok?await r.json():null;clearTimeout(t);if(valid(j)){got=j;break}}catch{}}
+  tried=true;const newest=d=>Object.keys(d.gunler).sort().at(-1);
+  if(got&&(!data||newest(got)>=newest(data))){data=got;put('veri',got)}
+  day=day&&seen===duty()&&days().includes(day)?day:pick();seen=duty();draw()}
+let seen=duty(),at=Date.now();day=pick();draw();load();
+const again=()=>{if(!document.hidden&&(Date.now()-at>6e5||seen!==duty())){at=Date.now();load()}};
+document.addEventListener('visibilitychange',again);setInterval(again,60000);
+$('ins').hidden=!!(navigator.standalone||matchMedia('(display-mode:standalone)').matches);
+navigator.serviceWorker?.register('sw.js').catch(()=>{});
+}</script></body></html>

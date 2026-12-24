@@ -111,9 +111,9 @@ const bulut = { muzik: 'bulut', kur(o) {
   [[3.5, -8], [-4, -16], [4.5, -24], [-3, -32], [2, -40]].forEach(([x, z]) => o.arkadas(x, z)); tek(o.g, 'gunes', -26, 20, -70, .5, 4).castShadow = false;
 }, async akis(o) {
   const p = o.p; o.soyle('b1'); o.hedef(o.yakinArkadas, null, 'b1'); await o.olana(() => o.sayi >= C.arkadas); await o.sure(1.2); o.birles(true); o.dam.zipla(8); o.efekt('buhar');
-  o.zs[0] = -60; o.hedef(() => ({ x: 0, z: -57 }), null, 'b2'); await o.olana(() => p.z < -51); o.soyle('b2', { kes: true }); await o.sure(2.4); o.dugme(false, true); o.soyle('b3'); o.hedef(null, 'soguk', 'soguk'); await o.olana(() => o.basildi === 'soguk'); o.hedef(null); o.dugme(false, false);
+  o.zs[0] = -60; o.hedef(null); o.efekt('ruzgar'); o.tasi = { x: 0, z: -57 }; await o.olana(() => p.z < -55); o.tasi = null; o.soyle('b2', { kes: true }); await o.sure(2.4); o.dugme(false, true); o.soyle('b3'); o.hedef(null, 'soguk', 'soguk'); await o.olana(() => o.basildi === 'soguk'); o.hedef(null); o.dugme(false, false);
   o.efekt('yagmur'); o.yagmur = 4.5; o.kip = 'dur'; for (const c of this.cc) { o.sure(.8 + abs(c.x - p.x) * .12 + random() * 1.8).then(() => c.ac(o)); } await o.sure(3.2); o.soyle('b4'); await o.sure(2.2);
-  o.kip = 'uc'; o.dam.zipla(4); o.zs[0] = -98; o.hedef(() => ({ x: 0, z: -92 })); await o.olana(() => p.z < -76); hava(HAVA.soguk); o.efekt('ruzgar'); o.karYag = true; sac(60, p.x, p.y, p.z - 4, { r: 7, v: [0, 0, 5], sv: 2, omur: 1.6, b: [2.4, 3], renk: [0xffffff], a: .5 }); await o.olana(() => p.z < -86);
+  o.kip = 'uc'; o.dam.zipla(4); o.zs[0] = -98; o.efekt('ruzgar'); o.tasi = { x: 0, z: -89 }; await o.olana(() => p.z < -76); hava(HAVA.soguk); o.karYag = true; sac(60, p.x, p.y, p.z - 4, { r: 7, v: [0, 0, 5], sv: 2, omur: 1.6, b: [2.4, 3], renk: [0xffffff], a: .5 }); await o.olana(() => p.z < -86); o.tasi = null;
   o.soyle('b5', { kes: true }); o.dugme(false, true); o.hedef(null, 'soguk', 'soguk'); await o.olana(() => o.basildi === 'soguk'); o.hedef(null); o.dugme(false, false); o.birles(false); o.halOl(0); o.kip = 'in'; o.soyle('b6', { kes: true }); await o.sure(3.6); o.bitir();
 }, soguk(o) { return true; } };
 
@@ -175,7 +175,7 @@ const nehir = { muzik: 'orman', kur(o) {
   [[-18, 1.8], [-40, -1.5], [-66, 1.4], [-108, -1.6], [-150, 1]].forEach(([z, dx]) => o.arkadas(c(z) + dx, z)); this.gk = gokkusagi(o.g, 0, w(-300) - 20, -270, 17);
 }, async akis(o) {
   const p = o.p; o.soyle('n1'); await o.olana(() => p.z < -69); this.hiz = 0; o.her.push(dt => this.hiz = yak(this.hiz, 2.4, 1.2, dt)); o.efekt('sicra'); o.soyle('n2', { kes: true }); await o.olana(() => p.z < this.S + 17); o.soyle('n3', { kes: true }); await o.olana(() => p.z < this.S - 4); o.efekt('sicra'); o.sars(.3); o.dam.zipla(6);
-  sac(50, p.x, o.w(p.z), p.z - 1, { r: 2, v: [0, 7, -5], sv: 4, omur: 1.1, b: [.5, .1], renk: [0xffffff, 0xaef0ff], yc: 14 }); await o.olana(() => p.z < this.D - 17); o.kip = 'yuz'; o.ySu = o.w(-300); o.zs = [-239, this.D - 12]; o.p.hx = 0; o.p.hz = -234; o.soyle('n4', { kes: true }); o.muzik('sarki', false); await o.olana(() => p.z < -230); o.kip = 'dur'; o.bak = { x: 0, y: 1.5, z: -4 };
+  sac(50, p.x, o.w(p.z), p.z - 1, { r: 2, v: [0, 7, -5], sv: 4, omur: 1.1, b: [.5, .1], renk: [0xffffff, 0xaef0ff], yc: 14 }); await o.olana(() => p.z < this.D - 17); o.kip = 'yuz'; o.ySu = o.w(-300); o.zs = [-239, this.D - 12]; o.tasi = { x: 0, z: -234 }; o.soyle('n4', { kes: true }); o.muzik('sarki', false); await o.olana(() => p.z < -230); o.kip = 'dur'; o.bak = { x: 0, y: 1.5, z: -4 };
   o.dans(true); const gk = this.gk, y1 = o.w(-300) - 2; o.her.push(dt => gk.position.y = yak(gk.position.y, y1, 1.3, dt)); o.efekt('zafer'); o.konfeti = 9; await o.sure(1.6); o.soyle('son'); await o.sure(9.5); o.soyle('a3'); await o.sure(2.5); o.bitir();
 } };
 export default [deniz, bulut, dag, orman, nehir];

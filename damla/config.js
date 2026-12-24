@@ -5,6 +5,7 @@ export default {
   buharYuk: 2.3, buharSure: 9,          // buhar bu kadar saniye sonra soğuyup su olur
   boy: 1.3, arkBoy: .75,
   topla: 2.1, sula: 2.1, arkadas: 5,
+  arkadasGelir: 14,                    // saniye: bulunamayan arkadaş bu kadar sonra kendisi gelir
   isaret: 3.5, ipucu: 7, ipucuTekrar: 11, // saniye: hedef işareti, ilk sesli ipucu, tekrarı
   kam: { dik: [0, 9.4, 11, -3.4], yatik: [0, 6.2, 9.2, -2.6] },
 };

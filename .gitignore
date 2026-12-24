@@ -13,3 +13,4 @@ production/session-state/
 .scratch/
 node_modules/
 __pycache__/
+.cache/

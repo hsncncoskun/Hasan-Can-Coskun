@@ -1,5 +1,5 @@
 // Damla: oyun döngüsü, kontroller, arayüz
-import { T, V, sahne, kamera, cizer, cv, oran, boyut, kaliteDusur, isikTakip, yukle, hamur, duz, zaman, sac, parcacikAdim, parcacikSil, Damla, temizle, sik, kar, yum, yak, ara } from './sahne.js';
+import { T, V, sahne, kamera, cizer, cv, oran, ekran, boyut, kaliteDusur, isikTakip, yukle, hamur, duz, zaman, sac, parcacikAdim, parcacikSil, Damla, temizle, sik, kar, yum, yak, ara } from './sahne.js';
 import BOLUM, { ada } from './dunya.js';
 import * as Ses from './ses.js';
 import C from './config.js';
@@ -39,7 +39,7 @@ function bitir(q) { if (q !== o || q.son) return; q.son = true; const n = no; ka
 // ---- Girdi ----
 let tut = null, tus = {}; const ray = new T.Raycaster(), nd = new T.Vector2(), duzlem = new T.Plane(new V(0, 1, 0), 0), vur = new V();
 function hedefle() {
-  if (!tut || !o || no < 0) return; nd.set(tut.x / innerWidth * 2 - 1, 1 - tut.y / innerHeight * 2);
+  if (!tut || !o || no < 0) return; nd.set(tut.x / ekran.w * 2 - 1, 1 - tut.y / ekran.h * 2);
   if (o.kip === 'kay' || o.kip === 'ak') { const d = hypot(kamera.position.y - p.y, kamera.position.z - p.z); p.hx = kamera.position.x + nd.x * d * Math.tan(kamera.fov * PI / 360) * kamera.aspect; return; }
   ray.setFromCamera(nd, kamera); duzlem.constant = -p.y; if (ray.ray.intersectPlane(duzlem, vur) && vur.z > p.z - 26) { p.hx = vur.x; p.hz = vur.z; } else { p.hx = p.x + nd.x * 14; p.hz = p.z - 14; }
 }
@@ -112,7 +112,7 @@ function kameraKur(dt, hemen) {
 const okE = $('#ok'); // işaret ekranın dışındaysa kenarda ok göster
 function okCiz() {
   const g = isaret.visible && no >= 0; let a = 0, X = 0, Y = 0, dis = false; if (g) { dv.copy(isaret.position).project(kamera); X = dv.x; Y = -dv.y; if (dv.z > 1) { X = -X; Y = abs(Y) + 1; } dis = abs(X) > .9 || Y > .9 || Y < -.78; }
-  okE.classList.toggle('var', dis); if (!dis) return; const kx = 1 - 100 / innerWidth, ky0 = 1 - 230 / innerHeight, ky1 = oran < 1 ? 1 - 420 / innerHeight : 1 - 180 / innerHeight; a = atan2(Y, X); okE.style.transform = `translate(${((sik(X, -kx, kx) + 1) / 2 * innerWidth).toFixed(1)}px,${((sik(Y, -ky0, ky1) + 1) / 2 * innerHeight).toFixed(1)}px) rotate(${a.toFixed(3)}rad)`;
+  okE.classList.toggle('var', dis); if (!dis) return; const kx = 1 - 100 / ekran.w, ky0 = 1 - 230 / ekran.h, ky1 = oran < 1 ? 1 - 420 / ekran.h : 1 - 180 / ekran.h; a = atan2(Y, X); okE.style.transform = `translate(${((sik(X, -kx, kx) + 1) / 2 * ekran.w).toFixed(1)}px,${((sik(Y, -ky0, ky1) + 1) / 2 * ekran.h).toFixed(1)}px) rotate(${a.toFixed(3)}rad)`;
 }
 function ciz() { okCiz(); if (no < 0) durakYer(); if (dokT < .6) { dokT += .016; dokunus.visible = true; dokunus.scale.setScalar(1 + dokT * 2); dokunus.material.opacity = .8 * (1 - dokT / .6); } else dokunus.visible = false; cizer.render(sahne, kamera); }
 
@@ -124,7 +124,7 @@ const DAM = '<svg viewBox="0 0 24 30"><path d="M12 1.5C16 8 22 13 22 19.5a10 10 
 function sayiCiz() { [...$('#sayac').children].forEach((e, i) => e.classList.toggle('dolu', i < o.sayi)); $('#sayac').setAttribute('aria-label', `${o.sayi} arkadaş`); }
 const duraklar = [...document.querySelectorAll('.durak')]; duraklar.forEach((d, i) => d.onclick = () => { Ses.uyandir(); if (i > kayit.ac) { Ses.efekt('olmaz'); d.classList.remove('sallan'); void d.offsetWidth; d.classList.add('sallan'); return; } Ses.efekt('dugme'); git(i); });
 function durakCiz() { duraklar.forEach((d, i) => { d.classList.toggle('kilit', i > kayit.ac); d.classList.toggle('siradaki', i === kayit.ac && !kayit.bitti); d.querySelector('.ark').innerHTML = DAM.repeat(kayit.ark[i]); d.setAttribute('aria-disabled', i > kayit.ac); }); }
-const dv = new V(); function durakYer() { o.duraklar.forEach((v, i) => { dv.copy(v).applyMatrix4(o.g.matrixWorld).project(kamera); duraklar[i].style.transform = `translate(${((dv.x + 1) / 2 * innerWidth).toFixed(1)}px,${((1 - dv.y) / 2 * innerHeight).toFixed(1)}px)`; }); }
+const dv = new V(); function durakYer() { o.duraklar.forEach((v, i) => { dv.copy(v).applyMatrix4(o.g.matrixWorld).project(kamera); duraklar[i].style.transform = `translate(${((dv.x + 1) / 2 * ekran.w).toFixed(1)}px,${((1 - dv.y) / 2 * ekran.h).toFixed(1)}px)`; }); }
 $('#eve').onclick = () => { Ses.efekt('dugme'); git(-1); }; const panel = $('#panel'); $('#ayar').onclick = () => { Ses.uyandir(); panel.showModal(); }; $('#kapat').onclick = () => panel.close(); panel.onclick = e => { if (e.target === panel) panel.close(); };
 const sesD = [...document.querySelectorAll('.ses')], sesCiz = () => sesD.forEach(d => { d.setAttribute('aria-pressed', Ses.acik); d.classList.toggle('kapali', !Ses.acik); }); sesD.forEach(d => d.onclick = () => { Ses.uyandir(); Ses.sesAc(!Ses.acik); sesCiz(); }); sesCiz();
 let siliyor = 0; $('#sifirla').onclick = e => { if (!siliyor) { siliyor = 1; e.target.textContent = 'Emin misiniz? Silmek için tekrar dokunun'; setTimeout(() => { siliyor = 0; e.target.textContent = 'İlerlemeyi sıfırla'; }, 4000); return; } Object.assign(kayit, { ac: 0, ark: [0, 0, 0, 0, 0], bitti: 0 }); kaydet(); durakCiz(); siliyor = 0; e.target.textContent = 'İlerleme sıfırlandı'; };
@@ -137,6 +137,6 @@ function dongu(z) {
   requestAnimationFrame(dongu); const g = min(.1, (z - onceki) / 1000 || 0); onceki = z; if (durdu || !o || document.hidden || window.game.elle) return; birik += g; let n = 0; while (birik >= DT && n++ < 5) { adim(); birik -= DT; } if (n >= 5) birik = 0; kameraKur(g || DT); ciz();
   topl += g; if (++kare === 90) { if (topl / 90 > .027) kaliteDusur(); kare = 0; topl = 0; }
 }
-window.game = { isaret: () => { if (!isaret.visible) return null; dv.copy(isaret.position).project(kamera); return { x: (dv.x + 1) / 2, y: (1 - dv.y) / 2 }; }, dokun: (x, y) => { tut = { x: x * innerWidth, y: y * innerHeight, id: -1 }; hedefle(); tut = null; }, hizli: false, elle: false, durum: () => ({ bolum: no, x: +p.x.toFixed(2), y: +p.y.toFixed(2), z: +p.z.toFixed(2), hal: p.hal, kip: o?.kip, sayi: o?.sayi, t: +t.toFixed(1), izin: o?.izin, btn: typeof o?.btn === 'function' ? o.btn() : o?.btn, hedef: (h => h && { x: h.x, z: h.z })(o?.hz?.()), ark: (a => a?.x)(o?.arklar.filter(a => !a.al && a.z < p.z + 1)[0]), bilgi: cizer.info.render }), git, bas, hedefe: (x, z) => { p.hx = x; p.hz = z; }, async ilerlet(sn, f) { for (let i = 0; i < sn * 60; i++) { f?.(); adim(); kameraKur(DT); if (i % 6 === 0) await 0; if (i % 60 === 0) await new Promise(r => setTimeout(r)); } ciz(); }, kayit, yer: (x, z) => { p.x = p.hx = x; p.z = p.hz = z; kameraKur(1, true); } };
+window.game = { isaret: () => { if (!isaret.visible) return null; dv.copy(isaret.position).project(kamera); return { x: (dv.x + 1) / 2, y: (1 - dv.y) / 2 }; }, dokun: (x, y) => { tut = { x: x * ekran.w, y: y * ekran.h, id: -1 }; hedefle(); tut = null; }, hizli: false, elle: false, durum: () => ({ bolum: no, x: +p.x.toFixed(2), y: +p.y.toFixed(2), z: +p.z.toFixed(2), hal: p.hal, kip: o?.kip, sayi: o?.sayi, t: +t.toFixed(1), izin: o?.izin, btn: typeof o?.btn === 'function' ? o.btn() : o?.btn, hedef: (h => h && { x: h.x, z: h.z })(o?.hz?.()), ark: (a => a?.x)(o?.arklar.filter(a => !a.al && a.z < p.z + 1)[0]), bilgi: cizer.info.render }), git, bas, hedefe: (x, z) => { p.hx = x; p.hz = z; }, async ilerlet(sn, f) { for (let i = 0; i < sn * 60; i++) { f?.(); adim(); kameraKur(DT); if (i % 6 === 0) await 0; if (i % 60 === 0) await new Promise(r => setTimeout(r)); } ciz(); }, kayit, yer: (x, z) => { p.x = p.hx = x; p.z = p.hz = z; kameraKur(1, true); } };
 (async () => { try { await yukle(); } catch (e) { $('#yukle').textContent = 'Oyun yüklenemedi. Sayfayı yenileyin.'; throw e; } yeni(-1); document.body.classList.add('hazir'); boyut(); perde.className = 'ac'; requestAnimationFrame(dongu); })();
 if ('serviceWorker' in navigator && location.protocol === 'https:') { const eski = navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js'); navigator.serviceWorker.addEventListener('controllerchange', () => { if (eski && !acildi) location.reload(); }); } // yeni sürüm başlangıç ekranındayken kendisi yüklensin

@@ -1,0 +1,7 @@
+const P='ostrevane-',C=P+'1',F=['./','arayuz.js','harita.js','yapilar.js','simgeler.js','veri.js','three.min.js','muzik.mp3','manifest.json','icon-180.png','icon-512.png','LISANSLAR.txt','harita/yuk.png','harita/cizgi.png','harita/ortu.png','harita/renk.webp','harita/harita.json',
+  ...['baslik-latin','baslik-latin-ext','metin-latin-400-normal','metin-latin-ext-400-normal','metin-latin-700-normal','metin-latin-ext-700-normal','metin-latin-500-italic','metin-latin-ext-500-italic'].map(a=>`yazi/${a}.woff2`)];
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))))});
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith(P)&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
+  e.respondWith(caches.open(C).then(c=>c.match(r.mode==='navigate'?'./':r)).then(async m=>{if(!m)return fetch(r);const a=/bytes=(\d+)-(\d*)/.exec(r.headers.get('range')||'');if(!a)return m;
+    const b=await m.blob(),x=+a[1],y=a[2]?Math.min(+a[2],b.size-1):b.size-1;return new Response(b.slice(x,y+1),{status:206,headers:{'Content-Type':m.headers.get('Content-Type')||'audio/mpeg','Content-Range':`bytes ${x}-${y}/${b.size}`,'Content-Length':y-x+1,'Accept-Ranges':'bytes'}})}))});

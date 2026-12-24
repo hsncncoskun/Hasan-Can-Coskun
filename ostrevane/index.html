@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Ostrevane: Çekilen Deniz</title><meta name="description" content="Denizin her kuşakta bir çekildiği özgün bir fantastik dünya: gezilebilir 3B harita, haneler, karakterler ve yolculuklar.">
+<meta name="theme-color" content="#c3d5d3"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-180.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ostrevane">
+<style>
+@font-face{font-family:Baslik;src:url(yazi/baslik-latin-ext.woff2);unicode-range:U+0100-02FF,U+1E00-1EFF,U+20A0-20CF;font-weight:500}
+@font-face{font-family:Baslik;src:url(yazi/baslik-latin.woff2);unicode-range:U+0000-00FF,U+0131,U+2000-206F;font-weight:500}
+@font-face{font-family:Metin;src:url(yazi/metin-latin-ext-400-normal.woff2);unicode-range:U+0100-02FF,U+1E00-1EFF;font-weight:400}
+@font-face{font-family:Metin;src:url(yazi/metin-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0131,U+2000-206F;font-weight:400}
+@font-face{font-family:Metin;src:url(yazi/metin-latin-ext-700-normal.woff2);unicode-range:U+0100-02FF,U+1E00-1EFF;font-weight:700}
+@font-face{font-family:Metin;src:url(yazi/metin-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0131,U+2000-206F;font-weight:700}
+@font-face{font-family:Metin;src:url(yazi/metin-latin-ext-500-italic.woff2);unicode-range:U+0100-02FF,U+1E00-1EFF;font-weight:500;font-style:italic}
+@font-face{font-family:Metin;src:url(yazi/metin-latin-500-italic.woff2);unicode-range:U+0000-00FF,U+0131,U+2000-206F;font-weight:500;font-style:italic}
+:root{--tuz:#f4f5ee;--tuz2:#e6eae0;--mur:#12313a;--mur2:#48646a;--mer:#b8432b;--ciz:#12313a24;--su:#2c7f88;--gol:0 6px 22px #0b252d38;--g:env(safe-area-inset-bottom,0px);--u:env(safe-area-inset-top,0px)}
+.gece{--tuz:#12262e;--tuz2:#1c353e;--mur:#e9eee6;--mur2:#a5b9b8;--mer:#ff9a78;--ciz:#e9eee622;--su:#7cc7cb;--gol:0 6px 22px #0008}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#c3d5d3;color:var(--mur);font:400 17px/1.42 Metin,system-ui,sans-serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.gece,.gece body{background:#0e2029}
+button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;touch-action:manipulation}svg{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--mer);outline-offset:2px}
+#cv,#et{position:fixed;inset:0;width:100%;height:100%;touch-action:none}#et{pointer-events:none}
+#ad{position:fixed;left:16px;top:calc(12px + var(--u));pointer-events:none;color:#12313a;text-shadow:0 0 10px #eef3eccc,0 0 3px #eef3ec}
+.gece #ad{color:#e9eee6;text-shadow:0 0 10px #0e2029,0 0 3px #0e2029}#ad h1{font:500 34px/1 Baslik,serif}#ad p{font-size:15px;margin-top:2px}
+.dg{width:46px;height:46px;display:grid;place-items:center;background:var(--tuz);border-radius:3px;box-shadow:var(--gol)}.dg svg{width:24px;height:24px}.dg:active{background:var(--tuz2)}
+#sag{position:fixed;right:12px;top:calc(12px + var(--u));display:grid;gap:8px}#sag .cift{display:grid;box-shadow:var(--gol);border-radius:3px;overflow:hidden}#sag .cift .dg{box-shadow:none}#sag .cift .dg+.dg{border-top:1px solid var(--ciz)}
+#pusula svg{width:34px;height:34px}#kip{font-weight:700;font-size:15px}
+/* Gelgit çubuğu */
+#gel{position:fixed;left:12px;top:calc(96px + var(--u));width:54px;background:var(--tuz);border-radius:3px;box-shadow:var(--gol);padding:9px 0 8px;text-align:center;font-size:13px;line-height:1.1}
+#gel{touch-action:none;cursor:ns-resize}#gel>*{pointer-events:none}#gel label{display:block}#cubuk{position:relative;width:54px;height:min(190px,26vh);margin:7px 0;touch-action:none;cursor:ns-resize}
+#cubuk i{position:absolute;left:19px;width:16px;top:0;bottom:0;border:1.5px solid var(--mur);border-radius:2px;background:repeating-linear-gradient(0deg,transparent 0 11px,var(--mur) 11px 12.5px);overflow:hidden}
+#cubuk b{position:absolute;left:0;right:0;bottom:0;top:0;background:var(--su);opacity:.85}#cubuk u{position:absolute;left:8px;right:8px;height:8px;margin-top:-4px;background:var(--mer);border-radius:2px}
+#deniz{position:absolute;inset:0;opacity:0;pointer-events:none}#cubuk:focus-within{outline:3px solid var(--mer)}
+#alt{position:fixed;left:0;right:0;bottom:0;padding:0 4px var(--g);background:var(--tuz);display:grid;grid-template-columns:repeat(5,1fr);box-shadow:0 -2px 16px #0b252d2e;z-index:5}
+#alt button{padding:9px 2px 8px;display:grid;justify-items:center;gap:3px;font-size:14px;line-height:1;color:var(--mur2);border-top:3px solid transparent}#alt svg{width:25px;height:25px}#alt [aria-expanded=true]{color:var(--mer);border-color:var(--mer)}
+#pan{position:fixed;left:0;right:0;bottom:calc(66px + var(--g));max-height:min(58vh,560px);background:var(--tuz);box-shadow:var(--gol);z-index:4;display:flex;flex-direction:column;transform:translateY(110%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.3,1),visibility 0s .28s}
+#pan.acik{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.3,1)}
+#pbas{display:flex;align-items:center;gap:10px;padding:14px 10px 8px 18px}#pbas h2{font:500 31px/1.05 Baslik,serif;flex:1}#pbas button{width:44px;height:44px;display:grid;place-items:center;flex:none}#pbas svg{width:24px;height:24px}#geri[hidden]{display:none!important}
+#pic{overflow-y:auto;overscroll-behavior:contain;padding:0 18px 20px;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+#pic p+p{margin-top:10px}#pic h3{font-size:17px;font-weight:700;margin:20px 0 4px}
+.st{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 0;min-height:56px;border-bottom:1px solid var(--ciz)}.st>span:not(.im):not(.yl){flex:1;min-width:0}.st b{display:block;font-size:18px;line-height:1.2}.st small{display:block;font-size:15px;color:var(--mur2);line-height:1.25}
+.im{width:44px;height:44px;flex:none;color:#fff;border-radius:3px 3px 22px 22px;display:grid;place-items:center;background:var(--r)}.im svg{width:30px;height:30px;stroke-width:1.7}.im.k{width:32px;height:32px;border-radius:2px 2px 16px 16px}.im.k svg{width:21px;height:21px}
+#ara{width:100%;height:48px;padding:0 14px;background:var(--tuz2);border:1.5px solid var(--mur2);border-radius:3px;font-size:18px;user-select:text;-webkit-user-select:text}#ara::placeholder{color:var(--mur2)}
+.cip{display:flex;gap:8px;overflow-x:auto;padding:10px 18px 6px;margin:0 -18px;scrollbar-width:none;touch-action:pan-x}.cip button{white-space:nowrap;padding:0 14px;min-height:44px;border:1.5px solid var(--mur2);border-radius:3px;font-size:16px}.cip [aria-pressed=true]{background:var(--mur);color:var(--tuz);border-color:var(--mur)}
+.soz{font-style:italic;font-weight:500;font-size:20px;margin:2px 0 10px}.et{display:inline-block;font-size:15px;color:var(--mur2);margin-bottom:6px}
+.an{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;background:var(--mur);color:var(--tuz);border-radius:3px;font-weight:700;margin:14px 8px 0 0}.an svg{width:20px;height:20px}.an.c{background:none;color:var(--mur);box-shadow:inset 0 0 0 1.5px var(--mur2)}
+.an[aria-pressed=true]{background:var(--mer);color:var(--tuz)}
+.ac{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;border-bottom:1px solid var(--ciz);text-align:left}.ac span{flex:1}.ac i{width:48px;height:28px;border-radius:14px;background:var(--tuz2);box-shadow:inset 0 0 0 1.5px var(--mur2);position:relative;flex:none}.ac i:after{content:"";position:absolute;left:4px;top:4px;width:20px;height:20px;border-radius:50%;background:var(--mur2);transition:left .15s}.ac[aria-checked=true] i{background:var(--su);box-shadow:none}.ac[aria-checked=true] i:after{left:24px;background:#fff}
+.yl{flex:none;width:64px;font:500 26px/1 Baslik,serif;color:var(--mer)}.rk{width:8px;height:40px;flex:none;background:var(--r)}
+/* Yolculuk kartı */
+#yol{position:fixed;left:10px;right:10px;bottom:calc(76px + var(--g));background:var(--tuz);box-shadow:var(--gol);border-radius:3px;z-index:3;padding:13px 16px 8px;border-top:5px solid var(--r);max-width:560px;margin:auto}#yol[hidden]{display:none}
+#yol h2{font:500 26px/1.1 Baslik,serif}#yol small{color:var(--mur2);font-size:15px}#yol p{margin:6px 0 4px;font-size:18px;min-height:3.9em}#ydg{display:flex;align-items:center}#ydg button{width:48px;height:48px;display:grid;place-items:center}#ydg svg{width:25px;height:25px}#ydg span{flex:1;display:flex;gap:5px;padding:0 8px}#ydg span i{height:5px;flex:1;background:var(--ciz)}#ydg span i.d{background:var(--r)}
+#ipu{position:fixed;left:50%;bottom:calc(84px + var(--g));transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--mur);color:var(--tuz);padding:11px 16px;border-radius:3px;font-size:17px;z-index:3;transition:opacity .3s;text-align:center}#ipu{pointer-events:none}#ipu[hidden]{display:none}#ipu b{display:block}
+#yuk{position:fixed;inset:0;z-index:9;background:#12313a;color:#f4f5ee;display:grid;place-content:center;justify-items:center;text-align:center;padding:24px;transition:opacity .7s}#yuk h1{font:500 clamp(54px,17vw,104px)/.95 Baslik,serif}#yuk p{font-size:19px;max-width:23em;margin-top:12px;color:#cfdcd8}
+#yuk .cub{width:210px;height:12px;border:1.5px solid #f4f5ee;margin-top:28px;border-radius:2px;overflow:hidden}#yuk .cub i{display:block;height:100%;width:0;background:#6db7bb;transition:width .3s}#gir{margin-top:26px;min-height:54px;padding:0 34px;background:#f0957a;color:#12313a;font-weight:700;font-size:20px;border-radius:3px}#yuk [hidden]{display:none}#yuk small{margin-top:16px;color:#a9c0be;font-size:15px}
+body.oyna #gel{display:none}.webglyok #yuk .cub{display:none}
+@media(min-width:760px){#alt{left:16px;right:auto;bottom:16px;width:420px;border-radius:3px;box-shadow:var(--gol)}#pan{left:16px;right:auto;width:420px;bottom:92px;max-height:calc(100vh - 118px);transform:translateX(-110%)}body.pacik #gel,body.pacik #ad{transform:translateX(440px)}#gel,#ad{transition:transform .28s}#sag{right:18px;top:18px}#yol{left:460px;right:20px;bottom:20px}#ipu{bottom:96px}}
+@media(max-height:520px) and (max-width:959px){#gel{top:calc(64px + var(--u))}#cubuk{height:88px}#ad h1{font-size:27px}#ad p,body.pacik #ad{display:none}#pan{max-height:calc(100vh - 82px)}#sag{grid-auto-flow:column}#sag .cift{grid-auto-flow:column}#yol p{min-height:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas id="cv" tabindex="0" aria-label="Ostrevane'nin üç boyutlu haritası. Ok tuşlarıyla gezin, artı ve eksiyle yakınlaşın. Yerlerin listesi Ara düğmesinde."></canvas><canvas id="et" aria-hidden="true"></canvas>
+<div id="ad"><h1>Ostrevane</h1><p id="yil">412. yıl</p></div>
+<div id="sag"><button class="dg" id="pusula" aria-label="Kuzeye dön"></button><div class="cift"><button class="dg" id="yak" aria-label="Yakınlaş"></button><button class="dg" id="uzak" aria-label="Uzaklaş"></button></div><button class="dg" id="tum" aria-label="Bütün haritayı göster"></button><button class="dg" id="egik" aria-label="Tepeden ya da eğik bak"></button><button class="dg" id="kip" aria-label="Çizim haritasına geç" aria-pressed="false"></button></div>
+<div id="gel"><label for="deniz">Deniz</label><div id="cubuk"><i><b></b></i><u></u><input id="deniz" type="range" min="0" max="100" value="100" aria-label="Deniz seviyesi" aria-valuetext="Deniz dolu"></div><span id="gd">Dolu</span></div>
+<nav id="alt" aria-label="Bölümler"></nav>
+<section id="pan" aria-labelledby="pb"><div id="pbas"><button id="geri" aria-label="Geri" hidden></button><h2 id="pb" tabindex="-1"></h2><button id="kapat" aria-label="Paneli kapat"></button></div><div id="pic"></div></section>
+<section id="yol" hidden aria-live="polite"><small id="yb"></small><h2 id="yy"></h2><p id="ym"></p><div id="ydg"><button id="yg" aria-label="Önceki durak"></button><button id="yo" aria-label="Duraklat"></button><button id="yi" aria-label="Sonraki durak"></button><span id="yn"></span><button id="yk" aria-label="Yolculuğu kapat"></button></div></section>
+<div id="ipu" role="status" hidden></div>
+<div id="yuk"><h1>Ostrevane</h1><p id="ya">Denizin her kuşakta bir çekildiği, altındaki yolların ve şehirlerin ortaya çıktığı bir dünya.</p><div class="cub"><i></i></div><button id="gir" hidden>Haritaya gir</button><small id="yh">Harita hazırlanıyor</small></div>
+<script type="module" src="arayuz.js"></script></body></html>

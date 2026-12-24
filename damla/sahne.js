@@ -11,8 +11,14 @@ cizer.shadowMap.enabled = !HAFIF; cizer.shadowMap.type = T.PCFShadowMap;
 cizer.toneMapping = T.NeutralToneMapping; cizer.toneMappingExposure = 1.12;
 export const sahne = new T.Scene(), kamera = new T.PerspectiveCamera(48, 1, .5, 420);
 export let oran = 1, pr = HAFIF ? .6 : min(devicePixelRatio || 1, 2);
-export function boyut() { const w = innerWidth, h = innerHeight; oran = w / h; cizer.setPixelRatio(pr); cizer.setSize(w, h, false); kamera.aspect = oran; kamera.fov = oran < 1 ? 58 : 46; kamera.updateProjectionMatrix(); }
-addEventListener('resize', boyut); boyut();
+export const ekran = { w: 1, h: 1 }; // tuvalin gerçek ölçüsü
+export function boyut() { const w = ekran.w = cv.clientWidth || innerWidth, h = ekran.h = cv.clientHeight || innerHeight; oran = w / h; cizer.setPixelRatio(pr); cizer.setSize(w, h, false); kamera.aspect = oran; kamera.fov = oran < 1 ? 58 : 46; kamera.updateProjectionMatrix(); }
+// iPhone döndürülünce doğru ölçüyü geç bildirir: tuvalin kendisini izle, bir de gecikmeli bak
+new ResizeObserver(() => { if (cv.clientWidth !== ekran.w || cv.clientHeight !== ekran.h) boyut(); }).observe(cv);
+for (const a of ['resize', 'orientationchange', 'pageshow']) addEventListener(a, () => { scrollTo(0, 0); boyut(); for (const g of [250, 800]) setTimeout(() => { scrollTo(0, 0); if (cv.clientWidth !== ekran.w || cv.clientHeight !== ekran.h) boyut(); }, g); }); boyut();
+// İki parmakla yakınlaşıp ekran kaymasın
+for (const a of ['gesturestart', 'gesturechange']) document.addEventListener(a, e => e.preventDefault(), { passive: false });
+document.addEventListener('touchmove', e => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, { passive: false }); addEventListener('scroll', () => { if (scrollX || scrollY) scrollTo(0, 0); });
 export const kaliteDusur = () => { if (pr > 1) { pr = max(1, pr - .35); boyut(); } else if (gunes.castShadow) gunes.castShadow = false; else if (pr > .75) { pr = .75; boyut(); } };
 
 // ---- Işık ve gökyüzü ----
@@ -119,7 +125,7 @@ export function sac(n, x, y, z, { r = .3, v = [0, 1, 0], sv = 1, omur = 1, b = [
 }
 export function parcacikAdim(dt) {
   for (let i = 0; i < PN; i++) { const q = par[i], j = i * 4; if (q.o <= 0) { pc[j + 3] = 0; ps[i] = 0; continue; } q.o -= dt; const k = 1 - q.o / q.O, s = exp(-q.sur * dt); q.vx *= s; q.vz *= s; q.vy = q.vy * s - q.yc * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.z += q.vz * dt; pp[i * 3] = q.x; pp[i * 3 + 1] = q.y; pp[i * 3 + 2] = q.z; pc[j] = q.c.r; pc[j + 1] = q.c.g; pc[j + 2] = q.c.b; pc[j + 3] = q.a * min(1, (1 - k) * 2.5) * min(1, k * 12 + .3); ps[i] = kar(q.b0, q.b1, k); }
-  pg.attributes.position.needsUpdate = pg.attributes.renk.needsUpdate = pg.attributes.b.needsUpdate = true; pM.uniforms.olc.value = innerHeight * pr / (2 * Math.tan(kamera.fov * PI / 360));
+  pg.attributes.position.needsUpdate = pg.attributes.renk.needsUpdate = pg.attributes.b.needsUpdate = true; pM.uniforms.olc.value = ekran.h * pr / (2 * Math.tan(kamera.fov * PI / 360));
 }
 export const parcacikSil = () => par.forEach(q => q.o = 0);
 

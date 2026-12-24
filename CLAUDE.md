@@ -39,3 +39,8 @@ Siteler ağ ayarında engelliyse "Nereden" sütunundaki kaynaktan al.
 - Kullanılan dosyaları depoya ekle, dış siteden yükleme: oyunlar `sw.js` ile çevrimdışı da çalışıyor. Dosya eklenir veya değişirse `sw.js` içindeki listeyi ve önbellek sürümünü güncelle.
 - Kaynak ve çizer adı gerektiren her dosya için oyunun içine görünür bir "Emeği geçenler" bölümü koy.
 - Bunların dışında, lisansı belli olmayan dosyayı kullanma.
+
+## Yayınlama izni
+
+- Kullanıcı `damla/` klasöründeki düzeltmelerin sorulmadan `main` ile birleştirilip yayınlanmasına izin verdi (Aralık 2026). Önce testler geçmeli, `damla/sw.js` içindeki önbellek sürümü de artırılmalı.
+- Bu izin yalnızca `damla/` içindir. Diğer klasörler ve dosyalar için `main`'e göndermeden önce sor.

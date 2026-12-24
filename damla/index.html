@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Damla'nın Yolculuğu</title>
+<meta name="claude:search" content="Damla'nın Yolculuğu is a Turkish 3D educational browser game for children aged 4 to 5. The player guides a water drop through the water cycle, heating it into steam or cooling it into ice to pass sea, cloud, snowy mountain, forest and river. Fully voiced, no reading needed, no losing.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Bir su damlasıyla denizden buluta, dağdan nehre yolculuk. Küçük çocuklar için sesli, 3 boyutlu, öğretici oyun.">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Damla"><meta name="theme-color" content="#3aa0ea">
+<style>
+@font-face{font-family:Baloo;src:url(baloo.woff2);font-weight:400 800}
+@font-face{font-family:Baloo;src:url(baloo-ext.woff2);font-weight:400 800;unicode-range:U+0100-02FF,U+1E00-1EFF}
+:root{--gece:#17406e;--krem:#fff6e6;--sari:#ffc93c;--mercan:#f4693f;--deniz:#2f9be8;--buz:#bfe9ff;
+ --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;width:100%;background:#8fd6f5}
+body{color-scheme:light;color:var(--gece);font:500 17px/1.4 Baloo,ui-rounded,system-ui,sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--gece);outline-offset:4px}
+[hidden]{display:none!important}
+#cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+/* Hamur düğme: kalın alt kenar, basınca çöker */
+.d{--c:var(--krem);--g:#d9bf95;display:grid;place-items:center;border-radius:50%;background:var(--c);box-shadow:0 6px 0 var(--g),0 10px 18px rgba(16,50,90,.28);transition:transform .12s,box-shadow .12s}
+.d:active{transform:translateY(5px);box-shadow:0 1px 0 var(--g),0 3px 8px rgba(16,50,90,.3)}
+.d svg{width:58%;height:58%;display:block}
+.kucuk{width:58px;height:58px}
+.kose{position:fixed;top:calc(var(--st) + 14px);z-index:3}.sol{left:calc(var(--sl) + 14px)}.sag{right:calc(var(--sr) + 14px)}
+.ses .x{display:none}.ses.kapali .x{display:block}.ses.kapali .dal{display:none}
+.oyunda,.evde{display:none}[data-ekran=oyun] .oyunda{display:grid}[data-ekran=ev].acildi .evde{display:grid}
+/* Isıt / soğut */
+.hal{position:fixed;bottom:calc(var(--sb) + 22px);width:clamp(96px,27vmin,136px);height:clamp(96px,27vmin,136px);z-index:3;visibility:hidden;opacity:0;scale:.3;transition:scale .45s cubic-bezier(.3,1.7,.5,1),opacity .2s,visibility .2s,transform .12s,box-shadow .12s}
+.hal.var{visibility:visible;opacity:1;scale:1}.hal svg{width:74%;height:74%}
+#sicak{right:calc(var(--sr) + 20px);--c:var(--sari);--g:#d98a12}#soguk{left:calc(var(--sl) + 20px);--c:var(--buz);--g:#6fb3dc}
+.hal::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:7px solid #fff;opacity:0;pointer-events:none}
+.hal.parla{animation:nabiz 1s ease-in-out infinite}.hal.parla::after{animation:dalga 1s ease-out infinite}
+@keyframes nabiz{50%{scale:1.13}}@keyframes dalga{from{opacity:.95;transform:scale(.9)}to{opacity:0;transform:scale(1.35)}}
+#sayac{position:fixed;top:calc(var(--st) + 17px);left:50%;transform:translateX(-50%);display:none;gap:5px;padding:8px 14px;border-radius:30px;background:rgba(255,246,230,.86);z-index:2}[data-ekran=oyun] #sayac{display:flex}
+#sayac svg,.ark svg{width:22px;height:28px;fill:rgba(23,64,110,.17)}#sayac .dolu{fill:var(--deniz);animation:pat .5s cubic-bezier(.3,1.8,.5,1)}@keyframes pat{from{transform:scale(2.2) translateY(8px)}}
+#altyazi{position:fixed;left:0;right:0;margin:0 auto;bottom:calc(var(--sb) + 30px);width:max-content;max-width:min(560px,calc(100vw - 2*clamp(96px,27vmin,136px) - 76px - var(--sl) - var(--sr)));padding:7px 16px;border-radius:20px;background:rgba(255,246,230,.93);font-weight:600;font-size:17px;line-height:1.25;text-align:center;text-wrap:balance;opacity:0;transition:opacity .2s;pointer-events:none;z-index:2}#altyazi.var{opacity:1}
+@media(orientation:portrait){#altyazi{max-width:calc(100vw - 32px);width:max-content}.acildi #ad{font-size:clamp(40px,13.5vmin,96px)}[data-ekran=oyun] #altyazi{bottom:calc(var(--sb) + 48px + clamp(96px,27vmin,136px));max-width:calc(100vw - 32px)}}
+/* Ana ekran */
+#ad{position:fixed;left:0;right:0;top:calc(var(--st) + 20px);margin:0;text-align:center;font-weight:800;line-height:.86;color:#fff;font-size:clamp(50px,16vmin,104px);letter-spacing:-.02em;pointer-events:none;transition:transform .7s cubic-bezier(.5,0,.2,1),opacity .4s;text-shadow:0 .055em 0 #1b6db5,0 .1em .18em rgba(16,50,90,.35)}
+#ad span{display:block;font-size:.5em;letter-spacing:-.005em;color:var(--sari);text-shadow:0 .08em 0 #b4541d,0 .14em .25em rgba(16,50,90,.35);margin-top:.08em}
+[data-ekran=oyun] #ad{opacity:0}
+@media(orientation:landscape){.acildi #ad{text-align:left;left:calc(var(--sl) + 22px);font-size:clamp(40px,13vmin,84px)}}
+#basla{position:fixed;left:50%;bottom:calc(var(--sb) + 7vh);width:clamp(120px,33vmin,168px);height:clamp(120px,33vmin,168px);margin-left:calc(clamp(120px,33vmin,168px)/-2);--c:var(--mercan);--g:#a93a1c;animation:nabiz 1.7s ease-in-out infinite;display:none;z-index:4}.hazir:not(.acildi) #basla{display:grid}#basla svg{width:52%;height:52%;margin-left:9%}
+#yukle{position:fixed;left:0;right:0;bottom:12vh;text-align:center;font-weight:700;font-size:20px;color:#fff;z-index:9}.hazir #yukle{display:none}
+#duraklar{position:fixed;inset:0;pointer-events:none;display:none}[data-ekran=ev].acildi #duraklar{display:block}
+.durak{position:absolute;left:0;top:0;width:0;height:0;pointer-events:auto}
+.durak i{position:absolute;width:clamp(72px,18vmin,104px);height:clamp(72px,18vmin,104px);left:calc(clamp(72px,18vmin,104px)/-2);top:calc(clamp(72px,18vmin,104px)/-2)}.durak:focus-visible{outline:0}.durak:focus-visible i{outline:4px solid var(--gece);outline-offset:4px}
+.durak:active i{transform:translateY(5px);box-shadow:0 1px 0 var(--g)}
+.durak .ark{position:absolute;top:calc(clamp(72px,18vmin,104px)/2 + 7px);left:50%;transform:translateX(-50%);display:flex;gap:1px}.durak .ark svg{width:12px;height:15px;fill:#fff;stroke:#1b6db5;stroke-width:2.5}
+.durak .kl{display:none}.kilit i{--c:#dfe6ec!important;--g:#a9b7c4!important}.kilit i svg{opacity:.28}.kilit .kl{display:block;opacity:1!important;position:absolute;inset:auto auto -6% auto;right:-6%;width:44%!important;height:44%!important}
+.siradaki i{animation:nabiz 1.2s ease-in-out infinite}.sallan{animation:salla .4s}@keyframes salla{25%{margin-left:-8px}75%{margin-left:8px}}
+#perde{position:fixed;left:50%;top:50%;width:260vmax;height:260vmax;margin:-130vmax;border-radius:50%;background:radial-gradient(circle,#e9f9ff,#7ccdf4 60%);z-index:5;pointer-events:none;transition:transform .6s cubic-bezier(.6,0,.3,1)}#perde.ac{transform:scale(0)}#perde.kapa{transform:scale(1);pointer-events:auto}
+/* Büyükler için */
+dialog{border:0;padding:0;border-radius:28px;background:var(--krem);color:var(--gece);width:min(480px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow:auto;-webkit-user-select:text;user-select:text}dialog::backdrop{background:rgba(16,50,90,.55)}
+.ic{padding:22px 24px 26px}.ic h2{font-size:27px;line-height:1.1;margin:0 0 10px;font-weight:800}.ic h3{font-size:19px;margin:20px 0 4px;font-weight:700}.ic p,.ic li{margin:0 0 7px;font-size:16px}.ic ul{padding-left:20px;margin:0}
+.sira{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.yz{min-height:50px;padding:6px 20px;border-radius:25px;font-weight:700;background:#fff;box-shadow:inset 0 0 0 2px #dcc7a3}.yz.ana{background:var(--gece);color:#fff;box-shadow:none}
+@media(prefers-reduced-motion:reduce){.hal.parla,.siradaki i,#basla{animation-duration:2.4s}.hal.parla::after{animation:none;opacity:.9}}
+</style></head>
+<body data-ekran="ev">
+<canvas id="cv" aria-label="Oyun alanı"></canvas>
+<h1 id="ad">Damla’nın<span>Yolculuğu</span></h1>
+<div id="duraklar">
+ <button class="durak" aria-label="1. Deniz"><i class="d" style="--c:#8fe0ff;--g:#3f9fd6"><svg viewBox="0 0 48 48"><path fill="#1f7fc9" d="M3 30c5 0 5-5 10.5-5S18.5 30 24 30s5-5 10.5-5S40 30 45 30v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" d="M9 37c3 0 4-3 7.5-3s4 3 7.5 3 4-3 7.5-3 4 3 7.5 3"/><path fill="#fff6e6" d="M23 5v15H11z"/><path fill="#f4693f" d="M26 9v11h9z"/><path fill="#a5603a" d="M9 22h30l-4 6H13z"/></svg><svg class="kl" viewBox="0 0 24 24"><use href="#kilit"/></svg></i><span class="ark"></span></button>
+ <button class="durak" aria-label="2. Bulut"><i class="d" style="--c:#ffd9c4;--g:#e09b78"><svg viewBox="0 0 48 48"><path fill="#fff" d="M13 29a8.5 8.5 0 0 1 1-17 11 11 0 0 1 20-1 9.2 9.2 0 0 1 1 18z"/><path fill="#2f9be8" d="M14 33c2 3 3 4.5 3 6.500a3 3 0 0 1-6 0c0-2 1-3.5 3-6.500zM24 35c2 3 3 4.5 3 6.500a3 3 0 0 1-6 0c0-2 1-3.5 3-6.500zM34 33c2 3 3 4.5 3 6.500a3 3 0 0 1-6 0c0-2 1-3.5 3-6.500z"/></svg><svg class="kl" viewBox="0 0 24 24"><use href="#kilit"/></svg></i><span class="ark"></span></button>
+ <button class="durak" aria-label="3. Karlı dağ"><i class="d" style="--c:#dbeaff;--g:#93afd8"><svg viewBox="0 0 48 48"><path fill="#7f97d2" d="M2 41 19 10c1-2 4-2 5 0l7 12 3-4c1-1.5 3-1.5 4 0l9 23z"/><path fill="#fff" d="m13.5 20 5.5-10c1-2 4-2 5 0l5.5 9.5-4 4-4-4-4 4z"/></svg><svg class="kl" viewBox="0 0 24 24"><use href="#kilit"/></svg></i><span class="ark"></span></button>
+ <button class="durak" aria-label="4. Orman"><i class="d" style="--c:#c7ee9a;--g:#7fb24f"><svg viewBox="0 0 48 48"><path fill="#8a5a3a" d="M20 28h8v16h-8z"/><circle cx="24" cy="17" r="13" fill="#4aa643"/><circle cx="13" cy="24" r="8" fill="#5cbb4e"/><circle cx="35" cy="24" r="8" fill="#5cbb4e"/><circle cx="19" cy="15" r="2.6" fill="#f4693f"/><circle cx="29" cy="20" r="2.6" fill="#f4693f"/></svg><svg class="kl" viewBox="0 0 24 24"><use href="#kilit"/></svg></i><span class="ark"></span></button>
+ <button class="durak" aria-label="5. Nehir"><i class="d" style="--c:#ffe49a;--g:#d9a93c"><svg viewBox="0 0 48 48"><path fill="#6fbf4a" d="M4 14h40v26a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path fill="#2f9be8" d="M20 14h7c0 7 9 8 9 16 0 5-4 8-4 14H13c0-8 8-10 8-15 0-6-5-7-1-15z"/><path fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" d="M26 22c2 3 4 4 4 8M22 34c-1 2-3 3-3 6"/></svg><svg class="kl" viewBox="0 0 24 24"><use href="#kilit"/></svg></i><span class="ark"></span></button>
+</div>
+<button id="basla" class="d" aria-label="Oyna"><svg viewBox="0 0 48 48"><path d="M9 7.500C9 4 12.5 2 15.5 3.800l26 16.200c3 1.8 3 6.2 0 8l-26 16.200C12.5 46 9 44 9 40.500z" fill="#fff6e6"/></svg></button>
+<button id="eve" class="d kucuk kose sol oyunda" aria-label="Ana ekrana dön"><svg viewBox="0 0 48 48"><path fill="#f4693f" d="M22 5.800a3 3 0 0 1 4 0L45 23c1.5 1.5.500 4-1.5 4H4.500c-2 0-3-2.5-1.5-4z"/><path fill="#17406e" d="M9 27h30v13a3 3 0 0 1-3 3h-7V32H19v11h-7a3 3 0 0 1-3-3z"/></svg></button>
+<button class="d kucuk kose sag ses oyunda" aria-label="Ses"><svg viewBox="0 0 48 48"><use href="#hop"/></svg></button>
+<button id="ayar" class="d kucuk kose sag evde" aria-label="Büyükler için"><svg viewBox="0 0 48 48"><g fill="#17406e"><rect x="6" y="11" width="36" height="5" rx="2.5"/><rect x="6" y="32" width="36" height="5" rx="2.5"/></g><g fill="#f4693f" stroke="#fff6e6" stroke-width="3"><circle cx="31" cy="13.5" r="7"/><circle cx="17" cy="34.5" r="7"/></g></svg></button>
+<div id="sayac" role="img"></div>
+<button id="soguk" class="d hal" aria-label="Soğut" disabled><svg viewBox="-50 -50 100 100"><g id="kt" fill="none" stroke="#1f7fc9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><g id="kol"><path d="M0 0V-41M-11-34 0-24 11-34M-8-20 0-13 8-20"/></g><use href="#kol" transform="rotate(60)"/><use href="#kol" transform="rotate(120)"/><use href="#kol" transform="rotate(180)"/><use href="#kol" transform="rotate(240)"/><use href="#kol" transform="rotate(300)"/></g><circle r="8" fill="#fff"/></svg></button>
+<button id="sicak" class="d hal" aria-label="Isıt" disabled><svg viewBox="-50 -50 100 100"><g stroke="#f4693f" stroke-width="10" stroke-linecap="round"><path d="M0-33V-43M0 33V43M-33 0H-43M33 0H43M-23.5-23.500l-7-7M23.5 23.500l7 7M-23.5 23.500l-7 7M23.5-23.500l7-7"/></g><circle r="24" fill="#f4693f"/><g fill="#5b1c0a"><circle cx="-8" cy="-4" r="3.4"/><circle cx="8" cy="-4" r="3.4"/></g><path d="M-8 6q8 8 16 0" fill="none" stroke="#5b1c0a" stroke-width="3.6" stroke-linecap="round"/></svg></button>
+<div id="altyazi" aria-live="polite"></div>
+<div id="perde" class="kapa"></div><div id="yukle">Damla uyanıyor…</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="kilit"><circle cx="12" cy="12" r="11.5" fill="#fff6e6"/><path d="M8.5 11V8.500a3.5 3.5 0 0 1 7 0V11" fill="none" stroke="#17406e" stroke-width="2.2"/><rect x="6.5" y="10.5" width="11" height="8" rx="2" fill="#17406e"/></g>
+<g id="hop"><path fill="#17406e" d="M6 18h8l11-9c1.5-1 3 0 3 1.500v27c0 1.5-1.5 2.5-3 1.500l-11-9H6a2 2 0 0 1-2-2V20a2 2 0 0 1 2-2z"/><path class="dal" fill="none" stroke="#f4693f" stroke-width="4" stroke-linecap="round" d="M34 17c3 4 3 10 0 14M39.5 12c6 7 6 17 0 24"/><path class="x" fill="none" stroke="#f4693f" stroke-width="4.5" stroke-linecap="round" d="m33.5 18.5 11 11m0-11-11 11"/></g>
+</defs></svg>
+<dialog id="panel" aria-label="Büyükler için"><div class="ic">
+<h2>Büyükler için</h2>
+<p>Damla bir su damlası. Isınınca buhar olur ve uçar, soğuyunca buz olur ve sertleşir. Oyunda kaybetmek yok, okumak da gerekmez.</p>
+<ul><li>Dokunduğunuz yere gider. Bilgisayarda ok tuşları da çalışır.</li><li>Güneş düğmesi ısıtır (E), kar tanesi düğmesi soğutur (Q).</li><li>Takılırsa Damla ne yapılacağını söyler, düğme parlar.</li></ul>
+<div class="sira"><button class="yz ses" id="sesyz">Sesi aç veya kapat</button><button class="yz" id="sifirla">İlerlemeyi sıfırla</button></div>
+<h3>Emeği geçenler</h3>
+<ul><li>3B modeller: bu oyun için Blender ile yapıldı.</li><li>Müzik ve şarkı: ACE-Step 1.5 ile üretildi (yapay zekâ).</li><li>Damla’nın sesi: Chatterbox, Resemble AI (yapay zekâ, MIT).</li><li>3B motoru: three.js (MIT).</li><li>Yazı tipi: Baloo 2, Ek Type (SIL OFL 1.1).</li></ul>
+<div class="sira"><button class="yz ana" id="kapat">Kapat</button></div>
+</div></dialog>
+<script type="module" src="oyun.js"></script>
+</body></html>

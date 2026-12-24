@@ -4,7 +4,16 @@ let ac, ana, muzikK, sozK, efektK, olcer, veri, gurultu;
 const tampon = new Map();
 export let acik = localStorage.getItem('damla-ses') !== '0';
 
+// iPhone: sessiz mod açıkken de ses gelsin. Yeni sürümlerde audioSession, eskilerde boş bir ses çalmak yeterli.
+let bosSes;
+function sessizModuAs() {
+  if (navigator.audioSession) { try { navigator.audioSession.type = 'playback'; } catch {} return; }
+  if (!/iP(hone|ad|od)|Macintosh/.test(navigator.userAgent) || !navigator.maxTouchPoints) return;
+  if (!bosSes) { const n = 8000, b = new Uint8Array(44 + n).fill(128), v = new DataView(b.buffer), y = (i, s) => [...s].forEach((c, k) => b[i + k] = c.charCodeAt(0)); y(0, 'RIFF'); v.setUint32(4, 36 + n, true); y(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); y(36, 'data'); v.setUint32(40, n, true); bosSes = new Audio(URL.createObjectURL(new Blob([b], { type: 'audio/wav' }))); bosSes.loop = true; bosSes.setAttribute('playsinline', ''); }
+  if (bosSes.paused) bosSes.play().catch(() => {});
+}
 export function uyandir() {
+  sessizModuAs();
   if (!ac) {
     ac = new (window.AudioContext || window.webkitAudioContext)();
     const k = (v, h) => { const g = ac.createGain(); g.gain.value = v; g.connect(h); return g; };
@@ -14,10 +23,12 @@ export function uyandir() {
   }
   if (ac.state !== 'running') ac.resume().catch(() => {});
 }
-document.addEventListener('visibilitychange', () => { if (ac) document.hidden ? ac.suspend() : ac.resume().catch(() => {}); });
+document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) { ac.suspend(); bosSes?.pause(); } else ac.resume().catch(() => {}); });
+// iPhone'da ses yalnızca dokunuş bitince (touchend/click) açılabilir; her dokunuşta yeniden dene
+for (const a of ['touchend', 'click', 'keydown']) document.addEventListener(a, () => { if (ac && (ac.state !== 'running' || bosSes?.paused)) uyandir(); }, { capture: true, passive: true });
 export function sesAc(v) { acik = v; localStorage.setItem('damla-ses', v ? '1' : '0'); if (ac) ana.gain.setTargetAtTime(v ? 1 : 0, ac.currentTime, .05); }
 
-const getir = ad => { if (!tampon.has(ad)) tampon.set(ad, fetch('ses/' + ad + '.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => ac.decodeAudioData(b)).catch(() => null)); return tampon.get(ad); };
+const getir = ad => { if (!tampon.has(ad)) tampon.set(ad, fetch('ses/' + ad + '.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => new Promise((t, h) => ac.decodeAudioData(b, t, h))).catch(() => { tampon.delete(ad); return null; })); return tampon.get(ad); };
 export const onYukle = async () => { for (const a in SOZ) if (ac) await getir('soz/' + a); };
 
 // ---- Müzik ----

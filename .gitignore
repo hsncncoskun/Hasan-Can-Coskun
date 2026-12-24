@@ -1,0 +1,15 @@
+# API anahtarı ve kişisel ayarlar (depo herkese açık)
+.env
+.env.*
+.claude/skills/*/scripts/config.json
+.claude/settings.local.json
+project.local.yaml
+# Araçların geçici çıktıları
+acestep_output/
+production/session-logs/
+production/session-state/
+.claude/agent-memory/
+.claude/worktrees/
+.scratch/
+node_modules/
+__pycache__/

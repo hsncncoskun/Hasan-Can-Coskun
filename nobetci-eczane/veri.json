@@ -431,6 +431,18 @@
   ],
   "2026-12-24": [
    {
+    "ad": "Ünlü Eczanesi",
+    "ilce": "Seyhan",
+    "adres": "Demetevler Mah.M.Akif Ersoy Cad.No:49/A(Yeşilevler,Emin Dondurma Karşısı,Eski Hayat Tıp Merkezi 50.Mt İlerisi)",
+    "tel": [
+     "05453228658"
+    ],
+    "konum": [
+     36.99964,
+     35.288107
+    ]
+   },
+   {
     "ad": "Kadriye Coşkun Eczanesi",
     "ilce": "Seyhan",
     "adres": "Ziyapaşa Bulv. Atanur İş Merkezi Altı,Sun Pastanesi Karşısı",
@@ -539,18 +551,6 @@
     "konum": [
      37.022201,
      35.27774
-    ]
-   },
-   {
-    "ad": "Ünlü Eczanesi",
-    "ilce": "Seyhan",
-    "adres": "Demetevler Mah.M.Akif Ersoy Cad.No:49/A(Yeşilevler,Emin Dondurma Karşısı,Eski Hayat Tıp Merkezi 50.Mt İlerisi)",
-    "tel": [
-     "05453228658"
-    ],
-    "konum": [
-     36.99964,
-     35.288107
     ]
    },
    {
@@ -674,6 +674,18 @@
     "konum": [
      37.033456,
      35.410441
+    ]
+   },
+   {
+    "ad": "Saimbeyli Eczanesi",
+    "ilce": "Saimbeyli",
+    "adres": "Gül Pastanesi Yanı",
+    "tel": [
+     "03227612626"
+    ],
+    "konum": [
+     37.985192,
+     36.089414
     ]
    },
    {
@@ -833,18 +845,6 @@
     "konum": [
      37.10995010760612,
      35.11178128466055
-    ]
-   },
-   {
-    "ad": "Saimbeyli Eczanesi",
-    "ilce": "Saimbeyli",
-    "adres": "Gül Pastanesi Yanı",
-    "tel": [
-     "03227612626"
-    ],
-    "konum": [
-     37.985192,
-     36.089414
     ]
    }
   ]

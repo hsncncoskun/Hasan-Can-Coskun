@@ -134,7 +134,7 @@ const L = -262; const dag = { muzik: 'dag', kur(o) {
   this.gu = tek(o.g, 'gunes', 11, -58, -330, -.2, 5); this.gu.castShadow = false;
 }, async akis(o) {
   const p = o.p; o.soyle('g1'); await o.olana(() => p.z < o.zW + 42); o.soyle('g2', { kes: true }); await o.olana(() => p.z < o.zW + 1.4); this.k.kir(1.6); o.dam.zipla(5); await o.sure(.5); o.soyle('g3', { kes: true }); await o.olana(() => p.z < L - 9); o.kip = 'yuru'; o.zs = [-292, L - 6]; await o.sure(1.6);
-  o.soyle('g4', { kes: true }); o.dugme(true, false); o.hedef(null, 'sicak', 'sicak'); await o.olana(() => p.hal === 1); o.hedef(null); o.dugme(false, false); o.soyle('g5', { kes: true }); this.cc.forEach((c, i) => o.sure(.8 + i * .5).then(() => c.ac(o))); await o.sure(3.8); o.bitir();
+  o.soyle('g4', { kes: true }); o.dugme(true, false); o.hedef(null, 'sicak', 'sicak'); await o.olana(() => p.hal === 1); o.hedef(null); o.dugme(false, false); o.soyle('g5', { kes: true }); o.soyle('su'); this.cc.forEach((c, i) => o.sure(.8 + i * .5).then(() => c.ac(o))); await o.sure(3.8); o.bitir();
 } };
 
 // ================= 4. ORMAN =================

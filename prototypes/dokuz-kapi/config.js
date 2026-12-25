@@ -41,7 +41,7 @@
   boss_bitir: a(.08, .02, .5, .01),    // bossa bitiricinin can oranı
   // ---- düşman ----
   d_can: a(1.25, .3, 3, .05),
-  d_hasar: a(1.2, .2, 3, .05),
+  d_hasar: a(1.1, .2, 3, .05),
   d_hiz: a(1, .5, 1.6, .05),
   d_artis: a(.09, 0, .3, .01),         // kapı başına can artışı
   d_hasar_artis: a(.05, 0, .3, .01),   // kapı başına hasar artışı

@@ -1,3 +1,4 @@
+// PROTOTYPE - NOT FOR PRODUCTION
 // Ana döngü: sabit adım, zaman oyunları, sahneler, denetim kancaları
 import { T, clock, params, STEP, CHEAP, tune, kayit, yaz, tohumla, vurulan, basili, bas, kolOku, min, max, yak, sonGirdi, tohumOku } from './cekirdek.js';
 import * as S from './sahne.js';
@@ -19,6 +20,7 @@ G.olay = (a, ...v) => {
 function duraklat() { if (sahne !== 'play' || U.acik()) return; sahneYap('pause'); cal('ac', { v: .5 }); kis(.35); U.durAc(() => { sahneYap('play'); kis(1); }, () => { sahneYap('play'); gecis(() => eveGit()); }); }
 function basla() { U.kapat(); sahneYap('play'); uyandir(); cal('sec', { v: .8 }); gecis(() => { kayitBasi(); }); } const kayitBasi = () => eveGit(true);
 document.addEventListener('visibilitychange', () => { if (document.hidden) { basili.clear(); duraklat(); } });
+document.getElementById('game').addEventListener('webglcontextlost', () => { olaylar.push(['cizimkaybi']); basili.clear(); duraklat(); });
 // ---- Adım ----
 function adim(dt) {
   kare++; kolOku(); U.kolGezin(); if (vurulan.has('KeyM')) { sustur(!kapali); U.bildir(kapali ? 'Ses kapalı' : 'Ses açık'); } const dursun = U.acik();

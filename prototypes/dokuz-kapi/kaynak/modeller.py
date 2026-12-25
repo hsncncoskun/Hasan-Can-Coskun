@@ -1,3 +1,4 @@
+# PROTOTYPE - NOT FOR PRODUCTION
 """Dokuz Kapı'nın bütün modelleri. PY=$(bash .claude/skills/blender/scripts/kur.sh | tail -1); "$PY" modeller.py modeller.bin
 Yontulmuş heykel görünümü: az köşe, düz yüz. Gölge (AO) köşe rengine işlenir. Renk sonunda * varsa o parça ışır.
 Figürler eklem eklem yazılır; hepsi tek ağ olur, her köşe tek ekleme bağlıdır. Yüzler -Y'ye bakar (oyunda +Z)."""

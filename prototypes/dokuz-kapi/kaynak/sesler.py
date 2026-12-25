@@ -1,3 +1,4 @@
+# PROTOTYPE - NOT FOR PRODUCTION
 """Ses efektleri: metal, deri, taş ve büyü sesleri sıfırdan hesaplanır. python3 sesler.py efekt.bin"""
 import numpy as np, json, struct, sys
 SR = 32000; R = np.random.default_rng(7); PI2 = 2 * np.pi

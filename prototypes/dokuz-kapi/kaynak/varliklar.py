@@ -1,3 +1,4 @@
+# PROTOTYPE - NOT FOR PRODUCTION
 """Çizimleri, yazı tiplerini ve simgeleri oyun klasörüne hazırlar: python3 varliklar.py <çizim klasörü> <npm klasörü> <game-icons deposu>"""
 import sys, re, os, json, shutil
 from PIL import Image, ImageFilter

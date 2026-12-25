@@ -1,3 +1,4 @@
+// PROTOTYPE - NOT FOR PRODUCTION
 // Çizici, kamera, ışık, oda ve efektler
 import { T, PI, sin, cos, min, max, abs, hypot, atan2, sqrt, exp, random, floor, sik, kar, yum, yak, ara, CHEAP, tune, kayit, rng } from './cekirdek.js';
 import z_kok from './z_kok.webp';
@@ -46,6 +47,8 @@ export function kameraAdim(dt, hizli) {
   const s = kam.sars ** 2, z = performance.now() / 1000, d = ekran.uz * tune.kamera_uzaklik / kam.yakin, sx = s * sin(z * 71) * .55, sy = s * sin(z * 83 + 2) * .5; kamera.position.set(kam.x + kam.itx + sx, sin(EGIM) * d + sy, kam.z + kam.itz + cos(EGIM) * d); kamera.lookAt(kam.x + kam.itx * .5 + sx * .6, .9 + kam.y, kam.z + kam.itz * .5);
   gunes.position.set(kam.x - 9, 22, kam.z + 7); gunes.target.position.set(kam.x, 0, kam.z); cakimS = max(0, cakimS - dt * 420); cakim.intensity = cakimS;
 }
+/** Ekrandaki noktanın yerdeki karşılığı */
+export const yerde = (px, py) => { vb.set(px / ekran.w * 2 - 1, 1 - py / ekran.h * 2, .5).unproject(kamera).sub(kamera.position); const k = -kamera.position.y / (vb.y || -1e-6); return [kamera.position.x + vb.x * k, kamera.position.z + vb.z * k]; };
 export const izdus = (x, y, z) => { vb.set(x, y, z).project(kamera); return [(vb.x * .5 + .5) * ekran.w, (-vb.y * .5 + .5) * ekran.h, vb.z < 1]; };
 
 // ---- Oda ----

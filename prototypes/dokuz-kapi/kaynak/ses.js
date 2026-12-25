@@ -1,3 +1,4 @@
+// PROTOTYPE - NOT FOR PRODUCTION
 // Ses: hazır efektler ve döngülü müzik. iPhone sessiz anahtarı ve arka plana geçiş dahil
 import { kayit, tune, params, yaz } from './cekirdek.js';
 import veri from './efekt.bin';

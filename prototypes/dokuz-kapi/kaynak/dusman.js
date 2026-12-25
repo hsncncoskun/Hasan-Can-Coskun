@@ -1,3 +1,4 @@
+// PROTOTYPE - NOT FOR PRODUCTION
 // Düşmanlar: beş tür ve iki boss. Hepsi aynı gövdeyi kullanır, farkları veride ve kendi aklında.
 import { T, PI, sin, cos, min, max, abs, hypot, atan2, floor, random, sik, kar, yak, yum, aciF, aciYak, ara, tune, rng, sec, agirlikli } from './cekirdek.js';
 import { Figur, hareket as H } from './figur.js';

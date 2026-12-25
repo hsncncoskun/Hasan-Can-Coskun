@@ -1,3 +1,4 @@
+// PROTOTYPE - NOT FOR PRODUCTION
 // Kök evindeki konuşmalar. kosul: k = kayıt; bir kez görülen satırların kimliği kayit.gorulen'e yazılır
 export const GIRIS = [['umay', 'Uyan Aybars. Erlik Han kardeşin Ayça\'nın kutunu, yani canını çaldı. Onu dokuz kapının ardında saklıyor.'], ['umay', 'Köklere bırakılmış dört silahtan birini al ve kapıdan in. Düşersen korkma, Ulukayın seni yine buraya getirir.']];
 export const SOZ = [

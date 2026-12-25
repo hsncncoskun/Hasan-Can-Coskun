@@ -1,3 +1,4 @@
+// PROTOTYPE - NOT FOR PRODUCTION
 // Armağanlar: beş tanrı, dörder güç. k: nadirlik çarpanı, sev: aynı armağan yeniden alınınca artar
 import { rng, karistir, agirlikli, kayit } from './cekirdek.js';
 import { G, damga, maxCan, atHakki } from './dovus.js';

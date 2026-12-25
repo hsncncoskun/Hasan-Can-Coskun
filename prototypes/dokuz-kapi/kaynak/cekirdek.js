@@ -1,3 +1,4 @@
+// PROTOTYPE - NOT FOR PRODUCTION
 // Çekirdek: ayarlar, rastgelelik, girdi, kayıt
 import * as T from 'three';
 export { T };
@@ -20,6 +21,12 @@ export const bas = e => TUS[e].some(k => vurulan.has(k)), tut = e => TUS[e].some
 export const cubuk = { x: 0, y: 0 }; export let sonGirdi = matchMedia('(pointer: coarse)').matches ? 'dokunma' : 'klavye'; export const girdiTuru = g => { if (g !== sonGirdi) { sonGirdi = g; document.body.dataset.girdi = g; } };
 addEventListener('keydown', e => { girdiTuru('klavye'); if (!e.repeat) { basili.add(e.code); vurulan.add(e.code); } if (e.code === 'Space' || e.code.startsWith('Arrow') || e.code === 'Tab') e.preventDefault(); });
 addEventListener('keyup', e => basili.delete(e.code)); addEventListener('blur', () => basili.clear()); addEventListener('contextmenu', e => e.preventDefault());
+// Fare: tıklanan yere bakarak vurur; son vuruş fareyle yapıldıysa nişan imleçtedir
+export const fare = { x: 0, y: 0, nisan: false }; const oyunda = e => e.pointerType === 'mouse' && !e.target.closest?.('button, .pencere, .tus, #t-dur, input, a');
+addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { fare.x = e.clientX; fare.y = e.clientY; } }, { passive: true });
+addEventListener('pointerdown', e => { if (!oyunda(e)) return; fare.x = e.clientX; fare.y = e.clientY; if (e.button === 0 || e.button === 2) { girdiTuru('klavye'); fare.nisan = true; const k = 'Fare' + e.button; basili.add(k); vurulan.add(k); } }, true);
+addEventListener('mousedown', e => { if (fare.nisan && !e.target.closest?.('button, .pencere, .tus, #t-dur, input, a')) { const k = 'Fare' + e.button; if (!basili.has(k) && (e.button === 0 || e.button === 2)) { basili.add(k); vurulan.add(k); } } });
+addEventListener('mouseup', e => basili.delete('Fare' + e.button)); addEventListener('keydown', e => { if (['KeyJ', 'KeyK'].includes(e.code)) fare.nisan = false; });
 const onceki = new Set(); // oyun kolu
 export function kolOku() { const p = [...(navigator.getGamepads?.() || [])].find(Boolean); if (!p) return; const x = p.axes[0], y = p.axes[1], h = hypot(x, y); if (h > .25) { cubuk.x = x; cubuk.y = y; cubuk.kol = true; girdiTuru('kol'); } else if (cubuk.kol) { cubuk.x = cubuk.y = 0; cubuk.kol = false; } [[2, 'KeyJ'], [3, 'KeyK'], [1, 'KeyL'], [0, 'Space'], [4, 'ShiftLeft'], [5, 'ShiftLeft'], [6, 'KeyE'], [7, 'KeyR'], [9, 'Escape']].forEach(([i, k]) => { const b = p.buttons[i]?.pressed; if (b && !onceki.has(i)) { vurulan.add(k); basili.add(k); onceki.add(i); girdiTuru('kol'); } else if (!b && onceki.has(i)) { onceki.delete(i); basili.delete(k); } }); }
 export function yon() { let x = (tut('sag') ? 1 : 0) - (tut('sol') ? 1 : 0), y = (tut('asagi') ? 1 : 0) - (tut('yukari') ? 1 : 0); if (!x && !y) { x = cubuk.x; y = cubuk.y; } const h = hypot(x, y); return h > 1 ? { x: x / h, y: y / h, h: 1 } : { x, y, h }; }

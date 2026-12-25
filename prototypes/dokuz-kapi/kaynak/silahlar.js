@@ -1,3 +1,4 @@
+// PROTOTYPE - NOT FOR PRODUCTION
 // Dört silah: duruşlar, vuruşlar, damgalar
 import { hareket as H } from './figur.js';
 // Kol: x -1.57 öne yatay, z sağ kolda eksi dışarı; sil x 1.3 silahı kolun ucuna uzatır, z yuvarlar

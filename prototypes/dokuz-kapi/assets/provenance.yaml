@@ -9,3 +9,215 @@
 #   date: 2026-01-31
 #   ships: true               # false for a file only the build uses
 #   placeholder: true         # until it is replaced; leave the line out otherwise
+
+- path: gorsel/umay.webp
+  origin: ai
+  tool: "kaynak/varliklar.py"
+  model: "FLUX.2 klein"
+  date: 2026-12-25
+  ships: true
+
+- path: gorsel/kam.webp
+  origin: ai
+  tool: "kaynak/varliklar.py"
+  model: "FLUX.2 klein"
+  date: 2026-12-25
+  ships: true
+
+- path: gorsel/erlik.webp
+  origin: ai
+  tool: "kaynak/varliklar.py"
+  model: "FLUX.2 klein"
+  date: 2026-12-25
+  ships: true
+
+- path: gorsel/tepegoz.webp
+  origin: ai
+  tool: "kaynak/varliklar.py"
+  model: "FLUX.2 klein"
+  date: 2026-12-25
+  ships: true
+
+- path: gorsel/aybars.webp
+  origin: ai
+  tool: "kaynak/varliklar.py"
+  model: "FLUX.2 klein"
+  date: 2026-12-25
+  ships: true
+
+- path: gorsel/ayca.webp
+  origin: ai
+  tool: "kaynak/varliklar.py"
+  model: "FLUX.2 klein"
+  date: 2026-12-25
+  ships: true
+
+- path: gorsel/ulgen.webp
+  origin: ai
+  tool: "kaynak/varliklar.py"
+  model: "FLUX.2 klein"
+  date: 2026-12-25
+  ships: true
+
+- path: gorsel/odana.webp
+  origin: ai
+  tool: "kaynak/varliklar.py"
+  model: "FLUX.2 klein"
+  date: 2026-12-25
+  ships: true
+
+- path: gorsel/yelana.webp
+  origin: ai
+  tool: "kaynak/varliklar.py"
+  model: "FLUX.2 klein"
+  date: 2026-12-25
+  ships: true
+
+- path: gorsel/kizagan.webp
+  origin: ai
+  tool: "kaynak/varliklar.py"
+  model: "FLUX.2 klein"
+  date: 2026-12-25
+  ships: true
+
+- path: gorsel/son.webp
+  origin: ai
+  tool: "kaynak/varliklar.py"
+  model: "FLUX.2 klein"
+  date: 2026-12-25
+  ships: true
+
+- path: gorsel/kece.webp
+  origin: ai
+  tool: "kaynak/varliklar.py"
+  model: "FLUX.2 klein"
+  date: 2026-12-25
+  ships: true
+
+- path: kaynak/z_kok.webp
+  origin: ai
+  tool: "kaynak/varliklar.py"
+  model: "FLUX.2 klein"
+  date: 2026-12-25
+  ships: true
+
+- path: kaynak/z_demir.webp
+  origin: ai
+  tool: "kaynak/varliklar.py"
+  model: "FLUX.2 klein"
+  date: 2026-12-25
+  ships: true
+
+- path: kaynak/z_saray.webp
+  origin: ai
+  tool: "kaynak/varliklar.py"
+  model: "FLUX.2 klein"
+  date: 2026-12-25
+  ships: true
+
+- path: gorsel/ikon-180.png
+  origin: ai
+  tool: "kaynak/simge_yap.py"
+  model: "FLUX.2 klein"
+  date: 2026-12-25
+  ships: true
+
+- path: gorsel/ikon-512.png
+  origin: ai
+  tool: "kaynak/simge_yap.py"
+  model: "FLUX.2 klein"
+  date: 2026-12-25
+  ships: true
+
+- path: ses/ev.mp3
+  origin: ai
+  tool: "ACE-Step, ffmpeg"
+  model: "ACE-Step 1.5"
+  date: 2026-12-25
+  ships: true
+
+- path: ses/kok.mp3
+  origin: ai
+  tool: "ACE-Step, ffmpeg"
+  model: "ACE-Step 1.5"
+  date: 2026-12-25
+  ships: true
+
+- path: ses/demir.mp3
+  origin: ai
+  tool: "ACE-Step, ffmpeg"
+  model: "ACE-Step 1.5"
+  date: 2026-12-25
+  ships: true
+
+- path: ses/saray.mp3
+  origin: ai
+  tool: "ACE-Step, ffmpeg"
+  model: "ACE-Step 1.5"
+  date: 2026-12-25
+  ships: true
+
+- path: ses/tepegoz.mp3
+  origin: ai
+  tool: "ACE-Step, ffmpeg"
+  model: "ACE-Step 1.5"
+  date: 2026-12-25
+  ships: true
+
+- path: ses/erlik.mp3
+  origin: ai
+  tool: "ACE-Step, ffmpeg"
+  model: "ACE-Step 1.5"
+  date: 2026-12-25
+  ships: true
+
+- path: ses/son.mp3
+  origin: ai
+  tool: "ACE-Step, ffmpeg"
+  model: "ACE-Step 1.5"
+  date: 2026-12-25
+  ships: true
+
+- path: kaynak/modeller.bin
+  origin: code
+  tool: "kaynak/modeller.py"
+  date: 2026-12-25
+  ships: true
+
+- path: kaynak/efekt.bin
+  origin: code
+  tool: "kaynak/sesler.py"
+  date: 2026-12-25
+  ships: true
+
+- path: kaynak/ikon.js
+  origin: licensed
+  tool: "kaynak/varliklar.py"
+  source: {vendor: "Lorc, Delapouite, Felbrigg, Skoll", product: "game-icons.net", url: "https://game-icons.net"}
+  licence: {id: CC-BY-3.0}
+  date: 2026-12-25
+  ships: true
+
+- path: gorsel/grenze-*.woff2
+  origin: licensed
+  tool: "npm @fontsource"
+  source: {vendor: "@fontsource", product: "grenze", url: "https://github.com/Omnibus-Type/Grenze"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-25
+  ships: true
+
+- path: gorsel/alegreya-sans-*.woff2
+  origin: licensed
+  tool: "npm @fontsource"
+  source: {vendor: "@fontsource", product: "alegreya-sans", url: "https://github.com/huertatipografica/Alegreya-Sans"}
+  licence: {id: OFL-1.1}
+  date: 2026-12-25
+  ships: true
+
+- path: oyun.js
+  origin: licensed
+  tool: "kaynak/yap.sh, esbuild"
+  source: {vendor: "three.js authors", product: "three 0.188", url: "https://github.com/mrdoob/three.js"}
+  licence: {id: MIT}
+  date: 2026-12-25
+  ships: true

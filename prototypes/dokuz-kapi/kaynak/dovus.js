@@ -1,5 +1,7 @@
+// PROTOTYPE - NOT FOR PRODUCTION
 // Dövüş: oyuncu, hasar, sersemletme, bitirici, mermiler
 import { T, PI, sin, cos, min, max, abs, hypot, atan2, sqrt, floor, random, sik, kar, yak, aciF, aciYak, ara, tune, kayit, rng, bas, tut, yon, sonGirdi } from './cekirdek.js';
+import { fare } from './cekirdek.js';
 import { Figur, geo, esya, malzeme, hareket } from './figur.js';
 import { SILAH, KOSU, HAREKET } from './silahlar.js';
 import * as S from './sahne.js';
@@ -34,7 +36,7 @@ function guc(v) { const o = G.o; return (1 + tune.al_guc * G.al) * (1 + .06 * da
 export const enerji = n => { const o = G.o; const e0 = o.en; o.en = min(tune.enerji, o.en + n * (1 + .4 * arm('sicak'))); if (e0 < tune.enerji_ozel && o.en >= tune.enerji_ozel) cal('hazir', { v: .5 }); };
 /** Yumuşak nişan: çubuğun yönüne yakın düşmanı seç */
 function hedef(yn, menzil, aci) { let e = null, ep = 1e9; for (const d of G.d) { if (d.oldu || d.gizli) continue; const u = hypot(d.x - G.o.x, d.z - G.o.z) - d.r, a = abs(aciF(yn, atan2(d.x - G.o.x, d.z - G.o.z))); if (u > menzil || a > aci) continue; const p = u + a * 2.2; if (p < ep) { ep = p; e = d; } } return e; }
-function nisan() { const o = G.o, q = yon(), yn = q.h > .2 ? atan2(q.x, q.y) : o.yn, uz = o.s.menzil ? 14 : tune.hedef_mesafe, h = hedef(yn, uz, tune.hedef_aci * PI / 360 * (q.h > .2 ? 1 : 1.6)) || (q.h > .2 ? null : hedef(yn, o.s.menzil ? 14 : 3.4, PI)); o.hedef = h; o.yn = h ? atan2(h.x - o.x, h.z - o.z) : yn; return h; }
+function nisan() { const o = G.o; if (fare.nisan && sonGirdi === 'klavye') { const [fx, fz] = S.yerde(fare.x, fare.y), a = atan2(fx - o.x, fz - o.z), h = hedef(a, o.s.menzil ? 14 : tune.hedef_mesafe, tune.hedef_aci * PI / 360 * .7); o.hedef = h; o.yn = h ? atan2(h.x - o.x, h.z - o.z) : a; return h; } const q = yon(), yn = q.h > .2 ? atan2(q.x, q.y) : o.yn, uz = o.s.menzil ? 14 : tune.hedef_mesafe, h = hedef(yn, uz, tune.hedef_aci * PI / 360 * (q.h > .2 ? 1 : 1.6)) || (q.h > .2 ? null : hedef(yn, o.s.menzil ? 14 : 3.4, PI)); o.hedef = h; o.yn = h ? atan2(h.x - o.x, h.z - o.z) : yn; return h; }
 function saldir(v, tur, carp = 1) {
   const o = G.o; const h = nisan(); o.hal = 'saldir'; o.v = v; o.tur = tur; o.t = 0; o.carp = carp; o.vuruldu = new Set; o.n = 0; o.attiMi = false; o.f.oyna(v.har, vurHiz()); o.zinT = 0; o.ileri = v.ileri; if (h && v.ileri > 0 && !v.atilis) { const u = hypot(h.x - o.x, h.z - o.z) - h.r - o.r - .55; o.ileri = sik(u, 0, v.ileri * 1.7); } o.donBas = o.f.kok.rotation.y;
   cal(tur === 'ozel' ? 'ozel' : o.s.menzil ? (tur === 'agir' ? 'ger' : 'yay') : v.agir ? 'savur2' : 'savur', { v: .55, hiz: o.silah === 'balta' ? .78 : o.silah === 'kargi' ? 1.15 : 1 });

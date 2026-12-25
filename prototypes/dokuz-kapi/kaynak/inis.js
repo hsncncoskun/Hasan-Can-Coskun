@@ -1,3 +1,4 @@
+// PROTOTYPE - NOT FOR PRODUCTION
 // İniş: kapılar, dalgalar, ödüller, kök evi
 import { T, PI, sin, cos, min, max, abs, hypot, floor, random, sik, yak, rng, sec, karistir, tune, kayit, yaz, tohumla, bas, ara, params } from './cekirdek.js';
 import { esya, malzeme, Figur, hareket } from './figur.js';
@@ -58,7 +59,6 @@ export function kapilariAc() {
   R.asama = 'kapi'; if (!R.sonraki) { const a = odulSec([]), b = odulSec([a]); R.sonraki = [a, b]; } S.oda.kapi.forEach((k, i) => { const o = R.sonraki[i], b = odulBilgi(o); k.h = 1; k.odul = o; S.kapiSimge(k, U.simge(b.ikon, b.renk, 160, 1), b.renk); }); cal('kapi', { v: .9 }); S.sars(.25);
 }
 function odaBitti() { const s = arm('sut'); if (s) iyiles(8 * s); G.o.dok = .5; if (G.kapi === 5) { iyiles(tune.can * .4); R.odul = { t: 'tanri', g: sec(Object.keys(TANRI)), kadim: 1 }; } R.asama = 'odul'; R.t = 0; R.bekO = .7; }
-export function kazandi(secim) { kayit.zafer++; kayit.sonOlum = ''; yaz(kayit); G.olay('kazandi', secim); }
 export function inisAdim(dt) {
   perdeAdim(dt); if (R.baslik && (R.baslik.t += dt) > 2.6) R.baslik = null; if (R.bek && (R.bek.t -= dt) <= 0) { const f = R.bek.f; R.bek = null; f(); } R.t += dt; const o = G.o;
   if (R.yer === 'ev') {
@@ -71,6 +71,6 @@ export function inisAdim(dt) {
   }
   oyuncuAdim(dt); dusmanAdim(dt); mermiAdim(dt); alanAdim(dt);
   // Kamera: oyuncu ile en yakın düşmanların arası, oda dışına taşmadan
-  let hx = o.x, hz = o.z; if (G.odak) { hx = G.odak.x; hz = G.odak.z; } else { let w = 1; for (const d of G.d) if (!d.oldu) { const u = hypot(d.x - o.x, d.z - o.z), k = d.boss ? .55 : .22 * max(0, 1 - u / 13); hx += d.x * k; hz += d.z * k; w += k; } hx /= w; hz /= w; const mx = S.ekran.dik ? 3.6 : 5.5, mz = 4.2; hx = sik(hx, o.x - mx, o.x + mx); hz = sik(hz, o.z - mz, o.z + mz); }
-  const gx = max(0, S.oda.a + .6 - Math.tan(S.kamera.fov * PI / 360) * S.kamera.aspect * S.ekran.uz), gz = max(1.2, S.oda.b - (S.ekran.dik ? 6.5 : 4.6)); if (!G.odak) { hx = sik(hx, -gx, gx); hz = sik(hz, -gz - .6, gz); } S.kam.hx = hx; S.kam.hz = hz; if (R.yer === 'ev') { S.kam.hyakin = 1.04; S.kam.hz -= 1.3; } else if (!G.bitis) S.kam.hyakin = G.boss ? (S.ekran.dik ? .88 : .9) : 1; S.kam.y = G.boss ? .6 : 0;
+  let hx = o.x, hz = o.z; if (G.odak) { hx = G.odak.x; hz = G.odak.z; } else { let w = 1; for (const d of G.d) if (!d.oldu) { const u = hypot(d.x - o.x, d.z - o.z), k = d.boss ? .8 : .22 * max(0, 1 - u / 13); hx += d.x * k; hz += d.z * k; w += k; } hx /= w; hz /= w; const mx = S.ekran.dik ? 3.6 : 5.5, mz = 4.2; hx = sik(hx, o.x - mx, o.x + mx); hz = sik(hz, o.z - mz, o.z + mz); }
+  const gx = max(0, S.oda.a + .6 - Math.tan(S.kamera.fov * PI / 360) * S.kamera.aspect * S.ekran.uz), gz = max(1.2, S.oda.b - (S.ekran.dik ? 6.5 : 4.6)); if (!G.odak) { hx = sik(hx, -gx, gx); hz = sik(hz, -gz - .6, gz); } S.kam.hx = hx; S.kam.hz = hz - (G.boss && !G.odak ? S.ekran.h < 520 ? .9 : 1.2 : 0); if (R.yer === 'ev') { S.kam.hyakin = 1.04; S.kam.hz -= 1.3; } else if (!G.bitis) S.kam.hyakin = G.boss ? (S.ekran.dik ? .84 : S.ekran.h < 520 ? .7 : .82) : 1; S.kam.y = G.boss ? .6 : 0;
 }

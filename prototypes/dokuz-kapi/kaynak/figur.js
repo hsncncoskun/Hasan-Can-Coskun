@@ -1,3 +1,4 @@
+// PROTOTYPE - NOT FOR PRODUCTION
 // Modeller ve eklemli figürler
 import { T, sin, cos, min, max, sik, yum, kar, PI, exp } from './cekirdek.js';
 import veri from './modeller.bin';

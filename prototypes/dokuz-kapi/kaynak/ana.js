@@ -1,8 +1,10 @@
 // PROTOTYPE - NOT FOR PRODUCTION
 // Ana döngü: sabit adım, zaman oyunları, sahneler, denetim kancaları
+import { pelTak } from './pelerin.js';
 import { T, clock, params, STEP, CHEAP, tune, kayit, yaz, tohumla, vurulan, basili, bas, kolOku, min, max, yak, sonGirdi, tohumOku } from './cekirdek.js';
 import * as S from './sahne.js';
-import { Figur } from './figur.js';
+import { Figur, varlikYukle, butunDoku } from './figur.js';
+import { n as PARCA } from './varlik.json';
 import { G, silahDegis } from './dovus.js';
 import { TUR } from './dusman.js';
 import { R, eveGit, inisAdim, kapiyaGir, inisBasla, gecis } from './inis.js';
@@ -34,7 +36,7 @@ function adim(dt) {
 }
 // ---- Figür sahnesi ----
 let FG = [], FAD = []; function figurler() {
-  S.odaKur({ a: 15, b: 8, r: 3, tema: 'kok', sutunlar: [], kapilar: [], sus: 0 }); const l = [['aybars', -10.6, 3.2, 'Aybars'], ...['cor', 'yek', 'al', 'arcura', 'kormos'].map((t, i) => [t, -7.4 + i * 3.1, 3.2, TUR[t].ad]), ['umay', 8.3, 3.2, 'Umay Ana'], ['kam', 10.9, 3.2, 'Kam Ata'], ['tepegoz', -4.6, -3.4, 'Tepegöz'], ['erlik', 4.4, -3.4, 'Erlik Han']]; for (const [m, x, z, ad] of l) { const q = TUR[m], f = new Figur(q ? q.model : m, { s: q ? q.s : 1.05, dur: q ? q.dur : m === 'aybars' ? SILAH.kilic.dur : {}, isi: q?.isi }); if (q?.silah) f.silahTak(q.silah[0], 'R', q.silah[1], q.silah[2]); if (q?.silahL) f.silahTak(q.silahL, 'L', .4, 1.1); if (m === 'aybars') f.silahTak('kilic', 'R', .34); f.kok.position.set(x, 0, z); f.kok.rotation.y = .25; S.sahne.add(f.kok); FG.push(f); FAD.push([x, z, ad]); } S.kam.hx = 0; S.kam.hz = .6; S.kam.y = .4; S.kam.hyakin = S.ekran.dik ? .4 : .7;
+  S.odaKur({ a: 15, b: 8, r: 3, tema: 'kok', sutunlar: [], kapilar: [], sus: 0 }); const l = [['aybars', -10.6, 3.2, 'Aybars'], ...['cor', 'yek', 'al', 'arcura', 'kormos'].map((t, i) => [t, -7.4 + i * 3.1, 3.2, TUR[t].ad]), ['umay', 8.3, 3.2, 'Umay Ana'], ['kam', 10.9, 3.2, 'Kam Ata'], ['tepegoz', -4.6, -3.4, 'Tepegöz'], ['erlik', 4.4, -3.4, 'Erlik Han']]; for (const [m, x, z, ad] of l) { const q = TUR[m], f = new Figur(q ? q.model : m, { s: q ? q.s : 1.05, dur: q ? q.dur : m === 'aybars' ? SILAH.kilic.dur : {}, isi: q?.isi }); if (q?.silah) f.silahTak(q.silah[0], 'R', q.silah[1], q.silah[2]); if (q?.silahL) f.silahTak(q.silahL, 'L', .4, 1.1); if (m === 'aybars') f.silahTak('kilic', 'R', .34); f.kok.position.set(x, 0, z); f.kok.rotation.y = .25; S.sahne.add(f.kok); pelTak(f); FG.push(f); FAD.push([x, z, ad]); } S.kam.hx = 0; S.kam.hz = .6; S.kam.y = .4; S.kam.hyakin = S.ekran.dik ? .4 : .7;
 }
 function figurYazi() { const c = S.hc; c.clearRect(0, 0, S.ekran.w, S.ekran.h); for (const [x, z, a] of FAD) { const [px, py] = S.izdus(x, 0, z + .9); c.font = '800 20px Alegreya, sans-serif'; c.textAlign = 'center'; c.lineWidth = 5; c.strokeStyle = '#0c0912'; c.strokeText(a, px, py + 22); c.fillStyle = '#ece2cd'; c.fillText(a, px, py + 22); } }
 // ---- Çizim ve kalite ----
@@ -52,8 +54,18 @@ export function ac() {
   if ('serviceWorker' in navigator && location.protocol === 'https:' && !params.has('scene')) navigator.serviceWorker.register('sw.js').catch(() => { });
 }
 const tune_seed = () => CONFIG.seed.value;
-const KOD = { Enter: 1 }; window.game = {
+const oyun = {
   get scene() { return sahne; }, get state() { const o = G.o; return { sahne, yer: R.yer, asama: R.asama, kapi: G.kapi, pencere: U.acik() ? document.querySelector('.pencere:last-of-type')?.id : null, x: o?.x, z: o?.z, can: o?.can, maxC: o?.maxC, en: o?.en, hal: o?.hal, silah: o?.silah, d: G.d.map(d => ({ tur: d.tur, x: d.x, z: d.z, can: d.can, hal: d.hal, sersem: d.sersem, gizli: !!d.gizli, son: !!d.son })), kut: kayit.kut, al: G.al, sal: G.sal, dalga: R.dalga, t: G.t, kare, seed: tohumOku(), ses: durum(), kalite: S.kalite, armagan: Object.keys(G.armagan), perde: R.perde }; },
-  events: olaylar, press(k) { vurulan.add(k); dispatchEvent(new KeyboardEvent('keydown', { code: k, key: k })); basili.delete(k); }, hold(k, v = true) { v ? basili.add(k) : basili.delete(k); }, step(n = 1) { for (let i = 0; i < n; i++) adim(STEP); ciz(STEP * n); }, hizli(n) { for (let i = 0; i < n; i++) adim(STEP); }, G, R, S, kayit, kapiyaGir, inisBasla, eveGit, silahDegis, U,
+  events: olaylar, press(k) { vurulan.add(k); dispatchEvent(new KeyboardEvent('keydown', { code: k, key: k })); basili.delete(k); }, hold(k, v = true) { v ? basili.add(k) : basili.delete(k); }, step(n = 1) { for (let i = 0; i < n; i++) adim(STEP); ciz(STEP * n); }, hizli(n) { for (let i = 0; i < n; i++) adim(STEP); }, G, R, S, kayit,
+  yeniFigur(ad) { const q = TUR[ad], f = new Figur(q ? q.model : ad, { s: q ? q.s : 1, dur: q ? q.dur : {}, isi: q?.isi, yuru: q?.yuru }); if (q?.silah) f.silahTak(q.silah[0], 'R', q.silah[1], q.silah[2]); if (q?.silahL) f.silahTak(q.silahL, 'L', .4, 1.1); return pelTak(f); },
+  pozla(f, tur, t) { f.birak(); f.gecis = 1; f.hiz = 0; const v = SILAH[G.o.silah], h = { h0: v.hafif[0], h1: v.hafif[1 % v.hafif.length], h2: v.hafif[2 % v.hafif.length], agir: v.agir, ozel: v.ozel }[tur]; if (tur === 'kos') { f.hiz = f.yuru.tam || 4; f.faz = t; f.adimla(1e-4, f.hiz); } else if (h) { f.oyna(h.har); f.gecis = 1; f.adimla(t, 0); f.gecis = 1; f.adimla(1e-5, 0); } else if (TUR[tur.split(':')[0]]) { const s = TUR[tur.split(':')[0]].sal[+tur.split(':')[1]]; f.oyna(s.har); f.gecis = 1; f.adimla(t, 0); f.adimla(1e-5, 0); } else f.adimla(1e-4, 0); f.gecis = 1; f.adimla(1e-5, tur === 'kos' ? f.yuru.tam || 4 : 0); },
+  kapiyaGir, inisBasla, eveGit, silahDegis, U,
 };
-window.onerror = (m, s, l, k, e) => { olaylar.push(['hata', String(e?.stack || m)]); }; ac();
+window.onerror = (m, s, l, k, e) => { olaylar.push(['hata', String(e?.stack || m)]); };
+// ---- Yükleme: model parçaları sırayla iner, çubuk dolar ----
+(async () => {
+  const y = document.getElementById('yukleniyor'), oran = v => y.style.setProperty('--y', v.toFixed(3)); let bit = 0;
+  const parca = (i, d = 0) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = `varlik${i}.js`; s.onload = () => { oran(++bit / PARCA * .8); s.remove(); ok(); }; s.onerror = () => { s.remove(); d < 3 ? setTimeout(() => parca(i, d + 1).then(ok, no), 600 * (d + 1)) : no(Error('parça inmedi: ' + i)); }; document.head.append(s); });
+  try { await Promise.all(Array.from({ length: PARCA }, (_, i) => parca(i + 1))); await varlikYukle(v => oran(.8 + v * .18)); for (const t of butunDoku()) S.cizer.initTexture(t); window.game = oyun; ac(); }
+  catch (e) { console.error(e); olaylar.push(['hata', String(e?.stack || e)]); y.classList.add('hata'); y.innerHTML = 'Oyun dosyaları inmedi<button type="button">Tekrar dene</button>'; y.querySelector('button').onclick = () => location.reload(); }
+})();

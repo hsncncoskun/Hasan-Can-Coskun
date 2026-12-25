@@ -7,6 +7,8 @@ Yine bir mitoloji oyunu yapmanı istiyorum. Hades gibi olacak ama god of war gib
 2. Kamera: Yukarıdan
 3. Zorluk: Dengeli
 
+After play: Oyun çok güzel ama görseller çok kötü. Daha iyisini yapabilirsin. Tüm görseller oynayış , karakter , dünya , silahlar vs.
+
 **Pitch:** Erlik Han kardeşinin kutunu (canını) çaldı; yeraltının dokuz kapısından aşağı in, ağır ve sert dövüşlerle onu geri al, her ölümde Ulukayın'ın köklerinde yeniden uyan.
 
 **Genre:** action-roguelite + character-action, Türk ve Altay mitolojisi
@@ -21,9 +23,9 @@ Yine bir mitoloji oyunu yapmanı istiyorum. Hades gibi olacak ama god of war gib
 
 ## Look and references
 - Mood: ağır, kadim, yeraltının demir soğuğunda kor sıcaklığı.
-- Look: 3D, yukarıdan açılı kamera; iri, köşeli, heykel gibi figürler (balbal taşları gibi); düşmanların her biri ayrı siluet; her şey çizilmiş ya da modellenmiş, emoji ve düz daire yok. *(guessed)*
+- Look: 3D, yukarıdan açılı kamera; elle boyanmış gibi zengin dokulu, ayrıntılı heykel figürler; her düşmanın ayrı silueti; dalgalanan pelerinler, oymalı taş, ışık huzmesi; her şey çizilmiş ya da modellenmiş, emoji ve düz daire yok. *(you said)*
 - Palette: zemin koyu demir ve kurşun moru; oyuncu keçe beyazı ve turkuaz; tehdit kor kırmızısı; kut altın; gölgeler soğuk, ışıklar sıcak. *(guessed)*
-- Signature: altın kut iplikleri: bitirici darbede düşmandan çıkar, ya silaha dolanır ya da yukarı, Ulukayın'ın köküne akar. Menüler keçe ve kaya resmi (petroglif) desenli. *(guessed)*
+- Signature: altın kut iplikleri: bitirici darbede düşmandan çıkar, ya silaha dolanır ya da yukarı, Ulukayın'ın köküne akar. Menüler koçboynuzu işlemeli bronz çerçeveli. *(guessed)*
 - References: Hades (oda oda iniş, armağan seçimi, ölünce eve dönüş, yukarıdan kamera), God of War (ağır vuruş, sersemletme, bitirici darbe, karşılama).
 - View: 3D · Camera: yukarıdan, yaklaşık 50 derece eğik, oyuncuyu ve düşmanları birlikte kadrajlar.
 
@@ -53,9 +55,10 @@ Ulukayın'ın köklerinde uyanırsın, Umay Ana iki cümleyle derdini söyler. D
 - [x] Kök evi: Ulukayın'da kalıcı güçler, ölümden sonra değişen konuşmalar, kayıt
 
 ## Keep
--
+- "Oyun çok güzel" *(you said)*
 
 ## Avoid
+- "görseller çok kötü": köşeli, düz renkli figürler, silahlar ve boş görünen odalar *(you said)*
 - Hata: donma, sonraki odaya geçememe, çalışmayan ses, kayan ekran
 - Hades ve God of War'ın adı, çizimi, karakterleri, arayüzü; geri dönen balta, zincirli bıçaklar
 - Kan ve vahşet görüntüsü *(guessed)*

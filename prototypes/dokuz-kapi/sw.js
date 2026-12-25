@@ -1,7 +1,8 @@
 // PROTOTYPE - NOT FOR PRODUCTION
 // Çevrimdışı oynama. Dosya eklenir ya da değişirse listeyi ve sürümü güncelle
-const P = 'dokuzkapi-', C = P + '1', F = ['./', 'config.js', 'oyun.js', 'stil.css', 'manifest.json',
-  ...'umay kam erlik tepegoz aybars ayca ulgen odana yelana kizagan son kece'.split(' ').map(a => `gorsel/${a}.webp`), 'gorsel/ikon-180.png', 'gorsel/ikon-512.png',
+const P = 'dokuzkapi-', C = P + '2', F = ['./', 'config.js', 'oyun.js', 'stil.css', 'manifest.json',
+  ...Array.from({ length: 2 }, (_, i) => `varlik${i + 1}.js`),
+  ...'umay kam erlik tepegoz aybars ayca ulgen odana yelana kizagan son kapak kece'.split(' ').map(a => `gorsel/${a}.webp`), 'gorsel/ikon-180.png', 'gorsel/ikon-512.png',
   ...'grenze-latin-800 grenze-latin-ext-800 alegreya-sans-latin-500 alegreya-sans-latin-ext-500 alegreya-sans-latin-800 alegreya-sans-latin-ext-800'.split(' ').map(a => `gorsel/${a}.woff2`),
   ...'ev kok demir saray tepegoz erlik son'.split(' ').map(a => `ses/${a}.mp3`)];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(F.map(u => new Request(u, { cache: 'reload' }))))); });

@@ -94,27 +94,6 @@
   date: 2026-12-25
   ships: true
 
-- path: kaynak/z_kok.webp
-  origin: ai
-  tool: "kaynak/varliklar.py"
-  model: "FLUX.2 klein"
-  date: 2026-12-25
-  ships: true
-
-- path: kaynak/z_demir.webp
-  origin: ai
-  tool: "kaynak/varliklar.py"
-  model: "FLUX.2 klein"
-  date: 2026-12-25
-  ships: true
-
-- path: kaynak/z_saray.webp
-  origin: ai
-  tool: "kaynak/varliklar.py"
-  model: "FLUX.2 klein"
-  date: 2026-12-25
-  ships: true
-
 - path: gorsel/ikon-180.png
   origin: ai
   tool: "kaynak/simge_yap.py"
@@ -178,12 +157,6 @@
   date: 2026-12-25
   ships: true
 
-- path: kaynak/modeller.bin
-  origin: code
-  tool: "kaynak/modeller.py"
-  date: 2026-12-25
-  ships: true
-
 - path: kaynak/efekt.bin
   origin: code
   tool: "kaynak/sesler.py"
@@ -219,5 +192,12 @@
   tool: "kaynak/yap.sh, esbuild"
   source: {vendor: "three.js authors", product: "three 0.188", url: "https://github.com/mrdoob/three.js"}
   licence: {id: MIT}
+  date: 2026-12-25
+  ships: true
+
+- path: varlik*.js
+  origin: ai
+  tool: "kaynak/heykel/: FLUX.2 klein 4B çizim (Apache-2.0), BiRefNet kesim (MIT), TRELLIS-image-large ve DINOv2 ile 3B heykel (MIT, Apache-2.0); sonra fast-simplification ve xatlas (MIT) ile sadeleştirme, iskelet kaynak/heykel/iskele.py"
+  model: "FLUX.2 klein, TRELLIS-image-large"
   date: 2026-12-25
   ships: true

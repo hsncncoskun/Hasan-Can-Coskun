@@ -1,0 +1,57 @@
+// Ana döngü: sabit adım, zaman oyunları, sahneler, denetim kancaları
+import { T, clock, params, STEP, CHEAP, tune, kayit, yaz, tohumla, vurulan, basili, bas, kolOku, min, max, yak, sonGirdi, tohumOku } from './cekirdek.js';
+import * as S from './sahne.js';
+import { Figur } from './figur.js';
+import { G, silahDegis } from './dovus.js';
+import { TUR } from './dusman.js';
+import { R, eveGit, inisAdim, kapiyaGir, inisBasla, gecis } from './inis.js';
+import { SILAH } from './silahlar.js';
+import * as U from './arayuz.js';
+import { cal, muzik, uyandir, sustur, kapali, durum, kis } from './ses.js';
+const olaylar = []; let sahne = 'title', kare = 0; const sahneYap = a => { sahne = a; document.body.dataset.sahne = a; U.gorunum(); };
+G.olay = (a, ...v) => {
+  olaylar.push([a, +G.t.toFixed(2), typeof v[0] === 'string' || typeof v[0] === 'number' ? v[0] : v[0]?.tur || '']); if (olaylar.length > 400) olaylar.shift();
+  if (a === 'oldu') { kayit.olum++; kayit.sonOlum = G.oldu.tur; yaz(kayit); G.bek = { t: 2.1, f: () => { sahneYap('over'); muzik('ev'); U.olduAc(() => { sahneYap('play'); gecis(() => eveGit()); }); } }; }
+  if (a === 'bitir') { kis(.25); G.kisT = .9; if (v[1].son && v[1].tur === 'erlik') { G.secim = v[0]; kayit.zafer++; kayit.sonOlum = ''; yaz(kayit); G.bek = { t: 2.8, f: () => { sahneYap('results'); muzik('son'); U.sonAc(G.secim, () => { sahneYap('play'); gecis(() => eveGit()); }); } }; } }
+  if (a === 'karsila') { kis(.4); G.kisT = .5; } if (a === 'enerjiyok' && !G.enSoz) { G.enSoz = 1; U.bildir('Gücün dolmadı', 'Vurdukça turkuaz çubuk dolar. Yarıyı geçince özel vuruş hazırdır.'); }
+  if (a === 'sersem' && !kayit.gorulen.includes('bitirici')) { kayit.gorulen.push('bitirici'); U.bildir('Düşman sersemledi', 'Yanına git. Canını AL, silahın bu iniş boyunca güçlenir. SAL, Ulukayın büyür.'); G.uzun = v[0]; if (v[0]) v[0].sersemT = 9; } if (a === 'sonsersem') U.bildir(v[0].ad + ' diz çöktü', 'Yanına git ve kararını ver.'); if (a === 'kut' || a === 'silah') yaz(kayit);
+};
+function duraklat() { if (sahne !== 'play' || U.acik()) return; sahneYap('pause'); cal('ac', { v: .5 }); kis(.35); U.durAc(() => { sahneYap('play'); kis(1); }, () => { sahneYap('play'); gecis(() => eveGit()); }); }
+function basla() { U.kapat(); sahneYap('play'); uyandir(); cal('sec', { v: .8 }); gecis(() => { kayitBasi(); }); } const kayitBasi = () => eveGit(true);
+document.addEventListener('visibilitychange', () => { if (document.hidden) { basili.clear(); duraklat(); } });
+// ---- Adım ----
+function adim(dt) {
+  kare++; kolOku(); U.kolGezin(); if (vurulan.has('KeyM')) { sustur(!kapali); U.bildir(kapali ? 'Ses kapalı' : 'Ses açık'); } const dursun = U.acik();
+  if (sahne === 'title') { G.t += dt; S.kam.hx = -1 + Math.sin(G.t * .13) * 2; S.kam.hz = -2.2; S.kam.hyakin = S.ekran.dik ? 1.0 : 1.2; S.kam.y = 1.6; for (const f of R.halk) f.adimla(dt); G.o?.f.adimla(dt, 0); S.odaAdim(dt); S.efektAdim(dt); S.kameraAdim(dt); vurulan.clear(); return; }
+  if (sahne === 'figures') { G.t += dt; for (const f of FG) f.adimla(dt, 0); S.odaAdim(dt); S.kameraAdim(dt, true); vurulan.clear(); return; }
+  if (!dursun && bas('dur') && sahne === 'play') { duraklat(); vurulan.clear(); return; }
+  if (dursun) { S.odaAdim(dt * .5); if (sahne === 'over' || sahne === 'results' || R.yer === 'ev') { S.efektAdim(dt); for (const f of R.halk) f.adimla(dt); } if (sahne !== 'results' && sahne !== 'over') vurulan.clear(); return; }
+  // Zaman: anlık durma her şeyi dondurur, ağır çekim yavaşlatır
+  G.zincirT = max(0, (G.zincirT || 0) - dt); if (!G.zincirT) G.zincir = 0; if (G.kisT > 0 && (G.kisT -= dt) <= 0) kis(1); if (G.bek && (G.bek.t -= dt) <= 0) { const f = G.bek.f; G.bek = null; f(); vurulan.clear(); return; }
+  if (G.durma > 0) { G.durma -= dt; S.kameraAdim(dt); S.efektAdim(dt * .12); return; } G.yavas = max(0, G.yavas - dt); G.zaman = yak(G.zaman, G.yavas > 0 ? tune.agir_cekim : 1, G.yavas > 0 ? 40 : 9, dt); const d = dt * G.zaman; G.t += d; inisAdim(d); U.ogretAdim(d); S.odaAdim(d); S.efektAdim(d); S.kameraAdim(dt); S.TON.uSolgun.value = G.o?.hal === 'ol' ? min(.85, S.TON.uSolgun.value + dt * .7) : 0; vurulan.clear();
+}
+// ---- Figür sahnesi ----
+let FG = [], FAD = []; function figurler() {
+  S.odaKur({ a: 15, b: 8, r: 3, tema: 'kok', sutunlar: [], kapilar: [], sus: 0 }); const l = [['aybars', -10.6, 3.2, 'Aybars'], ...['cor', 'yek', 'al', 'arcura', 'kormos'].map((t, i) => [t, -7.4 + i * 3.1, 3.2, TUR[t].ad]), ['umay', 8.3, 3.2, 'Umay Ana'], ['kam', 10.9, 3.2, 'Kam Ata'], ['tepegoz', -4.6, -3.4, 'Tepegöz'], ['erlik', 4.4, -3.4, 'Erlik Han']]; for (const [m, x, z, ad] of l) { const q = TUR[m], f = new Figur(q ? q.model : m, { s: q ? q.s : 1.05, dur: q ? q.dur : m === 'aybars' ? SILAH.kilic.dur : {}, isi: q?.isi }); if (q?.silah) f.silahTak(q.silah[0], 'R', q.silah[1], q.silah[2]); if (q?.silahL) f.silahTak(q.silahL, 'L', .4, 1.1); if (m === 'aybars') f.silahTak('kilic', 'R', .34); f.kok.position.set(x, 0, z); f.kok.rotation.y = .25; S.sahne.add(f.kok); FG.push(f); FAD.push([x, z, ad]); } S.kam.hx = 0; S.kam.hz = .6; S.kam.y = .4; S.kam.hyakin = S.ekran.dik ? .4 : .7;
+}
+function figurYazi() { const c = S.hc; c.clearRect(0, 0, S.ekran.w, S.ekran.h); for (const [x, z, a] of FAD) { const [px, py] = S.izdus(x, 0, z + .9); c.font = '800 20px Alegreya, sans-serif'; c.textAlign = 'center'; c.lineWidth = 5; c.strokeStyle = '#0c0912'; c.strokeText(a, px, py + 22); c.fillStyle = '#ece2cd'; c.fillText(a, px, py + 22); } }
+// ---- Çizim ve kalite ----
+function ciz(dt) { S.ciz3(); if (sahne === 'figures') figurYazi(); else U.ciz(dt); }
+let son = 0, birikim = 0, kotu = 0, iyi = 0, olcT = 0; const manuel = params.has('manual');
+function dongu() {
+  requestAnimationFrame(dongu); const t = clock.now(); let dt = t - son; son = t; if (!(dt > 0)) return; if (dt > .25) dt = .05; birikim = min(birikim + dt, .1); let n = 0; while (birikim >= STEP && n < 5) { birikim -= STEP; n++; try { adim(STEP); } catch (e) { hata(e); } } if (n) try { ciz(n * STEP); } catch (e) { hata(e); }
+  if (!CHEAP && !document.hidden) { olcT += dt; if (dt > .024) kotu++; else iyi++; if (olcT > 3.5) { if (kotu > iyi * 1.2 && S.kalite > 0) S.kaliteAyarla(S.kalite - 1); kotu = iyi = olcT = 0; } }
+}
+let hataN = 0; const hata = e => { olaylar.push(['hata', String(e?.stack || e)]); if (hataN++ < 5) console.error(e); };
+// ---- Açılış ----
+export function ac() {
+  S.boyut(); S.dokulariYukle(); tohumla(+params.get('seed') || tune_seed()); const sc = params.get('scene'); if (sc === 'figures') { sahneYap('figures'); figurler(); } else { eveGit('sessiz'); sahneYap('title'); S.kam.x = S.kam.hx = -1; S.kam.z = S.kam.hz = -2.2; R.baslik = null; U.baslikAc(basla); if (sc === 'play') { U.kapat(); sahneYap('play'); eveGit(true); } muzik('ev'); }
+  S.kameraAdim(.016, true); S.ciz3(); document.fonts?.load('800 20px Grenze', 'ğşıİ').catch(() => { }); document.fonts?.load('800 20px Alegreya', 'ğşıİ').catch(() => { }); const y = document.getElementById('yukleniyor'); y.classList.add('bitti'); setTimeout(() => y.remove(), 600); son = clock.now(); if (manuel) ciz(0); else requestAnimationFrame(dongu);
+  if ('serviceWorker' in navigator && location.protocol === 'https:' && !params.has('scene')) navigator.serviceWorker.register('sw.js').catch(() => { });
+}
+const tune_seed = () => CONFIG.seed.value;
+const KOD = { Enter: 1 }; window.game = {
+  get scene() { return sahne; }, get state() { const o = G.o; return { sahne, yer: R.yer, asama: R.asama, kapi: G.kapi, pencere: U.acik() ? document.querySelector('.pencere:last-of-type')?.id : null, x: o?.x, z: o?.z, can: o?.can, maxC: o?.maxC, en: o?.en, hal: o?.hal, silah: o?.silah, d: G.d.map(d => ({ tur: d.tur, x: d.x, z: d.z, can: d.can, hal: d.hal, sersem: d.sersem, gizli: !!d.gizli, son: !!d.son })), kut: kayit.kut, al: G.al, sal: G.sal, dalga: R.dalga, t: G.t, kare, seed: tohumOku(), ses: durum(), kalite: S.kalite, armagan: Object.keys(G.armagan), perde: R.perde }; },
+  events: olaylar, press(k) { vurulan.add(k); dispatchEvent(new KeyboardEvent('keydown', { code: k, key: k })); basili.delete(k); }, hold(k, v = true) { v ? basili.add(k) : basili.delete(k); }, step(n = 1) { for (let i = 0; i < n; i++) adim(STEP); ciz(STEP * n); }, hizli(n) { for (let i = 0; i < n; i++) adim(STEP); }, G, R, S, kayit, kapiyaGir, inisBasla, eveGit, silahDegis, U,
+};
+window.onerror = (m, s, l, k, e) => { olaylar.push(['hata', String(e?.stack || m)]); }; ac();

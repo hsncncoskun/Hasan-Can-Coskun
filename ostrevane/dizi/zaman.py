@@ -1,6 +1,7 @@
 """Ses dosyalarından bölümün zaman çizelgesini kurar. SES=<klasör> python zaman.py <bölüm> > b1.json   (TAHMIN=1: ses yoksa tahmini süre)"""
 import json, os, re, sys, difflib
 from senaryo import BOLUMLER, oku
+from resimler import C as PLAN
 no = int(sys.argv[1]); ad, L = BOLUMLER[no - 1]; D = os.environ['SES']; FPS = 24; KAP = 2.4 if no < 8 else 5.0
 SON = {'dugum': .7, 'soru': .9, 'erken': .3, 'gemi': .3, 'cozdum': 1.6, 'son': 2.2, 'yolda': .8, 'onalti': .6, 'geciktiniz': .7, 'karanlik': .3, 'caldi': .9, 'vestine': .9, 'kapi': .3, 'bayrak': .5, 'mektup': .4, 'isik': .9, 'kurtulus': .5, 'donus': .4, 'herkes': .8, 'soz': .5}; BAS = {'geciktiniz': .5, 'cozdum': .5, 'benithra': .6, 'kesikip': .3, 'mektup': .5}
 GEC = {1: 'buz kesikip isik', 2: 'morrigane rihtim meridanegiris kubbeler', 3: 'zahirel ruvianyol kurulus karanlik', 4: 'arsiv kacis tekerlek yolda', 5: 'ilvane sis ithriel kirkgun', 6: 'joruk haldis tokmak herkes', 7: 'ihanet ishket ocak', 8: 'arabalar beyazcizgi bentac kurtulus gemi benithra son'}[no].split()
@@ -37,5 +38,5 @@ for i, (a, soz) in enumerate(L):
     while n < len(P):   # tek kelimelik artıkları öncekine ekle
         if len(P[n]) == 1 and not re.search(r'[.?!:]$', P[n - 1][-1][0]) and uz(P[n - 1] + P[n]) <= 36: P[n - 1] += P.pop(n)
         else: n += 1
-    C.append({'ad': a, 'bas': round(t, 5), 'sure': round(s, 5), 'ses': f + '.wav', 'sesbas': round(t + b, 4), 'sesson': round(t + b + sure, 4), 'gec': a in GEC, 'kelime': K2, 'parca': [{'m': ' '.join(x[0] for x in v), 'a': v[0][1], 'b': v[-1][2], 'k': [[x[0], x[1]] for x in v]} for v in P]}); t += s
+    C.append({'ad': a, 'bas': round(t, 5), 'sure': round(s, 5), 'ses': f + '.wav', 'sesbas': round(t + b, 4), 'sesson': round(t + b + sure, 4), 'gec': a in GEC, 'plan': [PLAN[a][2], PLAN[a][3], PLAN[a][5] if len(PLAN[a]) > 5 else None], 'kelime': K2, 'parca': [{'m': ' '.join(x[0] for x in v), 'a': v[0][1], 'b': v[-1][2], 'k': [[x[0], x[1]] for x in v]} for v in P]}); t += s
 json.dump({'no': f'{no}. BÖLÜM', 'sayi': no, 'ad': ad, 'sonraki': BOLUMLER[no][0] if no < 8 else None, 'fps': FPS, 'en': 1080, 'boy': 1920, 'kapanis': KAP, 'toplam': round(t, 5), 'cekim': C}, sys.stdout, ensure_ascii=False)

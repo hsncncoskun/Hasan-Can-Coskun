@@ -1,42 +1,42 @@
 """Dizinin resim planı: karakter portreleri, mekân örnekleri ve 93 çekimin istemi. python resimler.py portre|1|2|... > isler.json   (R=<resim klasörü>)"""
 import json, os, sys
 from senaryo import BOLUMLER
-TARZ = "Cinematic film still from an epic original fantasy series, shot on 35mm, photorealistic, real human skin texture, handmade historical costumes, natural dramatic light, volumetric haze, rich muted color, highly detailed. No text, no lettering, no watermark, no modern clothing."
+TARZ = "Cinematic film still from an epic original fantasy series, shot on 35mm, photorealistic, real human skin texture, handmade historical costumes, natural dramatic light, volumetric haze, rich muted color, highly detailed. No text, no lettering, no watermark, no modern clothing, no buttons, no lapels, medieval hand-sewn garments with laces and brooches."
 NH = "of the Nhal people: very pale porcelain skin with a faint lilac tint, large light-grey eyes, snow-white hair"
 # kimlik: (nasıl anılacağı, görünüş)
 KIM = {
- 'sunniva': ('the woman tracker', "a 34-year-old woman tracker, fair weathered freckled skin, one thick copper-blond braid, handwoven slate-blue wool tunic, rough white sheepskin collar, leather straps, a small hatchet on her belt"),
- 'haldis': ('the old northern chief', "a sturdy 60-year-old woman chief, fair weathered skin, silver hair in a tight bun, stern eyes, heavy steel-blue quilted wool coat, grey ram-wool collar, iron ram-head brooch"),
- 'joruk': ('the dam builder', "a big broad 50-year-old man, fair skin, short brown hair and a full brown beard streaked with grey, tired guilty eyes, dark charcoal stonemason's leather coat dusted with stone powder"),
+ 'sunniva': ('the woman tracker', "a 34-year-old woman tracker, fair weathered freckled skin, two copper-blond braids, handwoven slate-blue medieval wool tunic laced at the neck, a rough white sheepskin draped over her shoulders and tied with a leather cord, crossed leather straps, a small hatchet on her belt"),
+ 'haldis': ('the old northern chief', "a sturdy 60-year-old woman chief, fair weathered skin, silver hair in a tight bun, stern eyes, long steel-blue medieval wool robe, a heavy cloak of grey ram fleece over both shoulders fastened with a big iron ram-head brooch"),
+ 'joruk': ('the dam builder', "a big broad 50-year-old man, fair skin, short brown hair and a full brown beard streaked with grey, tired guilty eyes, medieval charcoal wool tunic under a sleeveless stonemason's leather jerkin with laces, a rough grey wool cloak, dusted with stone powder"),
  'ilvane': ('the noble lady', "an elegant 52-year-old noblewoman, fair skin, brown hair in a high coil, calm unreadable face, deep emerald gown with a tall pleated fan collar, silver heron brooch"),
  'corwen': ('the exiled heir', "a 27-year-old man, lightly tanned, wavy dark-brown hair, short stubble, kind restless eyes, moss-green hooded travel cloak over a worn leather jerkin"),
  'temuva': ('the blind old woman', "an 80-year-old woman, brown skin with deep wrinkles, long loose white hair, clouded blind pale eyes, saffron and cream layered shawls hung with tiny brass wind chimes"),
- 'dzhera': ('the woman general', "a 38-year-old woman general of the steppe, brown skin, black hair shaved at the sides and tied in a high topknot, burnt-orange padded coat, wide yellow scarf, round brass wind goggles pushed up on her forehead"),
- 'denizci': ('the old sailor', "a 72-year-old sailor, olive sun-worn skin, bald, huge white beard, faded grey-purple wool coat"),
+ 'dzhera': ('the woman general', "a 38-year-old woman general of the steppe, brown skin, black hair shaved at the sides and tied in a high topknot, burnt-orange embroidered steppe kaftan crossed over the chest and tied with a wide leather sash, wide yellow scarf, round brass wind goggles pushed up on her forehead"),
+ 'denizci': ('the old sailor', "a 72-year-old sailor, olive sun-worn skin, bald, huge white beard, faded grey-purple hooded wool tunic, a coil of rope over his shoulder"),
  'maelis': ('the honey lady', "a 45-year-old noblewoman, honey-tan skin, dark brown hair sculpted into a tall beehive-shaped coil, sweet cold smile, golden amber silk gown with a stiff honeycomb-patterned collar, amber beads"),
  'dovrel': ('the archivist', "a 35-year-old archivist, olive skin, short dark hair, round brass spectacles, ochre robe with ink-stained sleeves"),
  'nessa': ('the red-haired girl', "a 16-year-old girl, fair freckled skin, two copper-red braids, brave wide eyes, mustard-yellow wool dress with long sleeves, brown hooded cloak"),
  'zahirel': ('the old glass lord', "a 62-year-old lord, olive-brown skin, grey beard, cream turban, crimson robe with an orange mantle, very thick round crystal spectacles"),
- 'ruvian': ('the young observer', "a 26-year-old man, olive-brown skin, wavy black hair, curious eyes, terracotta coat, sand-colored scarf, a brass spyglass on his belt"),
+ 'ruvian': ('the young observer', "a 26-year-old man, olive-brown skin, wavy black hair, curious eyes, terracotta wrapped wool tunic tied with a cloth sash, sand-colored scarf, a brass spyglass on his sash"),
  'ishket': ('the glass master', "a broad 50-year-old glassblower, brown skin, bald, thick forearms with old burn marks, terracotta linen shirt, heavy brown leather apron"),
- 'morrigane': ('the island queen', "a 42-year-old woman, brown skin, long black hair, proud amused look, deep purple long coat, wide black hat with a white feather, strings of pearls"),
+ 'morrigane': ('the island queen', "a 42-year-old woman, brown skin, long black hair, proud amused look, deep purple velvet robe with wide embroidered sleeves and a corset belt of fish leather, wide black hat with a white feather, strings of pearls"),
  'bastien': ('the nervous envoy', "a thin 33-year-old man, fair skin, short sandy blond hair, anxious raised eyebrows, lavender doublet with a high collar"),
  'pell': ('the old prisoner', "a gaunt 65-year-old man, pale skin, long grey hair and long grey beard, calm deep eyes, ragged grey linen tunic"),
  'vestine': ('the bell keeper', "a 68-year-old woman, lightly tanned lined face, one long white braid, teal wool cloak over a white linen robe, small bronze bell pendant"),
  'caldus': ('the councillor', "a 60-year-old man, short grey hair and grey beard, dark teal councillor's robe with a black sash"),
  'thibault': ('the clerk', "a thin 40-year-old man, pale skin, black hair slicked straight back, narrow cold eyes, black-green coat with a tall stiff collar, ink-stained fingers"),
  'uunsael': ('the Nhal elder', f"a tall dignified 60-year-old woman {NH} coiled in spirals like a seashell, dusty-rose robe sewn with small shells, dark mauve shawl"),
- 'ithra': ('the white-haired young woman', f"a 19-year-old woman {NH} cut short and uneven, dusty-pink linen tunic with small shells at the collar, mauve cloak"),
- 'ithrayasli': ('the old storyteller', f"an 81-year-old woman {NH} in a low bun, face full of gentle wrinkles, warm wise eyes, rose knitted shawl over a mauve dress"),
+ 'ithra': ('the white-haired young woman', f"a 19-year-old woman {NH} cut short and uneven, dusty-pink linen tunic with small shells at the collar, a mauve cloak pinned at one shoulder with a seashell"),
+ 'ithrayasli': ('the old storyteller', f"an 81-year-old woman {NH} in a low bun, face full of gentle wrinkles, warm wise eyes, a big rose handwoven shawl wrapped around her shoulders and pinned with a seashell, mauve linen robe"),
 }
 CAN = "a colossal old bronze bell with one long jagged crack down its side, hanging in an open stone bell tower with a teal tiled roof"
-SEHIR = "a hidden city of huge rose-pink domes shaped like nautilus shells and sea urchins, tall air-pipes, standing on a dry seabed"
+SEHIR = "a hidden city of huge rose-pink domes built of polished shell, shaped like nautilus shells and sea urchins, crowded together like a medieval town with round windows, bridges and slim shell spires, standing on a dry seabed"
 DIP = "the bare drained seabed: cracked grey mud, pools of leftover water, bleached coral, ribs of old shipwrecks"
 MEKAN = {
  'm_can': (f"{CAN}, low angle from below, golden dusk light, a thick hanging rope", 11),
  'm_sehir': (f"Wide shot of {SEHIR}, soft pale morning light, tiny figures for scale", 12),
  'm_gemi': ("A two-hundred-year-old wooden sailing ship with a tall carved stern, green with age and barnacles, sitting upright on dry mud beside an ancient stone quay of a drained sunken harbor, moonlight, one clean new rope tied from its bow to a stone bollard", 13),
- 'm_bent': ("A gigantic ancient dark-stone dam closing a snowy mountain gorge, seen from the drained sea side, huge iron gates at its foot, grey cold light", 14),
+ 'm_bent': ("A gigantic ancient medieval wall of rough hand-cut black stone blocks with watchtowers and battlements closes a snowy mountain gorge, seen from below from a drained seabed, two huge iron-bound wooden sluice gates at its foot, moss and icicles, grey cold light", 14),
  'm_meclis': ("A round stone council hall with seven tall banners in blue, green, orange, gold, red, purple and teal without symbols, a ring-shaped table under a high oculus with a shaft of light, dark galleries full of people", 15),
 }
 # çekim: (resimdeki kişiler/mekân örnekleri, istem, kamera, efekt, tohum)

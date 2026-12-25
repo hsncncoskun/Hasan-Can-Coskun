@@ -40,7 +40,7 @@ diffuseColor.a *= texture2D(map, vMapUv).a;
  if (uEri > 0.) { er = gr(vYer * 7.) - uEri * 1.08; if (er < 0.) discard; }`)
       .replace('#include <normal_fragment_maps>', `
       #ifdef USE_NORMALMAP_TANGENTSPACE
-      vec3 kb = texture2D(normalMap, vNormalMapUv).xyz; isik_ = kb.z; vec3 mapN = vec3(kb.xy * 2. - 1., 0.); mapN.xy *= normalScale; mapN.z = sqrt(max(.05, 1. - dot(mapN.xy, mapN.xy))); normal = normalize(tbn * mapN);
+      vec3 kb = texture2D(normalMap, vNormalMapUv).xyz; isik_ = kb.z; vec3 mapN = vec3(kb.xy * 2. - 1., 0.); mapN.xy *= normalScale; mapN.z = sqrt(max(.05, 1. - dot(mapN.xy, mapN.xy))); vec3 yn = tbn * mapN; float yu = dot(yn, yn); normal = yu > 1e-6 ? yn * inversesqrt(yu) : normalize(vViewPosition);
       #endif`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = roughness * (1.25 - .5 * smoothstep(.08, .7, dot(kr, vec3(.33))));')
       .replace('#include <emissivemap_fragment>', `totalEmissiveRadiance += kr * isik_ * uIsi + uFlas; if (uEri > 0. && er < .09) totalEmissiveRadiance += vec3(1.9, 1.1, .28) * (1. - er / .09);
@@ -66,7 +66,7 @@ export class Figur {
     this.p = new Float32Array(E3); this.taban = new Float32Array(E3); this.zam = Math.random() * 9; this.faz = 0; this.hiz = 0; this.har = null; this.ht = 0; this.agirlik = 0; this.yuru = o.yuru || {}; this.dur = o.dur ? poz(o.dur) : null; this.kosu = o.kosu ? poz(o.kosu) : null; this.sal = 0; this.tut = {}; this.titre = 0;
   }
   /** Eline silah ver. el: 'R' ya da 'L'; elin eklem uzayındaki yeri otomatik (kol ucunun altı) */
-  silahTak(ad, el = 'R', uz = .32, s = 1) { const b = this.b['kolA' + el], y = el === 'R' ? 'sil' : 'silL'; if (this.tut[y]) this.tut[y].g.removeFromParent(); if (!ad) { delete this.tut[y]; return; } const g = new T.Group(), a = new T.Mesh(geo(ad), this.sm[ad] ||= malzeme(ad, { u: this.u, puruz: .42 })); a.castShadow = true; a.scale.setScalar(s); a.rotation.x = PI / 2; g.position.set(0, -uz, .02); g.add(a); b.add(g); this.tut[y] = { g, a, ad, boy: s }; return this.tut[y]; }
+  silahTak(ad, el = 'R', uz = .32, s = 1) { uz = bilgi(this.ad).el?.[el] || uz; const b = this.b['kolA' + el], y = el === 'R' ? 'sil' : 'silL'; if (this.tut[y]) this.tut[y].g.removeFromParent(); if (!ad) { delete this.tut[y]; return; } const g = new T.Group(), a = new T.Mesh(geo(ad), this.sm[ad] ||= malzeme(ad, { u: this.u, puruz: .42 })); a.castShadow = true; a.scale.setScalar(s); a.rotation.x = PI / 2; g.position.set(0, -uz, .02); g.add(a); b.add(g); this.tut[y] = { g, a, ad, boy: s }; return this.tut[y]; }
   oyna(h, hizi = 1, bas = 0) { this.har = h; this.ht = bas; this.hh = hizi; this.eski = this.p.slice(); this.gecis = 0; }
   birak() { if (this.har) { this.har = null; this.eski = this.p.slice(); this.gecis = 0; } }
   adimla(dt, hiz = 0) {

@@ -45,7 +45,7 @@ def c(ad, kim, istem, kam='ic', ef='', t=1): C[ad] = (kim.split(), istem, kam, e
 # 1
 c('gelgit', '', "Aerial view at dawn of a vast teal inland sea pulling back from the land, a long white line of retreating surf, wet shining sand and dark rocks emerging, snowy mountains far away, tiny stranded boats", 'geri', 'sis')
 c('dip', '', f"Epic wide shot of {DIP}; an ancient stone road and a long arched bridge covered in seaweed lead to the ruined towers of a sunken city, morning mist, one tiny traveler", 'ic', 'sis')
-c('donus', '', "A towering wall of dark teal sea water returning over a dry seabed toward a small group of fleeing people seen from behind with carts, spray and storm light, terrifying scale", 'ic', 'su')
+c('donus', '', "Terrified villagers in old linen and wool clothes run straight toward the viewer over a dry muddy seabed, faces visible, mouths open, carrying bundles; right behind them a towering wall of dark teal sea water with white foam fills the whole sky, spray and storm light, terrifying scale", 'ic', 'su')
 c('can', 'm_can', f"{CAN}, seen from inside the tower at sunset, a thick rope hanging straight down in the middle, the drained coast far below", 'ic', 'toz')
 c('buz', 'sunniva', "walks alone at night on an endless cracked frozen sea, holding up a glowing brass lantern, dark blue mountains behind, light snow falling, full body, seen from the front", 'ic', 'kar')
 c('buzalti', 'sunniva', "kneels on the ice at night, hatchet in hand, staring down into a jagged dark hole in the thick ice; below the ice there is only a deep empty dry cavern, lantern light from the side", 'yukari', 'kar')

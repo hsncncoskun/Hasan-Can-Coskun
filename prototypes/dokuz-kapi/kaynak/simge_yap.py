@@ -1,11 +1,10 @@
 # PROTOTYPE - NOT FOR PRODUCTION
-"""Uygulama simgesi: kapı kemeri içinde Erlik Han. python3 simge_yap.py"""
-from PIL import Image, ImageDraw, ImageFilter
-from pathlib import Path
-G = Path(__file__).resolve().parent.parent / 'gorsel'; N = 1024
-im = Image.new('RGB', (N, N), '#17111f'); k = Image.open(G / 'kece.webp').convert('L').resize((N, N)); im = Image.blend(im, Image.merge('RGB', [k.point(lambda v: v * f // 100) for f in (22, 17, 30)]), .6)
-def kemer(p): return [(200 - p, 940 + p), (200 - p, 400), (300 - p * .6, 220 - p * .5), (512, 110 - p), (724 + p * .6, 220 - p * .5), (824 + p, 400), (824 + p, 940 + p)]
-g = Image.new('L', (N, N)); ImageDraw.Draw(g).polygon(kemer(60), fill=255); im.paste(Image.new('RGB', (N, N), '#35bdb6'), mask=g.filter(ImageFilter.GaussianBlur(34)).point(lambda v: v * 6 // 10))
-d = ImageDraw.Draw(im); d.polygon(kemer(44), fill='#5a3a26'); d.polygon(kemer(44), outline='#2b1a14', width=10); d.polygon(kemer(12), fill='#ffc34d')
-m = Image.new('L', (N, N)); ImageDraw.Draw(m).polygon(kemer(0), fill=255); p = Image.open(G / 'erlik.webp').convert('RGBA'); w, h = p.size; o = 700 / w; p = p.resize((700, int(h * o)), Image.LANCZOS); ic = Image.new('RGBA', (N, N), '#123238'); ic.alpha_composite(p, (162, 150)); im.paste(ic.convert('RGB'), mask=m)
-for n in (512, 180): im.resize((n, n), Image.LANCZOS).save(G / f'ikon-{n}.png', optimize=True)
+# Uygulama simgesi: kapak çiziminden Erlik'in başı. python3 simge_yap.py p_kapak.png
+import sys, os
+from PIL import Image, ImageEnhance, ImageFilter, ImageDraw
+G = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'gorsel')
+i = Image.open(sys.argv[1]).convert('RGB').crop((206, 34, 658, 486)).resize((1024, 1024), Image.LANCZOS)
+i = ImageEnhance.Color(ImageEnhance.Contrast(i).enhance(1.18)).enhance(1.15)
+m = Image.new('L', (1024, 1024), 0); ImageDraw.Draw(m).ellipse((-90, -90, 1114, 1114), fill=255)
+i = Image.composite(i, Image.new('RGB', i.size, '#07121a'), m.filter(ImageFilter.GaussianBlur(90)))
+for b in (512, 180): i.resize((b, b), Image.LANCZOS).save(f'{G}/ikon-{b}.png', optimize=True)

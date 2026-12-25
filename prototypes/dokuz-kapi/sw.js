@@ -1,6 +1,6 @@
 // PROTOTYPE - NOT FOR PRODUCTION
 // Çevrimdışı oynama. Dosya eklenir ya da değişirse listeyi ve sürümü güncelle
-const P = 'dokuzkapi-', C = P + '2', F = ['./', 'config.js', 'oyun.js', 'stil.css', 'manifest.json',
+const P = 'dokuzkapi-', C = P + '3', F = ['./', 'config.js', 'oyun.js', 'stil.css', 'manifest.json',
   ...Array.from({ length: 6 }, (_, i) => `varlik${i + 1}.js`),
   ...'umay kam erlik tepegoz aybars ayca ulgen odana yelana kizagan son kapak kece'.split(' ').map(a => `gorsel/${a}.webp`), 'gorsel/ikon-180.png', 'gorsel/ikon-512.png',
   ...'grenze-latin-800 grenze-latin-ext-800 alegreya-sans-latin-500 alegreya-sans-latin-ext-500 alegreya-sans-latin-800 alegreya-sans-latin-ext-800'.split(' ').map(a => `gorsel/${a}.woff2`),

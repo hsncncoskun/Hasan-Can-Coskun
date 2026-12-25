@@ -1,0 +1,62 @@
+time	2026-12-25 19:40:35
+keep	lines	0	pinned	0
+checklist	L1	noevidence	kaynak/sahne.js:55	Mood: ağır, kadim, yeraltının demir soğuğunda kor sıcaklığı.	üç bölümün rengi ve ışığı ayrı, kor ışıklı
+checklist	L2	pass	evidence/figures.png	Look: 3D, yukarıdan açılı kamera; iri, köşeli, heykel gibi figürler (balbal taşları gibi); düşmanların her biri ayrı siluet; her şey çizilmiş ya da modellenmiş, emoji ve düz daire yok. *(guessed)*	köşeli heykelsi figürler, her düşmanın silueti ayrı, hepsi model
+checklist	L3	pass	evidence/play.png	Palette: zemin koyu demir ve kurşun moru; oyuncu keçe beyazı ve turkuaz; tehdit kor kırmızısı; kut altın; gölgeler soğuk, ışıklar sıcak. *(guessed)*	beyaz ve turkuaz oyuncu, kızıl tehdit alanı, altın kut
+checklist	L4	noevidence	kaynak/sahne.js:138	Signature: altın kut iplikleri: bitirici darbede düşmandan çıkar, ya silaha dolanır ya da yukarı, Ulukayın'ın köküne akar. Menüler keçe ve kaya resmi (petroglif) desenli. *(guessed)*	AL ipliği silaha, SAL ipliği yukarı akıyor; menüler keçe desenli
+checklist	L5	noevidence	kaynak/inis.js:47	References: Hades (oda oda iniş, armağan seçimi, ölünce eve dönüş, yukarıdan kamera), God of War (ağır vuruş, sersemletme, bitirici darbe, karşılama).	oda oda iniş, armağan, ölünce eve dönüş, sersemletme, bitirici, karşılama
+checklist	L6	pass	evidence/play.png	View: 3D · Camera: yukarıdan, yaklaşık 50 derece eğik, oyuncuyu ve düşmanları birlikte kadrajlar.	yukarıdan eğik kamera, oyuncu ve düşmanlar kadrajda
+checklist	F1	noevidence	kaynak/silahlar.js:10	4 silah: kılıç, balta, kargı, yay; her birinde hafif zincir, ağır ve özel vuruş ayrı	dört silahın zinciri, ağır ve özel vuruşu ayrı; film şeridiyle bakıldı
+checklist	F2	noevidence	kaynak/dovus.js:57	Kaçınma ilk andan dokunulmaz, tam zamanında karşılama düşmanı sersemletir	kaçınma ilk andan dokunulmaz, tam karşılama sersemletiyor
+checklist	F3	noevidence	kaynak/dovus.js:65	Bitirici darbe ve AL ya da SAL kararı	E ve R ile iki ayrı bitirici, iki ayrı kazanç
+checklist	F4	noevidence	kaynak/dusman.js:24	5 düşman türü, her biri başka saldırır: Çor, Yek, Al Karısı, Arçura, Körmös; ara boss Tepegöz, son boss Erlik Han	beş düşman, Tepegöz ve iki aşamalı Erlik Han
+checklist	F5	noevidence	kaynak/armagan.js:24	Oda sonunda üç armağandan biri: Ülgen, Od Ana, Yel Ana, Umay Ana, Kızagan	beş tanrıdan üçer armağan kartı
+checklist	F6	noevidence	kaynak/inis.js:59	Dokuz kapı, her inişte başka oda ve düşman sırası; ödülü görünen iki kapıdan biri seçilir	dokuz kapı, ödülü görünen iki kapıdan seçim, tohuma göre değişen oda
+checklist	F7	noevidence	kaynak/arayuz.js:38	Kök evi: Ulukayın'da kalıcı güçler, ölümden sonra değişen konuşmalar, kayıt	kalıcı güçler ve kayıt; sayfa yenilenince korunduğu denendi
+checklist	M1	noevidence	kaynak/sozluk.js:3	Ulukayın'ın köklerinde uyanırsın, Umay Ana iki cümleyle derdini söyler.	Umay Ana açılış konuşması
+checklist	M2	noevidence	kaynak/inis.js:27	Dört silah köklere saplı durur; birine yürüyüp alırsın.	dört silah köklerde, yanına gidip E ile alınıyor
+checklist	M3	noevidence	kaynak/arayuz.js:76	Kapıdan inersin; ilk odada iki Çor gelir, ekranda vuruş ve kaçınma tuşu yazar.	ilk odada iki Çor ve ekranda tuş yazıları
+checklist	M4	noevidence	kaynak/dovus.js:65	Biri sersemler, oyun yavaşlar, "AL ya da SAL" sorulur ve altın iplik seçtiğin yere akar.	yavaşlama, AL ya da SAL, altın iplik
+checklist	C1	noevidence	kaynak/inis.js:19	İlk iki kapı öğretir.	ilk iki kapı küçük dalgalı
+checklist	C2	noevidence	kaynak/inis.js:20	Gerçek tehlike üçüncü kapıda gelir (kalkanlı Arçura ile okçu Yek birlikte), beşinci kapıda Tepegöz bekler, dokuzuncuda Erlik Han iki aşamalı dövüşür.	üçte Arçura ile Yek, beşte Tepegöz, dokuzda iki aşamalı Erlik
+checklist	C3	noevidence	kaynak/inis.js:27	Ölmek o inişin armağanlarını siler, salınan kutla büyüyen Ulukayın kalır.	armağanlar siliniyor, kut ve dallar kalıyor
+checklist	C4	noevidence	kaynak/armagan.js:32	İlk inişlerde ölmek beklenir; Ulukayın büyüdükçe daha derine inilir.	dallar can, hasar ve yeniden kalkma veriyor
+webgl	ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+browser	HeadlessChrome/159.0.0.0
+console	play	0	Access to manifest at 'file:///tmp/tmp.G4aFKikpNc/game/manifest.json' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-experimental-site-token-provider, chrome-extension, chrome-untrusted, data, http, https, isolated-ap...
+console	play	765	[.WebGL-0xcc00368e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+scene	play	0	title
+measure	step-time	play	0.634	22.500	476
+lane	play	stop	7.9	8918
+console	play	0	[.WebGL-0xcc00368e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+console	play	0	[.WebGL-0xcc00368e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+uncaught	play	0
+text	play	html	77,41,394,231	19.5	15.37	inside	Dokuz
+text	play	html	77,143,315,333	19.5	12.40	inside	Kapı
+text	play	html	77,306,358,375	19.5	12.46	inside	Erlik Han kardeşinin canını çaldı. Dokuz kapıdan in, geri al
+text	play	html	270,417,313,436	25.5	7.31	inside	Başla
+text	play	html	136,479,228,496	22.5	13.90	inside	Nasıl oynanır
+text	play	html	376,479,427,496	22.5	11.64	inside	Ayarlar
+text	play	html	239,533,345,550	22.5	11.64	inside	Emeği geçenler
+text	play	html	85,588,132,603	19.5	13.90	inside	W A S D
+text	play	html	140,587,171,603	19.5	8.79	inside	yürü
+text	play	html	195,588,200,603	19.5	13.90	inside	J
+text	play	html	219,588,228,603	19.5	13.90	inside	K
+text	play	html	246,588,253,603	19.5	13.90	inside	L
+text	play	html	261,587,284,603	19.5	8.79	inside	vur
+text	play	html	308,588,350,603	19.5	13.90	inside	Boşluk
+text	play	html	358,587,394,603	19.5	8.79	inside	kaçın
+text	play	html	418,588,448,603	19.5	13.90	inside	Shift
+text	play	html	456,587,500,603	19.5	8.79	inside	karşıla
+text	play	html	85,617,93,632	19.5	13.90	inside	E
+text	play	html	101,616,121,632	19.5	8.79	inside	al,
+text	play	html	129,617,138,632	19.5	13.90	inside	R
+text	play	html	190,617,210,632	19.5	13.90	inside	Esc
+text	play	html	218,616,274,632	19.5	8.79	inside	duraklat
+text	play	html	298,617,310,632	19.5	13.90	inside	M
+text	play	html	318,616,340,632	19.5	8.79	inside	ses
+screen	play	drawn
+shot	play	prototypes/dokuz-kapi/evidence/play.png
+not_assessed	responds	no key reached the play scene: start --keys with what leaves the title
+overlap	play	Dokuz	Kapı
+overlap	play	Kapı	Erlik Han kardeşinin canını çaldı. Dokuz kapıdan in, geri al

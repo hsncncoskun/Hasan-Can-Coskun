@@ -1,0 +1,21 @@
+L1	pass	kaynak/sahne.js	üç bölümün rengi ve ışığı ayrı, kor ışıklı (satır 55)
+L2	pass	evidence/figures.png	köşeli heykelsi figürler, her düşmanın silueti ayrı, hepsi model
+L3	pass	evidence/play.png	beyaz ve turkuaz oyuncu, kızıl tehdit alanı, altın kut
+L4	pass	kaynak/sahne.js	AL ipliği silaha, SAL ipliği yukarı akıyor; menüler keçe desenli (satır 138)
+L5	pass	kaynak/inis.js	oda oda iniş, armağan, ölünce eve dönüş, sersemletme, bitirici, karşılama (satır 47)
+L6	pass	evidence/play.png	yukarıdan eğik kamera, oyuncu ve düşmanlar kadrajda
+F1	pass	kaynak/silahlar.js	dört silahın zinciri, ağır ve özel vuruşu ayrı; film şeridiyle bakıldı (satır 10)
+F2	pass	kaynak/dovus.js	kaçınma ilk andan dokunulmaz, tam karşılama sersemletiyor (satır 57)
+F3	pass	kaynak/dovus.js	E ve R ile iki ayrı bitirici, iki ayrı kazanç (satır 65)
+F4	pass	kaynak/dusman.js	beş düşman, Tepegöz ve iki aşamalı Erlik Han (satır 24)
+F5	pass	kaynak/armagan.js	beş tanrıdan üçer armağan kartı (satır 24)
+F6	pass	kaynak/inis.js	dokuz kapı, ödülü görünen iki kapıdan seçim, tohuma göre değişen oda (satır 59)
+F7	pass	kaynak/arayuz.js	kalıcı güçler ve kayıt; sayfa yenilenince korunduğu denendi (satır 38)
+M1	pass	kaynak/sozluk.js	Umay Ana açılış konuşması (satır 3)
+M2	pass	kaynak/inis.js	dört silah köklerde, yanına gidip E ile alınıyor (satır 27)
+M3	pass	kaynak/arayuz.js	ilk odada iki Çor ve ekranda tuş yazıları (satır 76)
+M4	pass	kaynak/dovus.js	yavaşlama, AL ya da SAL, altın iplik (satır 65)
+C1	pass	kaynak/inis.js	ilk iki kapı küçük dalgalı (satır 19)
+C2	pass	kaynak/inis.js	üçte Arçura ile Yek, beşte Tepegöz, dokuzda iki aşamalı Erlik (satır 20)
+C3	pass	kaynak/inis.js	armağanlar siliniyor, kut ve dallar kalıyor (satır 27)
+C4	pass	kaynak/armagan.js	dallar can, hasar ve yeniden kalkma veriyor (satır 32)

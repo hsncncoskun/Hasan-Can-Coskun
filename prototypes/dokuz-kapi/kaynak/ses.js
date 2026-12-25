@@ -2,6 +2,7 @@
 // Ses: hazır efektler ve döngülü müzik. iPhone sessiz anahtarı ve arka plana geçiş dahil
 import { kayit, tune, params, yaz } from './cekirdek.js';
 import veri from './efekt.bin';
+import DONGU from './muzik.json';
 let ac, ana, efK, muK, bos, istenen = null, calan = null, sira = 0; const TA = new Map(), sonC = {}, MZ = new Map(); let ses = 0; export let kapali = false;
 const dv = new DataView(veri.buffer, veri.byteOffset, veri.byteLength), hb = dv.getUint32(0, true), HZ = dv.getUint32(4, true), BAS = JSON.parse(new TextDecoder().decode(veri.subarray(8, 8 + hb)));
 export const SESLER = Object.keys(BAS); export const durum = () => ({ durum: ac?.state, muzik: istenen, calan: !!calan, sayi: ses, kapali });
@@ -24,7 +25,7 @@ const getir = ad => { if (!MZ.has(ad)) { if (MZ.size > 2) for (const k of MZ.key
 const sondur = c => { if (!c) return; if (c.e) { c.e.pause(); c.e.src = ''; return; } c.g.gain.cancelScheduledValues(ac.currentTime); c.g.gain.setTargetAtTime(0, ac.currentTime, .45); try { c.s.stop(ac.currentTime + 2.5); } catch { } };
 export async function muzik(ad) {
   if (istenen === ad) return; istenen = ad; if (!ac) return; sondur(calan); calan = null; if (!ad) return; let b = null; if (location.protocol !== 'file:') b = await getir(ad); if (istenen !== ad) return;
-  if (!b) { try { const e = new Audio(`ses/${ad}.mp3`); e.loop = true; e.volume = kapali ? 0 : tune.muzik * kayit.muzik; e.play().catch(() => { }); calan = { e, ad }; } catch { } return; } const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; s.loop = ad !== 'son'; g.gain.value = 0; g.gain.setTargetAtTime(1, ac.currentTime, .5); s.connect(g).connect(muK); s.start(); calan = { s, g, ad };
+  if (!b) { try { const e = new Audio(`ses/${ad}.mp3`); e.loop = !!DONGU[ad]; e.volume = kapali ? 0 : tune.muzik * kayit.muzik; e.play().catch(() => { }); calan = { e, ad }; } catch { } return; } const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; if (DONGU[ad]) { s.loop = true; s.loopStart = .12; s.loopEnd = .12 + DONGU[ad]; } g.gain.value = 0; g.gain.setTargetAtTime(1, ac.currentTime, .5); s.connect(g).connect(muK); s.start(); calan = { s, g, ad };
 }
 /** Bitirici ve ağır çekimde müzik geri çekilir */
 export function kis(v) { if (calan?.g) calan.g.gain.setTargetAtTime(v, ac.currentTime, .06); }

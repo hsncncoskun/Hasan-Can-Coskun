@@ -1,0 +1,126 @@
+# The one-shot's small check (check-run/1).
+# Written by one-shot-check.sh --record: the results are /prototype's reading of
+# evidence/self-check.tsv; never edited by hand.
+kind: check-run/1
+engine: web
+browser: "HeadlessChrome/159.0.0.0"
+time: "2026-12-25 19:40:35"
+checks:
+  - id: boots
+    result: pass
+    evidence:
+      - "evidence/self-check.tsv"
+  - id: shot
+    result: pass
+    evidence:
+      - "evidence/play.png"
+  - id: outlines
+    result: pass
+    evidence:
+      - "evidence/figures.png"
+  - id: brief-words
+    result: pass
+    evidence:
+      - "evidence/brief-words.tsv"
+  - id: emoji
+    result: pass
+    evidence:
+      - "evidence/self-check.tsv"
+  - id: nearest-game
+    result: pass
+    evidence:
+      - "evidence/nearest-game.txt"
+brief_checklist:
+  - id: L1
+    result: pass
+    evidence: "kaynak/sahne.js"
+    item: "Mood: ağır, kadim, yeraltının demir soğuğunda kor sıcaklığı."
+  - id: L2
+    result: pass
+    evidence: "evidence/figures.png"
+    item: "Look: 3D, yukarıdan açılı kamera; iri, köşeli, heykel gibi figürler (balbal taşları gibi); düşmanların her biri ayrı siluet; her şey çizilmiş ya da modellenmiş, emoji ve düz daire yok. *(guessed)*"
+  - id: L3
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Palette: zemin koyu demir ve kurşun moru; oyuncu keçe beyazı ve turkuaz; tehdit kor kırmızısı; kut altın; gölgeler soğuk, ışıklar sıcak. *(guessed)*"
+  - id: L4
+    result: pass
+    evidence: "kaynak/sahne.js"
+    item: "Signature: altın kut iplikleri: bitirici darbede düşmandan çıkar, ya silaha dolanır ya da yukarı, Ulukayın'ın köküne akar. Menüler keçe ve kaya resmi (petroglif) desenli. *(guessed)*"
+  - id: L5
+    result: pass
+    evidence: "kaynak/inis.js"
+    item: "References: Hades (oda oda iniş, armağan seçimi, ölünce eve dönüş, yukarıdan kamera), God of War (ağır vuruş, sersemletme, bitirici darbe, karşılama)."
+  - id: L6
+    result: pass
+    evidence: "evidence/play.png"
+    item: "View: 3D · Camera: yukarıdan, yaklaşık 50 derece eğik, oyuncuyu ve düşmanları birlikte kadrajlar."
+  - id: F1
+    result: pass
+    evidence: "kaynak/silahlar.js"
+    item: "4 silah: kılıç, balta, kargı, yay; her birinde hafif zincir, ağır ve özel vuruş ayrı"
+  - id: F2
+    result: pass
+    evidence: "kaynak/dovus.js"
+    item: "Kaçınma ilk andan dokunulmaz, tam zamanında karşılama düşmanı sersemletir"
+  - id: F3
+    result: pass
+    evidence: "kaynak/dovus.js"
+    item: "Bitirici darbe ve AL ya da SAL kararı"
+  - id: F4
+    result: pass
+    evidence: "kaynak/dusman.js"
+    item: "5 düşman türü, her biri başka saldırır: Çor, Yek, Al Karısı, Arçura, Körmös; ara boss Tepegöz, son boss Erlik Han"
+  - id: F5
+    result: pass
+    evidence: "kaynak/armagan.js"
+    item: "Oda sonunda üç armağandan biri: Ülgen, Od Ana, Yel Ana, Umay Ana, Kızagan"
+  - id: F6
+    result: pass
+    evidence: "kaynak/inis.js"
+    item: "Dokuz kapı, her inişte başka oda ve düşman sırası; ödülü görünen iki kapıdan biri seçilir"
+  - id: F7
+    result: pass
+    evidence: "kaynak/arayuz.js"
+    item: "Kök evi: Ulukayın'da kalıcı güçler, ölümden sonra değişen konuşmalar, kayıt"
+  - id: M1
+    result: pass
+    evidence: "kaynak/sozluk.js"
+    item: "Ulukayın'ın köklerinde uyanırsın, Umay Ana iki cümleyle derdini söyler."
+  - id: M2
+    result: pass
+    evidence: "kaynak/inis.js"
+    item: "Dört silah köklere saplı durur; birine yürüyüp alırsın."
+  - id: M3
+    result: pass
+    evidence: "kaynak/arayuz.js"
+    item: "Kapıdan inersin; ilk odada iki Çor gelir, ekranda vuruş ve kaçınma tuşu yazar."
+  - id: M4
+    result: pass
+    evidence: "kaynak/dovus.js"
+    item: "Biri sersemler, oyun yavaşlar, \"AL ya da SAL\" sorulur ve altın iplik seçtiğin yere akar."
+  - id: C1
+    result: pass
+    evidence: "kaynak/inis.js"
+    item: "İlk iki kapı öğretir."
+  - id: C2
+    result: pass
+    evidence: "kaynak/inis.js"
+    item: "Gerçek tehlike üçüncü kapıda gelir (kalkanlı Arçura ile okçu Yek birlikte), beşinci kapıda Tepegöz bekler, dokuzuncuda Erlik Han iki aşamalı dövüşür."
+  - id: C3
+    result: pass
+    evidence: "kaynak/inis.js"
+    item: "Ölmek o inişin armağanlarını siler, salınan kutla büyüyen Ulukayın kalır."
+  - id: C4
+    result: pass
+    evidence: "kaynak/armagan.js"
+    item: "İlk inişlerde ölmek beklenir; Ulukayın büyüdükçe daha derine inilir."
+measures:
+  - id: step-time
+    value: 22.500
+    unit: ms
+    by: browser
+    detail: "mean 0.634 ms, slowest 22.500 ms, 476 steps"
+not_assessed:
+  - what: "responds"
+    why: "no key reached the play scene: start --keys with what leaves the title"

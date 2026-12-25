@@ -44,13 +44,13 @@ Ulukayın'ın köklerinde uyanırsın, Umay Ana iki cümleyle derdini söyler. D
 - Dokuzuncu kapıda Erlik Han'ı yenip kardeşinin kutunu geri almak. Can bitince iniş biter ve köklerde uyanırsın.
 
 ## Features
-- [ ] 4 silah: kılıç, balta, kargı, yay; her birinde hafif zincir, ağır ve özel vuruş ayrı
-- [ ] Kaçınma ilk andan dokunulmaz, tam zamanında karşılama düşmanı sersemletir
-- [ ] Bitirici darbe ve AL ya da SAL kararı
-- [ ] 5 düşman türü, her biri başka saldırır: Çor, Yek, Al Karısı, Arçura, Körmös; ara boss Tepegöz, son boss Erlik Han
-- [ ] Oda sonunda üç armağandan biri: Ülgen, Od Ana, Yel Ana, Umay Ana, Kızagan
-- [ ] Dokuz kapı, her inişte başka oda ve düşman sırası; ödülü görünen iki kapıdan biri seçilir
-- [ ] Kök evi: Ulukayın'da kalıcı güçler, ölümden sonra değişen konuşmalar, kayıt
+- [x] 4 silah: kılıç, balta, kargı, yay; her birinde hafif zincir, ağır ve özel vuruş ayrı
+- [x] Kaçınma ilk andan dokunulmaz, tam zamanında karşılama düşmanı sersemletir
+- [x] Bitirici darbe ve AL ya da SAL kararı
+- [x] 5 düşman türü, her biri başka saldırır: Çor, Yek, Al Karısı, Arçura, Körmös; ara boss Tepegöz, son boss Erlik Han
+- [x] Oda sonunda üç armağandan biri: Ülgen, Od Ana, Yel Ana, Umay Ana, Kızagan
+- [x] Dokuz kapı, her inişte başka oda ve düşman sırası; ödülü görünen iki kapıdan biri seçilir
+- [x] Kök evi: Ulukayın'da kalıcı güçler, ölümden sonra değişen konuşmalar, kayıt
 
 ## Keep
 -

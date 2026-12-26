@@ -23,6 +23,7 @@ After play: Oyunu sürekli oyna ve hataları , geliştirilmesi gereken yerleri b
 After play: "Düşman saldırılarının yaklaşık üçte biri, düşman ekran dışındayken başlıyor", "bildirim başlığı bey can çubuğunun üstüne biniyor" (Aralık 2026, kullanıcının onayladığı deneme listesi)
 After play: "Köşedeki ateş çanağı ile yakınındaki süs eşyası arasında, oyuncunun sığdığı ama odaya bağlı olmayan küçük bir cep kalıyor" (Aralık 2026, kullanıcının onayladığı deneme listesi)
 After play: "Duvara çarpan düşmanda DUVAR yazısı ile hasar sayısı aynı noktaya düşüyor", "yavaş bağlantıda müzik bir süre susabilir" (Aralık 2026, kullanıcının onayladığı deneme listesi)
+After play: "Devam et armağan listesinin altında kalıyor ve pencere hep en üstten açılıyor. Dokunmatikte başka kapatma yolu yok" (Aralık 2026, kullanıcının onayladığı deneme listesi)
 
 **Pitch:** Kardeşin Ayça en altta, senin de unuttuğun bir şey var. Yeraltının beş diyarını, her birinin dokuz kapısını ve onuncusunun ardındaki beyi aş; her ölümde Ulukayın'ın köklerinde yeniden uyan ve en baştan in.
 

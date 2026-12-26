@@ -7,7 +7,7 @@ DOKUZ KAPI: kullanılan dosyalar ve lisansları
 2. three.js: MIT lisansı, metni aşağıda.
 3. Yazı tipleri: Grenze ve Alegreya Sans, SIL Open Font License 1.1, metinleri aşağıda.
 4. Müzik: ACE-Step 1.5 ile bu oyun için üretildi (yapay zekâ).
-5. Portreler, kapak, son görseli, zemin ve model çizimleri: FLUX.2 klein ile bu oyun için üretildi (yapay zekâ).
+5. Portreler, hikâye resimleri, kapak, son görseli, zemin ve model çizimleri: FLUX.2 klein ile bu oyun için üretildi (yapay zekâ).
 6. 3B karakterler, silahlar ve dünya parçaları: yukarıdaki çizimlerden TRELLIS-image-large ile bu oyun için
    üretildi (yapay zekâ), sonra oyun için sadeleştirildi ve eklemlendi (kaynak/heykel).
 7. Hareketler, pelerin benzetimi, efektler ve ses efektleri: bu oyun için kodla yapıldı.

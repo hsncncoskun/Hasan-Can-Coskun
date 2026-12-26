@@ -5,7 +5,7 @@
 (() => { const a = (value, min, max, step) => ({ value, min, max, step }); window.CONFIG = {
   seed: a(1, 1, 999, 1),
   volume: a(.8, 0, 1, .05),            // efekt sesi
-  muzik: a(.42, 0, 1, .02),            // müzik sesi
+  muzik: a(.55, 0, 1, .02),            // müzik sesi
   // ---- oyuncu ----
   hiz: a(6.2, 3, 10, .1),              // m/sn
   ivme: a(16, 4, 40, 1),               // hıza yaklaşma
@@ -43,14 +43,20 @@
   d_can: a(1.25, .3, 3, .05),
   d_hasar: a(1.1, .2, 3, .05),
   d_hiz: a(1, .5, 1.6, .05),
-  d_artis: a(.09, 0, .3, .01),         // kapı başına can artışı
-  d_hasar_artis: a(.05, 0, .3, .01),   // kapı başına hasar artışı
+  d_artis: a(.14, 0, .3, .01),         // kapı başına can artışı
+  d_hasar_artis: a(.07, 0, .3, .01),   // kapı başına hasar artışı
   saldiran: a(2, 1, 5, 1),             // aynı anda saldırabilen (ilk kapılar)
   saldiran_sonra: a(3, 1, 6, 1),       // 6. kapıdan sonra
-  tepegoz_can: a(1500, 400, 4000, 50),
-  erlik_can: a(2600, 600, 7000, 50),
+  tepegoz_can: a(1600, 400, 4000, 50),
+  erlik_can: a(3000, 600, 7000, 50),
   // ---- ödül ----
   oda_can: a(35, 0, 100, 5),           // can ödülü
   oda_kut: a(20, 5, 80, 5),
+  // ---- armağan ----
+  kart: a(4, 2, 4, 1),                 // seçimde kart sayısı
+  birlesik: a(.6, 0, 1, .05),          // uygun birleşik gücün karta çıkma olasılığı
+  cark: a(2, 0, 9, 1),                 // inişte kartları yeniden çekme hakkı
+  cagri: a(100, 20, 300, 5),           // çağrının dolu hâli
+  cagri_dolum: a(420, 100, 2000, 20),  // çağrıyı dolduran silah hasarı
   kolay_hasar: a(.5, .1, 1, .05),      // "Umay'ın Eli" açıkken alınan hasar çarpanı
 }; })();

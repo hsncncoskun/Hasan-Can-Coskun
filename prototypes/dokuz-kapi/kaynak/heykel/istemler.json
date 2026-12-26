@@ -398,6 +398,14 @@
   "en": 640,
   "boy": 640
  },
+ "p_ayaz": {
+  "istem": "Bust portrait of a frost god of the steppe, an old stern man with a long beard made of icicles and frost, tall blue felt kalpak hat trimmed with white fur, embroidered indigo Central Asian robe, glowing pale violet-blue eyes, breath of freezing mist, snowflakes. Dark atmospheric background. High-end painterly dark fantasy game key art, expressive bold brushwork, richly painted, dramatic rim light, deep shadows, vivid saturated accents, strong readable silhouette, no text, no letters, no frame, no border.",
+  "tohum": 3
+ },
+ "p_yerana": {
+  "istem": "Bust portrait of an earth goddess, a strong middle-aged woman with skin partly of cracked stone and moss, long braids woven with roots and wheat, green felt robe with golden embroidery, bronze torque necklace, glowing green eyes, calm and powerful. Dark atmospheric background. High-end painterly dark fantasy game key art, expressive bold brushwork, richly painted, dramatic rim light, deep shadows, vivid saturated accents, strong readable silhouette, no text, no letters, no frame, no border.",
+  "tohum": 3
+ },
  "z_kok": {
   "istem": "Perfectly flat top-down orthographic game floor texture, camera looking straight down, evenly lit, no perspective, no objects, fills the whole frame edge to edge, richly hand-painted high-end stylized dark fantasy game texture, crisp chiselled detail, medium contrast, no text: large worn ancient stone paving slabs in desaturated grey violet with chipped edges, dark earth joints, thin tree roots and small moss patches between the slabs, faint turquoise carved spirals on a few slabs.",
   "tohum": 2

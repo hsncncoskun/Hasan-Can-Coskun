@@ -80,6 +80,20 @@
   date: 2026-12-25
   ships: true
 
+- path: gorsel/ayaz.webp
+  origin: ai
+  tool: "kaynak/varliklar.py"
+  model: "FLUX.2 klein"
+  date: 2026-12-26
+  ships: true
+
+- path: gorsel/yerana.webp
+  origin: ai
+  tool: "kaynak/varliklar.py"
+  model: "FLUX.2 klein"
+  date: 2026-12-26
+  ships: true
+
 - path: gorsel/son.webp
   origin: ai
   tool: "kaynak/varliklar.py"
@@ -166,7 +180,7 @@
 - path: kaynak/ikon.js
   origin: licensed
   tool: "kaynak/varliklar.py"
-  source: {vendor: "Lorc, Delapouite, Felbrigg, Skoll", product: "game-icons.net", url: "https://game-icons.net"}
+  source: {vendor: "Lorc, Delapouite, Felbrigg, Skoll, sbed, Willdabeast", product: "game-icons.net", url: "https://game-icons.net"}
   licence: {id: CC-BY-3.0}
   date: 2026-12-25
   ships: true

@@ -10,6 +10,9 @@ import { TUR } from './dusman.js';
 import { R, eveGit, inisAdim, kapiyaGir, inisBasla, gecis } from './inis.js';
 import { SILAH } from './silahlar.js';
 import * as U from './arayuz.js';
+import * as A from './armagan.js';
+import * as V from './dovus.js';
+import * as P from './guc.js';
 import { cal, muzik, uyandir, sustur, kapali, durum, kis } from './ses.js';
 const olaylar = []; let sahne = 'title', kare = 0; const sahneYap = a => { sahne = a; document.body.dataset.sahne = a; U.gorunum(); };
 G.olay = (a, ...v) => {
@@ -59,7 +62,7 @@ const oyun = {
   events: olaylar, press(k) { vurulan.add(k); dispatchEvent(new KeyboardEvent('keydown', { code: k, key: k })); basili.delete(k); }, hold(k, v = true) { v ? basili.add(k) : basili.delete(k); }, step(n = 1) { for (let i = 0; i < n; i++) adim(STEP); ciz(STEP * n); }, hizli(n) { for (let i = 0; i < n; i++) adim(STEP); }, G, R, S, kayit,
   yeniFigur(ad) { const q = TUR[ad], f = new Figur(q ? q.model : ad, { s: q ? q.s : 1, dur: q ? q.dur : {}, isi: q?.isi, yuru: q?.yuru }); if (q?.silah) f.silahTak(q.silah[0], 'R', q.silah[1], q.silah[2]); if (q?.silahL) f.silahTak(q.silahL, 'L', .4, 1.1); return pelTak(f); },
   pozla(f, tur, t) { f.birak(); f.gecis = 1; f.hiz = 0; const v = SILAH[G.o.silah], h = { h0: v.hafif[0], h1: v.hafif[1 % v.hafif.length], h2: v.hafif[2 % v.hafif.length], agir: v.agir, ozel: v.ozel }[tur]; if (tur === 'kos') { f.hiz = f.yuru.tam || 4; f.faz = t; f.adimla(1e-4, f.hiz); } else if (h) { f.oyna(h.har); f.gecis = 1; f.adimla(t, 0); f.gecis = 1; f.adimla(1e-5, 0); } else if (TUR[tur.split(':')[0]]) { const s = TUR[tur.split(':')[0]].sal[+tur.split(':')[1]]; f.oyna(s.har); f.gecis = 1; f.adimla(t, 0); f.adimla(1e-5, 0); } else f.adimla(1e-4, 0); f.gecis = 1; f.adimla(1e-5, tur === 'kos' ? f.yuru.tam || 4 : 0); },
-  kapiyaGir, inisBasla, eveGit, silahDegis, U,
+  kapiyaGir, inisBasla, eveGit, silahDegis, U, A, V, P,
 };
 window.onerror = (m, s, l, k, e) => { olaylar.push(['hata', String(e?.stack || m)]); };
 // ---- Yükleme: model parçaları sırayla iner, çubuk dolar ----

@@ -38,7 +38,7 @@ Ulukayın'ın köklerinde uyanırsın, Umay Ana iki cümleyle derdini söyler. D
 ## Core loop
 - Kapıdan gir, dalga dalga düşmanı yen: vur, kaçın, karşıla, sersemlet.
 - Bitiricide kutu al ya da sal: şimdi mi güçlü olacaksın, sonra mı?
-- Oda temizlenince üç armağandan birini seç, sonra gideceğin kapıyı seç.
+- Oda temizlenince dört armağandan birini seç, sonra gideceğin kapıyı seç.
 - Öl ya da Erlik'i yen, köklere dön, Ulukayın'ı büyüt, başka silahla yeniden in.
 - Leads: girdi, vuruş ve sersemletme character-action; kamera, iniş, ölüm ve ilerleme action-roguelite. Dikiş yeri: bitirici darbe.
 
@@ -50,7 +50,8 @@ Ulukayın'ın köklerinde uyanırsın, Umay Ana iki cümleyle derdini söyler. D
 - [x] Kaçınma ilk andan dokunulmaz, tam zamanında karşılama düşmanı sersemletir
 - [x] Bitirici darbe ve AL ya da SAL kararı
 - [x] 5 düşman türü, her biri başka saldırır: Çor, Yek, Al Karısı, Arçura, Körmös; ara boss Tepegöz, son boss Erlik Han
-- [x] Oda sonunda üç armağandan biri: Ülgen, Od Ana, Yel Ana, Umay Ana, Kızagan
+- [x] Oda sonunda dört armağandan biri: Ülgen, Od Ana, Yel Ana, Umay Ana, Kızagan, Ayaz Han, Yer Ana; her birinde altı güç ve bir çağrı
+- [x] Çağrı: vurdukça dolan büyük güç; takım: aynı tanrıdan 2 ve 4 armağan; birleşik güç: iki tanrıdan birden; silah başına beş damga; inişte iki kez kartları yeniden çekme
 - [x] Dokuz kapı, her inişte başka oda ve düşman sırası; ödülü görünen iki kapıdan biri seçilir
 - [x] Kök evi: Ulukayın'da kalıcı güçler, ölümden sonra değişen konuşmalar, kayıt
 

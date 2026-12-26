@@ -1,7 +1,7 @@
 DOKUZ KAPI: kullanılan dosyalar ve lisansları
 
 1. Simgeler
-   Icons made by Lorc, Delapouite, Felbrigg, Skoll. https://game-icons.net
+   Icons made by Lorc, Delapouite, Felbrigg, Skoll, sbed, Willdabeast. https://game-icons.net
    Lisans: CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
    Değişiklik: renkleri ve zeminleri değiştirildi, oyunun koduna gömüldü.
 2. three.js: MIT lisansı, metni aşağıda.

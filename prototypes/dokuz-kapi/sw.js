@@ -1,7 +1,7 @@
 // PROTOTYPE - NOT FOR PRODUCTION
 // Çevrimdışı oynama. Dosya eklenir ya da değişirse listeyi ve sürümü güncelle
 const P = 'dokuzkapi-', C = P + '5', F = ['./', 'config.js', 'oyun.js', 'stil.css', 'manifest.json',
-  ...Array.from({ length: 7 }, (_, i) => `varlik${i + 1}.js`),
+  ...Array.from({ length: 9 }, (_, i) => `varlik${i + 1}.js`),
   ...'umay kam erlik tepegoz aybars ayca ulgen odana yelana kizagan ayaz yerana yelbegen temir altin cerci h_gol h_buz h_kapi h_uyan h_dev h_ay h_terazi h_han h_taht h_unut son kapak kece'.split(' ').map(a => `gorsel/${a}.webp`), 'gorsel/ikon-180.png', 'gorsel/ikon-512.png',
   ...'grenze-latin-800 grenze-latin-ext-800 alegreya-sans-latin-500 alegreya-sans-latin-ext-500 alegreya-sans-latin-800 alegreya-sans-latin-ext-800'.split(' ').map(a => `gorsel/${a}.woff2`),
   ...'ev kok buz demir kurgan saray tepegoz yelbegen temir altin erlik son'.split(' ').map(a => `ses/${a}.mp3`)];

@@ -50,6 +50,8 @@ def hazirla(ad):
         W, adl = agirlik(v, f, kem, t.get('isi', 1.), t.get('sinir')); hd = {}
         for a in ('kolUL', 'kolUR', 'kolAL', 'kolAR', 'bacUL', 'bacUR'):
             if a in ek and not t.get('durma'): hd[a] = (a[:3] + 'A' + a[4] if a[3] == 'U' else uc[a], (0, -1, 0) if a[:3] == 'kol' else np.array([(ek[a[:3] + 'A' + a[4]] - ek[a])[0] * .3, -1, 0]) if False else (0, -1, 0))
+        if t.get('kolyon'):
+            for a in ('kolUL', 'kolUR', 'kolAL', 'kolAR'): hd[a] = (hd[a][0], (t['kolyon'] * (1 if a[4] == 'L' else -1), -1, 0))
         for a in ('bacUL', 'bacUR'):
             if a in hd: q = ek['bacA' + a[4]] - ek[a]; hd[a] = ('bacA' + a[4], (q[0] * .35, q[1], q[2] * .5))
         V, N, yer = durus(v, n, W, adl, ek, hd); s = t['boy'] / (np.ptp(V[:, 1]) if not t.get('tamboy') else t['tamboy']); tb = V[:, 1].min(); of = np.array([0, tb - t.get('yuk', 0) / s, 0]); v, n = (V - of) * s, N; yer = {a: (p - of) * s for a, p in yer.items()}

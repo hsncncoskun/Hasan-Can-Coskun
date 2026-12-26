@@ -3,7 +3,13 @@
 import { T, PI, sin, cos, min, max, abs, hypot, atan2, sqrt, exp, random, floor, sik, kar, yum, yak, ara, CHEAP, tune, kayit, rng } from './cekirdek.js';
 import { geo, duz, esya, malzeme, ORTAK, dokular, bilgi } from './figur.js';
 export const cv = document.getElementById('game'), hud = document.getElementById('ust'), hc = hud.getContext('2d');
-export const cizer = new T.WebGLRenderer({ canvas: cv, antialias: false, powerPreference: 'high-performance' }); cizer.shadowMap.enabled = !CHEAP; cizer.shadowMap.type = T.PCFShadowMap; cizer.toneMapping = T.ACESFilmicToneMapping; cizer.info.autoReset = true;
+/** 3B çizim açılamazsa oyun yüklenemez: yükleme ekranı bunu söyler, betik burada durur */
+function cizerKur() {
+  try { return new T.WebGLRenderer({ canvas: cv, antialias: false, powerPreference: 'high-performance' }); } catch (e) {
+    const y = document.getElementById('yukleniyor'); if (y) { y.classList.add('hata'); y.innerHTML = '<span>Tarayıcın 3B çizimi açamadı</span><small>Öteki sekmeleri kapatıp yeniden dene. Olmazsa telefonu ya da tarayıcıyı yeniden başlat.</small><button type="button">Tekrar dene</button>'; y.querySelector('button').onclick = () => location.reload(); } throw e;
+  }
+}
+export const cizer = cizerKur(); cizer.shadowMap.enabled = !CHEAP; cizer.shadowMap.type = T.PCFShadowMap; cizer.toneMapping = T.ACESFilmicToneMapping; cizer.info.autoReset = true;
 export const sahne = new T.Scene(), kamera = new T.PerspectiveCamera(40, 1, 1, 160); sahne.fog = new T.Fog('#0b0912', 26, 64); sahne.background = new T.Color('#0b0912');
 export const ekran = { w: 1, h: 1, dik: false, pr: 1, pk: 1, uz: 17 }; export let kalite = CHEAP ? 0 : 3; // 3 en net, 0 en hafif
 const dokunma = navigator.maxTouchPoints > 0 && matchMedia('(pointer: coarse)').matches, OLCEK = [.55, .7, .85, 1]; let golgeN = 0, progN = 0;
@@ -47,11 +53,13 @@ export function sars(g) { kam.sars = min(1, kam.sars + g * tune.sarsinti * (kayi
 const EGIM = 52 * PI / 180, vb = new T.Vector3;
 export function kameraAdim(dt, hizli) {
   if (hizli) { kam.x = kam.hx; kam.z = kam.hz; kam.yakin = kam.hyakin; } kam.x = yak(kam.x, kam.hx, 5, dt); kam.z = yak(kam.z, kam.hz, 5, dt); kam.yakin = yak(kam.yakin, kam.hyakin, 6, dt); kam.sars = max(0, kam.sars - dt * 1.9); kam.itx = yak(kam.itx, 0, 9, dt); kam.itz = yak(kam.itz, 0, 9, dt);
-  const s = kam.sars ** 2, z = performance.now() / 1000, d = ekran.uz * tune.kamera_uzaklik / kam.yakin, sx = s * sin(z * 71) * .55, sy = s * sin(z * 83 + 2) * .5; kamera.position.set(kam.x + kam.itx + sx, sin(EGIM) * d + sy, kam.z + kam.itz + cos(EGIM) * d); kamera.lookAt(kam.x + kam.itx * .5 + sx * .6, .9 + kam.y, kam.z + kam.itz * .5);
+  const s = kam.sars ** 2, z = performance.now() / 1000, d = ekran.uz * tune.kamera_uzaklik / kam.yakin, sx = s * sin(z * 71) * .55, sy = s * sin(z * 83 + 2) * .5; kamera.position.set(kam.x + kam.itx + sx, sin(EGIM) * d + sy, kam.z + kam.itz + cos(EGIM) * d); kamera.lookAt(kam.x + kam.itx * .5 + sx * .6, .9 + kam.y, kam.z + kam.itz * .5); kamera.updateMatrixWorld();
   gunes.position.set(kam.x - 9, 22, kam.z + 7); gunes.target.position.set(kam.x, 0, kam.z); cakimS = max(0, cakimS - dt * 420); cakim.intensity = cakimS; if (cakimS < 1 && oda.isik) { const i = oda.isik; cakim.position.set(i.x, i.y, i.z); cakim.color.set(i.r); cakim.distance = i.u; cakim.intensity = i.g; } else cakim.distance = 12;
 }
 /** Ekrandaki noktanın yerdeki karşılığı */
 export const yerde = (px, py) => { vb.set(px / ekran.w * 2 - 1, 1 - py / ekran.h * 2, .5).unproject(kamera).sub(kamera.position); const k = -kamera.position.y / (vb.y || -1e-6); return [kamera.position.x + vb.x * k, kamera.position.z + vb.z * k]; };
+/** Yerdeki nokta (gövde yüksekliğinde) ekranın içinde mi */
+export const ekranda = (x, z, pay = 12) => { const [a, b, g] = izdus(x, 1, z); return g && a > pay && a < ekran.w - pay && b > 24 && b < ekran.h - pay; };
 export const izdus = (x, y, z) => { vb.set(x, y, z).project(kamera); return [(vb.x * .5 + .5) * ekran.w, (-vb.y * .5 + .5) * ekran.h, vb.z < 1]; };
 
 // ---- Oda ----

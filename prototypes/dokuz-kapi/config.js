@@ -15,6 +15,8 @@
   yazi_kucuk: a(.68, .5, 1, .02),      // oyun içi yazı ve gösterge boyları, telefonda
   yazi_orta: a(.8, .5, 1.2, .02),
   yazi_buyuk: a(1, .6, 1.4, .02),
+  can_cubuk: a(60, 30, 160, 2),        // düşman can çubuğunun en geniş hâli, piksel; azmanda bir buçuk katı
+  sayi_topla: a(1.5, 0, 4, .1),        // aynı düşmana art arda gelen hasar bu süre boyunca tek sayıda toplanır, sn
   yazi_genis: a(1.25, 1, 1.6, .05),    // tablet ve bilgisayarda yukarıdakilerin çarpanı
   // ---- çizim: milyon piksel tavanı; yavaşlarsa oyun çözünürlüğü kendisi indirir ----
   piksel_dokunma: a(1.5, .5, 3, .1),   // telefon ve tablet
@@ -68,6 +70,7 @@
   d_sersem: a(.06, 0, .3, .005),       // bölüm başına sersemleme eşiği artışı
   boss_direnc: a(1.2, 1, 2, .05),      // bey her bitiricide bu kadar zor sersemler
   saldiran: a(2, 1, 5, 1),             // aynı anda saldırabilen (ilk diyar)
+  disari_bekle: a(6, 0, 20, .5),       // ekran dışındaki düşman en çok bu kadar saldırmadan bekler, sn
   saldiran_sonra: a(3, 1, 6, 1),       // ikinci diyardan sonra
   tepegoz_can: a(2300, 400, 6000, 50),
   yelbegen_can: a(7500, 600, 15000, 50),

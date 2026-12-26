@@ -16,7 +16,7 @@ function yankiKur() { if (!ac || yanSu === yanAd) return; yanSu = yanAd; const [
 export function yanki(ad) { if (YANKI[ad]) { yanAd = ad; if (yanK) yankiKur(); } }
 /** Kameranın yeri: soldaki vuruş soldan duyulur */
 export const kulak = { x: 0 };
-export const SESLER = Object.keys(BAS); export const durum = () => ({ durum: ac?.state, muzik: istenen, calan: !!calan, sayi: ses, kapali });
+export const SESLER = Object.keys(BAS); export const durum = () => ({ durum: ac?.state, muzik: istenen, calan: !!calan, bekleyen: [...HAM.keys()].join(), sayi: ses, kapali });
 function sessizModuAs() {
   // İkisi birden: gömülü sayfada audioSession hata vermeden etkisiz kalabiliyor, o zaman sessiz döngü işi görür
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { } if (!/iP(hone|ad|od)|Macintosh/.test(navigator.userAgent) || !navigator.maxTouchPoints) return;
@@ -46,7 +46,10 @@ export function cal(ad, { v = 1, hiz = 1, gec = 0, x, kuru } = {}) {
   if (!BAS[ad]) throw Error('ses yok: ' + ad); const L = TA.get(ad); if (!L || !ac || ac.state !== 'running' || !(v > 0)) return; const t = ac.currentTime + gec; if (Math.abs(t - (sonC[ad] ?? -1)) < .035 || sira > 30) return; sonC[ad] = t; ses++; let k = Math.random() * L.length | 0; if (L.length > 1 && k === sonV[ad]) k = (k + 1) % L.length; sonV[ad] = k;
   const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = L[k]; s.playbackRate.value = hiz * (.95 + Math.random() * .1); g.gain.value = v * (.9 + Math.random() * .2); s.connect(g); let u = g; if (x !== undefined && ac.createStereoPanner) { u = ac.createStereoPanner(); u.pan.value = Math.max(-.7, Math.min(.7, (x - kulak.x) / 14)); g.connect(u); } u.connect(efK); if (yanK && !kuru) u.connect(yanK); sira++; s.onended = () => { sira--; g.disconnect(); if (u !== g) u.disconnect(); }; s.start(t);
 }
-const getir = ad => { if (!MZ.has(ad)) { if (MZ.size > 1) for (const k of MZ.keys()) if (k !== istenen && k !== calan?.ad) { MZ.delete(k); break; } MZ.set(ad, fetch(`ses/${ad}.mp3`).then(r => r.ok ? r.arrayBuffer() : Promise.reject(Error('yok'))).then(b => new Promise((t, h) => ac.decodeAudioData(b, t, h))).catch(() => { MZ.delete(ad); return null; })); } return MZ.get(ad); };
+/** Sıradaki bölümün parçası arkada iner ve çözülmeden (0,9 MB) bekler; çözülmüşü 20 MB'ı aşar. Aynı anda en çok bir parça bekler */
+const HAM = new Map(), indir = ad => fetch(`ses/${ad}.mp3`).then(r => r.ok ? r.arrayBuffer() : Promise.reject(Error('yok')));
+export function hazirla(ad) { if (location.protocol === 'file:' || MZ.has(ad) || HAM.has(ad)) return; HAM.clear(); const p = indir(ad); HAM.set(ad, p); p.catch(() => { if (HAM.get(ad) === p) HAM.delete(ad); }); }
+const getir = ad => { if (!MZ.has(ad)) { if (MZ.size > 1) for (const k of MZ.keys()) if (k !== istenen && k !== calan?.ad) { MZ.delete(k); break; } const h = HAM.get(ad); HAM.delete(ad); MZ.set(ad, (h ? h.catch(() => indir(ad)) : indir(ad)).then(b => new Promise((t, h) => ac.decodeAudioData(b, t, h))).catch(() => { MZ.delete(ad); return null; })); } return MZ.get(ad); };
 const sondur = c => { if (!c) return; if (c.e) { c.e.pause(); c.e.src = ''; return; } c.g.gain.cancelScheduledValues(ac.currentTime); c.g.gain.setTargetAtTime(0, ac.currentTime, .45); try { c.s.stop(ac.currentTime + 2.5); } catch { } };
 export async function muzik(ad) {
   if (istenen === ad) return; istenen = ad; if (!ac) return; sondur(calan); calan = null; if (!ad) return; let b = null; if (location.protocol !== 'file:') b = await getir(ad); if (istenen !== ad) return;

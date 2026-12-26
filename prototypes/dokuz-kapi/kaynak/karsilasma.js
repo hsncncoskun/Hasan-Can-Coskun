@@ -36,10 +36,10 @@ export const OLAY = [
   { id: 'fener', esya: 'ates', ad: 'Sönmek üzere bir ateş', soz: 'Birinin yaktığı küçük bir ocak. Yanında turkuaz bir iplik düğümlenmiş. Ayça burada dinlenmiş olmalı.', sec: A => [
     ['Ateşi besle', 'Bir AL gücü verirsin, en yüksek canın 20 artar.', () => { G.al = max(0, G.al - 1); oz(20); return 'Ateş yeniden canlandı. İpliği bileğine bağladın.'; }, () => G.al >= 1],
     ['Isın', 'Canının üçte biri yenilenir.', () => { iyiles(can(.33)); return 'Gözlerini kapadın. Bir masalın ortası gibi bir an.'; }]] },
-  { id: 'borc', esya: 'balbal', ad: 'Körmös katibi', soz: 'Boş bir cüppe, önünde upuzun bir liste. "Adın burada çok geçiyor," diyor. "İstersen birkaçını silerim. Karşılığı olur."', sec: A => [
-    ['Pazarlık et', 'En yüksek canın 15 azalır, kadim bir armağan alırsın.', () => { oz(-15); A.armagan(1); return 'Katip bir satır karaladı. İçinden bir şey eksildi, eline bir şey kondu.'; }, () => G.o.maxC > 70],
-    ['Listeyi yak', '40 kut kazanırsın, ama katip arkadaşlarını çağırır.', () => { kutKazan(40); A.savas('kormos'); return 'Liste alev aldı. Katip çok uzun, çok kuru bir çığlık attı.'; }],
-    ['Teşekkür et', 'Hiçbir şey olmaz.', () => 'Katip hayatında ilk kez teşekkür duydu. Not aldı.']] },
+  { id: 'borc', esya: 'balbal', ad: 'Körmös kâtibi', soz: 'Boş bir cüppe, önünde upuzun bir liste. "Adın burada çok geçiyor," diyor. "İstersen birkaçını silerim. Karşılığı olur."', sec: A => [
+    ['Pazarlık et', 'En yüksek canın 15 azalır, kadim bir armağan alırsın.', () => { oz(-15); A.armagan(1); return 'Kâtip bir satır karaladı. İçinden bir şey eksildi, eline bir şey kondu.'; }, () => G.o.maxC > 70],
+    ['Listeyi yak', '40 kut kazanırsın, ama kâtip arkadaşlarını çağırır.', () => { kutKazan(40); A.savas('kormos'); return 'Liste alev aldı. Kâtip çok uzun, çok kuru bir çığlık attı.'; }],
+    ['Teşekkür et', 'Hiçbir şey olmaz.', () => 'Kâtip hayatında ilk kez teşekkür duydu. Not aldı.']] },
   { id: 'merhem', esya: 'kupa', ad: 'Umay\'ın sütü', soz: 'Kırık bir kâsede hâlâ ılık süt var. Bir yudumluk. Kâsenin dibinde Umay Ana\'nın kanat damgası.', sec: A => [
     ['İç', 'Canın tamamen yenilenir.', () => { iyiles(G.o.maxC); return 'Bütün yaraların aynı anda unutuldu.'; }],
     ['Yere dök', 'Yer Ana içer: en yüksek canın 25 artar, ama canının beşte biri gider.', () => { oz(25); kayip(can(.2) + 25); return 'Toprak titredi, dizlerin çözüldü. Kalktığında daha ağırdın.'; }]] },

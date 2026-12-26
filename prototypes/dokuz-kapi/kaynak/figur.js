@@ -5,11 +5,20 @@ import { T, sin, cos, min, max, sik, yum, kar, PI, exp } from './cekirdek.js';
 const GEO = new Map(), DOK = new Map(); let dv, ham, BAS = [], taban = 0;
 export async function varlikYukle(ilerle) {
   const p = globalThis.VARLIK || []; let n = 0; const l = p.map(b => { const s = atob(b), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); n += u.length; return u; }); globalThis.VARLIK = null; ham = new Uint8Array(n); n = 0; for (const u of l) { ham.set(u, n); n += u.length; }
-  dv = new DataView(ham.buffer); const hb = dv.getUint32(0, true); BAS = JSON.parse(new TextDecoder().decode(ham.subarray(4, 4 + hb))); taban = 4 + hb; const is = BAS.filter(m => m.t); let k = 0;
-  await Promise.all([0, 1, 2, 3].map(async () => { while (k < is.length) { const m = is[k++]; DOK.set(m.ad, await Promise.all(m.t.map(async ([o, u], i) => { const b = await createImageBitmap(new Blob([ham.subarray(taban + o, taban + o + u)], { type: 'image/webp' }), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); const t = new T.Texture(b); t.flipY = false; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.colorSpace = i ? T.NoColorSpace : T.SRGBColorSpace; t.anisotropy = i ? 1 : 4; if (m.tk) t.wrapS = t.wrapT = T.RepeatWrapping; t.needsUpdate = true; return t; }))); ilerle?.(DOK.size / is.length); } }));
+  dv = new DataView(ham.buffer); const hb = dv.getUint32(0, true); BAS = JSON.parse(new TextDecoder().decode(ham.subarray(4, 4 + hb))); taban = 4 + hb; ilerle?.(1);
 }
 /*YDK*/const YDK = { barak: 'cor', konc: 'arcura', kiynak: 'al', bekci: 'yek', yelbegen: 'tepegoz', temir: 'erlik', altin: 'erlik', ayca: 'umay', cerci: 'kam', cekic: 'sopa', sutun_buz: 'sutun_kok', duvar_buz: 'duvar_kok', sutun_kurgan: 'sutun_demir', duvar_kurgan: 'duvar_demir', buzdik: 'dikit', hazine: 'kupa', geyik: 'balbal', ates: 'canak', z_buz: 'z_kok', m_buz: 'm_kok', z_kurgan: 'z_demir', m_kurgan: 'm_demir' }, yd = ad => BAS.some(m => m.ad === ad) ? ad : YDK[ad] || ad;
-export const dokular = ad => DOK.get(yd(ad)), bilgi = ad => BAS.find(m => m.ad === yd(ad)), butunDoku = () => [...DOK.values()].flat();
+export const bilgi = ad => BAS.find(m => m.ad === yd(ad));
+// Dokular diyar diyar açılır: listede olmayanın belleği bırakılır, dosyası pakette durur. Doku nesnesi hep aynı kalır, malzemeler bozulmaz
+const BOS = (() => { const k = document.createElement('canvas'); k.width = k.height = 1; const c = k.getContext('2d'); c.fillStyle = '#80807f'; c.fillRect(0, 0, 1, 1); return k; })(); export const gecDoku = [];
+function dokuAc(ad) { if (DOK.has(ad)) return DOK.get(ad); const m = BAS.find(x => x.ad === ad); if (!m?.t) return; const l = m.t.map((_, i) => { const t = new T.Texture(BOS); t.flipY = false; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.colorSpace = i ? T.NoColorSpace : T.SRGBColorSpace; t.anisotropy = i ? 1 : 4; if (m.tk) t.wrapS = t.wrapT = T.RepeatWrapping; t.needsUpdate = true; return t; }); l.is = null; l.var = false; DOK.set(ad, l); return l; }
+function coz(ad) { const l = dokuAc(ad); if (!l) return; l.iste = true; return l.is ||= Promise.all(BAS.find(x => x.ad === ad).t.map(([o, u]) => createImageBitmap(new Blob([ham.subarray(taban + o, taban + o + u)], { type: 'image/webp' }), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }))).then(r => { l.is = null; if (!l.iste) { for (const b of r) b.close(); return; } r.forEach((b, i) => { l[i].dispose(); l[i].image = b; l[i].needsUpdate = true; }); l.var = true; }, e => { l.is = null; throw e; }); }
+/** Verilen modellerin dokularını açar ve ekran kartına yollar, ötekileri bırakır */
+export async function dokuHazirla(adlar, cizer, ilerle) {
+  const ist = new Set(adlar.map(yd)); for (const [ad, l] of DOK) if (!ist.has(ad)) { l.iste = false; if (l.var) { l.var = false; l.forEach(t => { const b = t.image; t.dispose(); t.image = BOS; t.needsUpdate = true; b.close?.(); }); } }
+  let n = 0; const y = [...ist].filter(ad => BAS.find(m => m.ad === ad)?.t && !DOK.get(ad)?.var); await Promise.all([0, 1, 2, 3].map(async (_, k) => { for (let i = k; i < y.length; i += 4) { await coz(y[i]); const l = DOK.get(y[i]); if (l.var) for (const t of l) cizer.initTexture(t); ilerle?.(++n / y.length); } }));
+}
+export const dokular = ad => { const l = dokuAc(yd(ad)); if (l && !l.var && !l.is) { gecDoku.push(ad); coz(yd(ad)); } return l; };
 export function geo(ad) {
   if (GEO.has(ad)) return GEO.get(ad); const m = bilgi(ad); if (!m) throw Error('model yok: ' + ad); let o = taban + m.o; const V = m.v, al = (T_, n, c, nor) => { const a = new T_(ham.buffer.slice(o, o + V * n * T_.BYTES_PER_ELEMENT)); o += a.byteLength; return new T.BufferAttribute(a, n, nor); }, g = new T.BufferGeometry();
   const q = new Int16Array(ham.buffer.slice(o, o + V * 8)); o += V * 8; const p = new Float32Array(V * 3); for (let i = 0; i < V; i++) for (let k = 0; k < 3; k++) p[i * 3 + k] = q[i * 4 + k] / 32767 * m.m; g.setAttribute('position', new T.BufferAttribute(p, 3)); g.setAttribute('normal', al(Int8Array, 4, 0, true)); if (m.t) g.setAttribute('uv', al(Uint16Array, 2, 0, true)); else g.setAttribute('renk', al(Uint8Array, 4, 0, true));
@@ -18,7 +27,7 @@ export function geo(ad) {
 // Tek malzeme ailesi: boyalı doku, kabartma, ışıyan parça, kenar ışığı, vuruş parlaması, eriyerek yok olma
 export const ORTAK = { uZam: { value: 0 }, uKenar: { value: new T.Color('#5a7fb0') } };
 export function malzeme(ad, o = {}) {
-  const d = DOK.get(yd(ad)), m = new T.MeshStandardMaterial({ roughness: o.puruz ?? .62, metalness: 0, ...(d ? { map: d[0], normalMap: d[1] } : {}), ...o.m }); const u = m.userData.u = o.u || { uFlas: { value: new T.Color(0, 0, 0) }, uIsi: { value: o.isi ?? 1.6 }, uEri: { value: 0 }, uKG: { value: o.kenar ?? .5 }, uTon: { value: new T.Color(1, 1, 1) } };
+  const d = dokular(ad), m = new T.MeshStandardMaterial({ roughness: o.puruz ?? .62, metalness: 0, ...(d ? { map: d[0], normalMap: d[1] } : {}), ...o.m }); const u = m.userData.u = o.u || { uFlas: { value: new T.Color(0, 0, 0) }, uIsi: { value: o.isi ?? 1.6 }, uEri: { value: 0 }, uKG: { value: o.kenar ?? .5 }, uTon: { value: new T.Color(1, 1, 1) } };
   m.onBeforeCompile = s => { Object.assign(s.uniforms, u, ORTAK);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n#ifndef USE_MAP\nattribute vec4 renk; varying vec4 vRenk;\n#endif\nvarying vec3 vYer;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvYer = position;\n#ifndef USE_MAP\nvRenk = renk;\n#endif');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
@@ -48,7 +57,7 @@ diffuseColor.a *= texture2D(map, vMapUv).a;
       float kn = 1. - abs(dot(normal, normalize(vViewPosition))); totalEmissiveRadiance += uKenar * (kn * kn * kn) * uKG * (.3 + kr * 1.4) * (.55 + .45 * normal.y);`); };
   m.customProgramCacheKey = () => 'dk2'; return m;
 }
-const DMAL = new Map(); export const duz = ad => { if (!DMAL.has(ad)) DMAL.set(ad, malzeme(ad, { kenar: .22, isi: 1.7, puruz: .72 })); return DMAL.get(ad); };
+const DMAL = new Map(); export const duz = ad => { dokular(ad); if (!DMAL.has(ad)) DMAL.set(ad, malzeme(ad, { kenar: .22, isi: 1.7, puruz: .72 })); return DMAL.get(ad); };
 export function esya(ad, o = {}) { const m = new T.Mesh(geo(ad), o.mal || duz(ad)); m.castShadow = o.golge !== false; m.receiveShadow = true; if (o.s) m.scale.setScalar(o.s); return m; }
 
 // ---- Eklemli figür ----

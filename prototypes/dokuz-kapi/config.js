@@ -6,6 +6,7 @@
   seed: a(1, 1, 999, 1),
   volume: a(1.15, 0, 1.5, .05),            // efekt sesi
   muzik: a(.5, 0, 1, .02),            // müzik sesi
+  muzik_sakin: a(1100, 200, 18000, 100), // dövüş bitince müziğin tiz sınırı, Hz
   cikis: a(.72, .3, 1, .02),            // son çıkış düzeyi; tepeler bundan sonra yumuşatılır
   // ---- ekran: boy ve saydamlık Ayarlar'dan seçilir ----
   dugme_kucuk: a(.62, .4, 1, .02),     // dokunmatik düğme boyları (1 = 86 piksellik vuruş düğmesi)
@@ -14,6 +15,8 @@
   yazi_kucuk: a(.68, .5, 1, .02),      // oyun içi yazı ve gösterge boyları, telefonda
   yazi_orta: a(.8, .5, 1.2, .02),
   yazi_buyuk: a(1, .6, 1.4, .02),
+  can_cubuk: a(60, 30, 160, 2),        // düşman can çubuğunun en geniş hâli, piksel; azmanda bir buçuk katı
+  sayi_topla: a(1.5, 0, 4, .1),        // aynı düşmana art arda gelen hasar bu süre boyunca tek sayıda toplanır, sn
   yazi_genis: a(1.25, 1, 1.6, .05),    // tablet ve bilgisayarda yukarıdakilerin çarpanı
   // ---- çizim: milyon piksel tavanı; yavaşlarsa oyun çözünürlüğü kendisi indirir ----
   piksel_dokunma: a(1.5, .5, 3, .1),   // telefon ve tablet
@@ -51,6 +54,7 @@
   balta_guc: a(1, .5, 1.5, .02),
   kargi_guc: a(.78, .5, 1.5, .02),
   yay_guc: a(1.16, .5, 1.5, .02),
+  yakin_hasar: a(.84, .5, 1, .02),        // kılıç ve baltayla alınan hasar; dibinde dövüşmenin karşılığı
   bitir_menzil: a(3.1, 1, 5, .1),
   al_guc: a(.06, 0, .3, .01),          // ilk "al"ın hasar artışı; sonrakiler azalarak ekler
   al_tavan: a(1.1, .2, 4, .05),        // al gücünün yaklaştığı en yüksek hasar artışı
@@ -66,6 +70,7 @@
   d_sersem: a(.06, 0, .3, .005),       // bölüm başına sersemleme eşiği artışı
   boss_direnc: a(1.2, 1, 2, .05),      // bey her bitiricide bu kadar zor sersemler
   saldiran: a(2, 1, 5, 1),             // aynı anda saldırabilen (ilk diyar)
+  disari_bekle: a(6, 0, 20, .5),       // ekran dışındaki düşman en çok bu kadar saldırmadan bekler, sn
   saldiran_sonra: a(3, 1, 6, 1),       // ikinci diyardan sonra
   tepegoz_can: a(2300, 400, 6000, 50),
   yelbegen_can: a(7500, 600, 15000, 50),
@@ -100,5 +105,8 @@
   cark: a(2, 0, 9, 1),                 // inişte kartları yeniden çekme hakkı
   cagri: a(100, 20, 300, 5),           // çağrının dolu hâli
   cagri_dolum: a(420, 100, 2000, 20),  // çağrıyı dolduran silah hasarı
+  kolay_oner: a(15, 0, 50, 1),         // bu bölüme kadar her üç ölümde bir Umay'ın Eli önerilir
+  ders_bekle: a(7, 0, 20, .5),         // ilk oyunda düşman, oyuncu yürüyene dek en çok bu kadar bekler, sn
+  bey_kamera: a(1.9, 0, 4, .1),        // yan telefonda beyi can çubuğunun altından indiren kamera payı, m
   kolay_hasar: a(.5, .1, 1, .05),      // "Umay'ın Eli" açıkken alınan hasar çarpanı
 }; })();

@@ -3,7 +3,7 @@
 import { kayit, tune, params, yaz } from './cekirdek.js';
 import veri from './efekt.bin';
 import DONGU from './muzik.json';
-let ac, ana, efK, muK, bos, istenen = null, calan = null, sira = 0; const TA = new Map(), sonC = {}, MZ = new Map(); let ses = 0; export let kapali = false;
+let ac, ana, efK, muK, muF, hal = 1, bos, istenen = null, calan = null, sira = 0; const TA = new Map(), sonC = {}, MZ = new Map(); let ses = 0; export let kapali = false;
 const hb = new DataView(veri.buffer, veri.byteOffset, veri.byteLength).getUint32(0, true), { isaret: ISARET, ses: BAS } = JSON.parse(new TextDecoder().decode(veri.subarray(4, 4 + hb)));
 /** Bütün efektler tek mp3 içinde. Tarayıcı başa boşluk ekleyebildiği için yerler, dosyanın başındaki işaret tıkına göre bulunur */
 let cozS = 0; function coz() {
@@ -16,7 +16,7 @@ function yankiKur() { if (!ac || yanSu === yanAd) return; yanSu = yanAd; const [
 export function yanki(ad) { if (YANKI[ad]) { yanAd = ad; if (yanK) yankiKur(); } }
 /** Kameranın yeri: soldaki vuruş soldan duyulur */
 export const kulak = { x: 0 };
-export const SESLER = Object.keys(BAS); export const durum = () => ({ durum: ac?.state, muzik: istenen, calan: !!calan, sayi: ses, kapali });
+export const SESLER = Object.keys(BAS); export const durum = () => ({ durum: ac?.state, muzik: istenen, calan: !!calan, bekleyen: [...HAM.keys()].join(), sayi: ses, kapali });
 function sessizModuAs() {
   // İkisi birden: gömülü sayfada audioSession hata vermeden etkisiz kalabiliyor, o zaman sessiz döngü işi görür
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { } if (!/iP(hone|ad|od)|Macintosh/.test(navigator.userAgent) || !navigator.maxTouchPoints) return;
@@ -25,7 +25,7 @@ function sessizModuAs() {
 /** Sıkıştırıcı sesi kendiliğinden yükseltir; çok vuruş üst üste binince cızırdamasın diye tepeler yumuşakça yuvarlanır */
 function cikis(d) { const g = ac.createGain(), w = ac.createWaveShaper(), n = 4097, e = new Float32Array(n), A = 3, D = .6; for (let i = 0; i < n; i++) { const x = (i / (n - 1) * 2 - 1) * A, m = Math.abs(x); e[i] = m <= D ? x : Math.sign(x) * (D + (.95 - D) * Math.tanh((m - D) / (.95 - D))); } w.curve = e; g.gain.value = tune.cikis / A; d.connect(g).connect(w).connect(ac.destination); }
 export function uyandir() {
-  sessizModuAs(); if (!ac) { const A = window.AudioContext || window.webkitAudioContext; if (!A && !window.GAME_AUDIO) return; ac = window.GAME_AUDIO || new A({ latencyHint: 'interactive' }); ana = ac.createGain(); const sk = ac.createDynamicsCompressor(); sk.threshold.value = -10; sk.ratio.value = 5; sk.attack.value = .003; sk.release.value = .16; cikis(ana.connect(sk)); efK = ac.createGain(); muK = ac.createGain(); efK.connect(ana); muK.connect(ana); yanK = yanG = null; yanSu = ''; yanI = {}; if (ac.createConvolver) { yanK = ac.createConvolver(); yanK.normalize = false; yanG = ac.createGain(); yanK.connect(yanG).connect(efK); yankiKur(); } sesAyar(1); if (!TA.size) coz(); if (istenen) { const m = istenen; istenen = null; muzik(m); } }
+  sessizModuAs(); if (!ac) { const A = window.AudioContext || window.webkitAudioContext; if (!A && !window.GAME_AUDIO) return; ac = window.GAME_AUDIO || new A({ latencyHint: 'interactive' }); ana = ac.createGain(); const sk = ac.createDynamicsCompressor(); sk.threshold.value = -10; sk.ratio.value = 5; sk.attack.value = .003; sk.release.value = .16; cikis(ana.connect(sk)); efK = ac.createGain(); muK = ac.createGain(); efK.connect(ana); if (ac.createBiquadFilter) { muF = ac.createBiquadFilter(); muF.type = 'lowpass'; muF.Q.value = .3; muF.frequency.value = halF(); muK.connect(muF).connect(ana); } else muK.connect(ana); yanK = yanG = null; yanSu = ''; yanI = {}; if (ac.createConvolver) { yanK = ac.createConvolver(); yanK.normalize = false; yanG = ac.createGain(); yanK.connect(yanG).connect(efK); yankiKur(); } sesAyar(1); if (!TA.size) coz(); if (istenen) { const m = istenen; istenen = null; muzik(m); } }
   if (ac.state !== 'running') { ac.resume?.().catch?.(() => { }); const b = ac; clearTimeout(takT); takT = setTimeout(() => { if (ac === b && b.state !== 'running' && !document.hidden && ++takil > 1) yenidenKur(); }, 700); } else takil = 0; if (calan?.e?.paused) calan.e.play().catch(() => { });
 }
 /** Telefon ses motorunu askıda bıraktıysa eskisini kapat; sonraki dokunuş yenisini kurar */
@@ -46,11 +46,16 @@ export function cal(ad, { v = 1, hiz = 1, gec = 0, x, kuru } = {}) {
   if (!BAS[ad]) throw Error('ses yok: ' + ad); const L = TA.get(ad); if (!L || !ac || ac.state !== 'running' || !(v > 0)) return; const t = ac.currentTime + gec; if (Math.abs(t - (sonC[ad] ?? -1)) < .035 || sira > 30) return; sonC[ad] = t; ses++; let k = Math.random() * L.length | 0; if (L.length > 1 && k === sonV[ad]) k = (k + 1) % L.length; sonV[ad] = k;
   const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = L[k]; s.playbackRate.value = hiz * (.95 + Math.random() * .1); g.gain.value = v * (.9 + Math.random() * .2); s.connect(g); let u = g; if (x !== undefined && ac.createStereoPanner) { u = ac.createStereoPanner(); u.pan.value = Math.max(-.7, Math.min(.7, (x - kulak.x) / 14)); g.connect(u); } u.connect(efK); if (yanK && !kuru) u.connect(yanK); sira++; s.onended = () => { sira--; g.disconnect(); if (u !== g) u.disconnect(); }; s.start(t);
 }
-const getir = ad => { if (!MZ.has(ad)) { if (MZ.size > 2) for (const k of MZ.keys()) if (k !== istenen && k !== calan?.ad) { MZ.delete(k); break; } MZ.set(ad, fetch(`ses/${ad}.mp3`).then(r => r.ok ? r.arrayBuffer() : Promise.reject(Error('yok'))).then(b => new Promise((t, h) => ac.decodeAudioData(b, t, h))).catch(() => { MZ.delete(ad); return null; })); } return MZ.get(ad); };
+/** Sıradaki bölümün parçası arkada iner ve çözülmeden (0,9 MB) bekler; çözülmüşü 20 MB'ı aşar. Aynı anda en çok bir parça bekler */
+const HAM = new Map(), indir = ad => fetch(`ses/${ad}.mp3`).then(r => r.ok ? r.arrayBuffer() : Promise.reject(Error('yok')));
+export function hazirla(ad) { if (location.protocol === 'file:' || MZ.has(ad) || HAM.has(ad)) return; HAM.clear(); const p = indir(ad); HAM.set(ad, p); p.catch(() => { if (HAM.get(ad) === p) HAM.delete(ad); }); }
+const getir = ad => { if (!MZ.has(ad)) { if (MZ.size > 1) for (const k of MZ.keys()) if (k !== istenen && k !== calan?.ad) { MZ.delete(k); break; } const h = HAM.get(ad); HAM.delete(ad); MZ.set(ad, (h ? h.catch(() => indir(ad)) : indir(ad)).then(b => new Promise((t, h) => ac.decodeAudioData(b, t, h))).catch(() => { MZ.delete(ad); return null; })); } return MZ.get(ad); };
 const sondur = c => { if (!c) return; if (c.e) { c.e.pause(); c.e.src = ''; return; } c.g.gain.cancelScheduledValues(ac.currentTime); c.g.gain.setTargetAtTime(0, ac.currentTime, .45); try { c.s.stop(ac.currentTime + 2.5); } catch { } };
 export async function muzik(ad) {
   if (istenen === ad) return; istenen = ad; if (!ac) return; sondur(calan); calan = null; if (!ad) return; let b = null; if (location.protocol !== 'file:') b = await getir(ad); if (istenen !== ad) return;
   if (!b) { try { const e = new Audio(`ses/${ad}.mp3`); e.loop = !!DONGU[ad]; e.volume = kapali ? 0 : tune.muzik * kayit.muzik; e.play().catch(() => { }); calan = { e, ad }; } catch { } return; } const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; if (DONGU[ad]) { s.loop = true; s.loopStart = .12; s.loopEnd = .12 + DONGU[ad]; } g.gain.value = 0; g.gain.setTargetAtTime(1, ac.currentTime, .5); s.connect(g).connect(muK); s.start(); calan = { s, g, ad };
 }
+/** Dövüşte müzik açılır, sakin anlarda duvarın ardından gelir gibi boğuklaşır */
+const halF = () => hal ? 18000 : tune.muzik_sakin; export function muzikHal(v) { if (v === hal) return; hal = v; if (muF) muF.frequency.setTargetAtTime(halF(), ac.currentTime, v ? .25 : .9); }
 /** Bitirici ve ağır çekimde müzik geri çekilir */
 export function kis(v) { if (calan?.g) calan.g.gain.setTargetAtTime(v, ac.currentTime, .06); }

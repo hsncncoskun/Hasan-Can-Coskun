@@ -1,6 +1,6 @@
 // PROTOTYPE - NOT FOR PRODUCTION
 // Armağanların dövüşteki işi: üşüme, donma, kök, yara, dikenler, dönen korlar, takım ve birleşik etkiler, çağrılar
-import { T, PI, sin, cos, min, max, hypot, atan2, random, ara, yak, tune } from './cekirdek.js';
+import { T, PI, sin, cos, min, max, hypot, atan2, random, ara, yak, tune, kayit } from './cekirdek.js';
 import * as S from './sahne.js';
 import { G, arm, damga, canliD, hasarVer, patla, mermiAt, iyiles, yaz3, yavaslat, titret } from './dovus.js';
 import { takimVar, ARMAGAN, cagriMi } from './armagan.js';
@@ -100,7 +100,7 @@ export function elDegdi(d, k, ha) { const el = k.el || (k.tur === 'patlama' ? 'a
 
 // ---- Çağrılar ----
 export const cagri = () => { for (const id in G.armagan) if (cagriMi(id)) return id; return null; }, cagriHazir = () => !!cagri() && G.o.cg >= tune.cagri;
-export function cagriDol(n) { const o = G.o; if (!cagri() || o.cg >= tune.cagri) return; o.cg = min(tune.cagri, (o.cg || 0) + n * tune.cagri / tune.cagri_dolum); if (o.cg >= tune.cagri) { cal('hazir', { v: .7, hiz: .8 }); yaz3(o.x, 3, o.z, 'Çağrı hazır', '#ffe3a0', 18); } }
+export function cagriDol(n) { const o = G.o; if (!cagri() || o.cg >= tune.cagri) return; o.cg = min(tune.cagri, (o.cg || 0) + n * tune.cagri / tune.cagri_dolum); if (o.cg >= tune.cagri) { cal('hazir', { v: .7, hiz: .8 }); const on = kayit.ozelN ||= {}; if ((on.cagri = (on.cagri || 0) + 1) <= 3) yaz3(o.x, 3, o.z, 'Çağrı hazır', '#ffe3a0', 18); } }
 export function cagir() {
   const id = cagri(), o = G.o; if (!id || o.cg < tune.cagri) return false; o.cg = 0; const k = arm(id), r = { cUlgen: '#7fd0ff', cOdana: '#ff8a3a', cYelana: '#c8f2f0', cUmay: '#ffe9a8', cKizagan: '#ff5a4a', cAyaz: '#b7a8ff', cYerana: '#a6d46e' }[id]; G.istat.cagri = (G.istat.cagri || 0) + 1; G.olay('cagri', id);
   o.dok = max(o.dok, .7); yavaslat(.22); S.sars(.45); titret(45); cal('armagan', { v: .9 }); cal('ozel', { v: .8 }); S.halka(o.x, o.z, 5, r, .55, .5); S.parla(o.x, 2, o.z, r, 150); S.sac(o.x, 1, o.z, 34, { r, h: 6, yk: 8, o: .8, b: .16 }); yaz3(o.x, 3.1, o.z, ARMAGAN[id][1], r, 25); if (o.hal === 'serbest') o.f.oyna(HAREKET.karsiladi);

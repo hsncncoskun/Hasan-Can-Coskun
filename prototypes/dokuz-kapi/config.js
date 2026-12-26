@@ -1,0 +1,93 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Question: Elli bölümlük, ölünce baştan başlayan bir iniş, her seferinde yeniden oynatıyor ve hikâyeyi merak ettiriyor mu?
+// Date: 2026-12-25
+// Bütün ayar değerleri burada; oyun bunları tune.<ad> ile her seferinde yeniden okur.
+(() => { const a = (value, min, max, step) => ({ value, min, max, step }); window.CONFIG = {
+  seed: a(1, 1, 999, 1),
+  volume: a(1.15, 0, 1.5, .05),            // efekt sesi
+  muzik: a(.5, 0, 1, .02),            // müzik sesi
+  cikis: a(.72, .3, 1, .02),            // son çıkış düzeyi; tepeler bundan sonra yumuşatılır
+  // ---- oyuncu ----
+  hiz: a(6.2, 3, 10, .1),              // m/sn
+  ivme: a(16, 4, 40, 1),               // hıza yaklaşma
+  can: a(100, 40, 250, 5),
+  atilma: a(5.2, 2, 9, .1),            // kaçınma mesafesi, m
+  atilma_sure: a(.22, .1, .5, .01),    // sn, tamamı dokunulmaz
+  atilma_bekle: a(.45, .1, 1.5, .05),  // sn
+  tampon: a(.2, .05, .4, .01),         // tuş önceden basılırsa bekletme, sn
+  hedef_mesafe: a(5, 1, 9, .25),       // yumuşak nişan, m
+  hedef_aci: a(120, 30, 240, 5),       // yumuşak nişan, derece
+  karsila_tam: a(.2, .05, .4, .01),    // tam karşılama penceresi, sn
+  karsila_sure: a(.45, .2, 1, .05),    // kalkan süresi, sn
+  karsila_kes: a(.6, 0, 1, .05),       // geç karşılamada kesilen hasar oranı
+  hasar_sonrasi: a(.6, .1, 1.5, .05),  // vurulunca dokunulmazlık, sn
+  enerji: a(100, 50, 200, 5),
+  enerji_vurus: a(9, 1, 30, 1),        // vuruş başına
+  enerji_ozel: a(50, 10, 100, 5),      // özel vuruşun bedeli
+  // ---- his ----
+  durma: a(1, 0, 2, .05),              // vuruşta anlık durma çarpanı
+  sarsinti: a(1, 0, 2, .05),
+  kamera_uzaklik: a(1, .6, 1.6, .02),
+  lamba: a(26, 0, 80, 1),
+  agir_cekim: a(.28, .05, 1, .01),     // tam karşılama ve bitiricide zaman hızı
+  // ---- sersemletme ve bitirici ----
+  sersem_sure: a(4, 1, 8, .25),        // sn
+  sersem_azalma: a(5, 0, 30, 1),       // sn başına
+  karsila_sersem: a(60, 10, 150, 5),
+  duvar_sersem: a(28, 0, 100, 2),
+  duvar_hasar: a(14, 0, 60, 1),
+  kilic_guc: a(1.04, .5, 1.5, .02),       // silahların hasar dengesi
+  balta_guc: a(1, .5, 1.5, .02),
+  kargi_guc: a(.78, .5, 1.5, .02),
+  yay_guc: a(1.16, .5, 1.5, .02),
+  bitir_menzil: a(3.1, 1, 5, .1),
+  al_guc: a(.06, 0, .3, .01),          // ilk "al"ın hasar artışı; sonrakiler azalarak ekler
+  al_tavan: a(1.1, .2, 4, .05),        // al gücünün yaklaştığı en yüksek hasar artışı
+  al_can: a(12, 0, 50, 1),
+  boss_bitir: a(.05, .02, .5, .01),    // bossa bitiricinin can oranı
+  azman_bitir: a(.25, .05, 1, .05),   // azmana bitiricinin can oranı; altına inince ölür
+  // ---- düşman ----
+  d_can: a(1.25, .3, 3, .05),
+  d_hasar: a(1.1, .2, 3, .05),
+  d_hiz: a(1, .5, 1.6, .05),
+  d_artis: a(.2, 0, .3, .005),       // bölüm başına can artışı
+  d_hasar_artis: a(.07, 0, .2, .005),  // bölüm başına hasar artışı
+  d_sersem: a(.06, 0, .3, .005),       // bölüm başına sersemleme eşiği artışı
+  boss_direnc: a(1.2, 1, 2, .05),      // bey her bitiricide bu kadar zor sersemler
+  saldiran: a(2, 1, 5, 1),             // aynı anda saldırabilen (ilk diyar)
+  saldiran_sonra: a(3, 1, 6, 1),       // ikinci diyardan sonra
+  tepegoz_can: a(2300, 400, 6000, 50),
+  yelbegen_can: a(7500, 600, 15000, 50),
+  temir_can: a(12000, 800, 30000, 50),
+  altin_can: a(18000, 1000, 50000, 50),
+  erlik_can: a(42000, 1000, 80000, 50),
+  azman_can: a(6, 1.5, 10, .1),      // azmanın can çarpanı
+  azman_boy: a(1.32, 1, 1.8, .02),
+  azman_hasar: a(1.2, 1, 2, .05),
+  dirilme: a(3.4, 1.5, 6, .1),         // Kurgan Bekçisi yerde kaç sn kalır
+  dirilme_can: a(.4, .1, 1, .05),
+  // ---- bölümler ----
+  dalga: a(4.3, 1, 8, .1),             // ilk diyarda bir dalganın bütçesi
+  dalga_diyar: a(.85, 0, 2, .05),      // diyar başına bütçe artışı
+  dalga_bolum: a(.22, 0, .6, .02),      // bölüm başına bütçe artışı
+  sinav_sure: a(32, 15, 90, 1),        // "dayan" sınavı, sn
+  olay_sans: a(.34, 0, 1, .02),        // kapılardan birinin karşılaşma olma olasılığı
+  konak_can: a(.35, 0, 1, .05),        // konaktaki ateşin yenilediği can oranı
+  bey_can: a(.4, 0, 1, .05),           // bey yenilince yenilenen can oranı
+  // ---- ödül ----
+  oda_can: a(35, 0, 100, 5),           // can ödülü
+  oda_kut: a(20, 5, 80, 5),
+  oda_oz: a(12, 2, 40, 1),             // can özünün en yüksek cana eklediği
+  oda_akce: a(35, 5, 150, 5),
+  akce_dus: a(.8, 0, 4, .1),           // düşmandan düşen akçe çarpanı
+  fiyat: a(1, .3, 3, .05),             // Çerçi'nin fiyat çarpanı
+  fiyat_diyar: a(.22, 0, 1, .02),      // diyar başına zam
+  kadim_sans: a(.08, 0, .5, .01),
+  // ---- armağan ----
+  kart: a(4, 2, 4, 1),                 // seçimde kart sayısı
+  birlesik: a(.6, 0, 1, .05),          // uygun birleşik gücün karta çıkma olasılığı
+  cark: a(2, 0, 9, 1),                 // inişte kartları yeniden çekme hakkı
+  cagri: a(100, 20, 300, 5),           // çağrının dolu hâli
+  cagri_dolum: a(420, 100, 2000, 20),  // çağrıyı dolduran silah hasarı
+  kolay_hasar: a(.5, .1, 1, .05),      // "Umay'ın Eli" açıkken alınan hasar çarpanı
+}; })();

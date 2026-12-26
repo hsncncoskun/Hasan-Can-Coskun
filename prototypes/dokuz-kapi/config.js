@@ -52,6 +52,7 @@
   balta_guc: a(1, .5, 1.5, .02),
   kargi_guc: a(.78, .5, 1.5, .02),
   yay_guc: a(1.16, .5, 1.5, .02),
+  yakin_hasar: a(.84, .5, 1, .02),        // kılıç ve baltayla alınan hasar; dibinde dövüşmenin karşılığı
   bitir_menzil: a(3.1, 1, 5, .1),
   al_guc: a(.06, 0, .3, .01),          // ilk "al"ın hasar artışı; sonrakiler azalarak ekler
   al_tavan: a(1.1, .2, 4, .05),        // al gücünün yaklaştığı en yüksek hasar artışı

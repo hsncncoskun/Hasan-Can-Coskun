@@ -215,3 +215,136 @@
   model: "FLUX.2 klein, TRELLIS-image-large"
   date: 2026-12-25
   ships: true
+
+- path: gorsel/yelbegen.webp
+  origin: ai
+  tool: "kaynak/varliklar.py"
+  model: "FLUX.2 klein"
+  date: 2026-12-26
+  ships: true
+
+- path: gorsel/temir.webp
+  origin: ai
+  tool: "kaynak/varliklar.py"
+  model: "FLUX.2 klein"
+  date: 2026-12-26
+  ships: true
+
+- path: gorsel/altin.webp
+  origin: ai
+  tool: "kaynak/varliklar.py"
+  model: "FLUX.2 klein"
+  date: 2026-12-26
+  ships: true
+
+- path: gorsel/cerci.webp
+  origin: ai
+  tool: "kaynak/varliklar.py"
+  model: "FLUX.2 klein"
+  date: 2026-12-26
+  ships: true
+
+- path: gorsel/h_gol.webp
+  origin: ai
+  tool: "kaynak/varliklar.py"
+  model: "FLUX.2 klein"
+  date: 2026-12-26
+  ships: true
+
+- path: gorsel/h_buz.webp
+  origin: ai
+  tool: "kaynak/varliklar.py"
+  model: "FLUX.2 klein"
+  date: 2026-12-26
+  ships: true
+
+- path: gorsel/h_kapi.webp
+  origin: ai
+  tool: "kaynak/varliklar.py"
+  model: "FLUX.2 klein"
+  date: 2026-12-26
+  ships: true
+
+- path: gorsel/h_uyan.webp
+  origin: ai
+  tool: "kaynak/varliklar.py"
+  model: "FLUX.2 klein"
+  date: 2026-12-26
+  ships: true
+
+- path: gorsel/h_dev.webp
+  origin: ai
+  tool: "kaynak/varliklar.py"
+  model: "FLUX.2 klein"
+  date: 2026-12-26
+  ships: true
+
+- path: gorsel/h_ay.webp
+  origin: ai
+  tool: "kaynak/varliklar.py"
+  model: "FLUX.2 klein"
+  date: 2026-12-26
+  ships: true
+
+- path: gorsel/h_terazi.webp
+  origin: ai
+  tool: "kaynak/varliklar.py"
+  model: "FLUX.2 klein"
+  date: 2026-12-26
+  ships: true
+
+- path: gorsel/h_han.webp
+  origin: ai
+  tool: "kaynak/varliklar.py"
+  model: "FLUX.2 klein"
+  date: 2026-12-26
+  ships: true
+
+- path: gorsel/h_taht.webp
+  origin: ai
+  tool: "kaynak/varliklar.py"
+  model: "FLUX.2 klein"
+  date: 2026-12-26
+  ships: true
+
+- path: gorsel/h_unut.webp
+  origin: ai
+  tool: "kaynak/varliklar.py"
+  model: "FLUX.2 klein"
+  date: 2026-12-26
+  ships: true
+
+- path: ses/buz.mp3
+  origin: ai
+  tool: "ACE-Step, ffmpeg"
+  model: "ACE-Step 1.5"
+  date: 2026-12-26
+  ships: true
+
+- path: ses/kurgan.mp3
+  origin: ai
+  tool: "ACE-Step, ffmpeg"
+  model: "ACE-Step 1.5"
+  date: 2026-12-26
+  ships: true
+
+- path: ses/yelbegen.mp3
+  origin: ai
+  tool: "ACE-Step, ffmpeg"
+  model: "ACE-Step 1.5"
+  date: 2026-12-26
+  ships: true
+
+- path: ses/temir.mp3
+  origin: ai
+  tool: "ACE-Step, ffmpeg"
+  model: "ACE-Step 1.5"
+  date: 2026-12-26
+  ships: true
+
+- path: ses/altin.mp3
+  origin: ai
+  tool: "ACE-Step, ffmpeg"
+  model: "ACE-Step 1.5"
+  date: 2026-12-26
+  ships: true

@@ -53,6 +53,8 @@ export const izdus = (x, y, z) => { vb.set(x, y, z).project(kamera); return [(vb
 export const TEMA = {
   ev: { ad: 'Kök Evi', doku: 'z_ev', madalyon: 'm_kok', duvar: 'duvar_kok', sutun: 'sutun_kok', sis: '#110f14', gok: ['#a9b4c0', '#4a3420', 1.35], gun: ['#ffdf9e', 3.0], lamba: '#ffb45a', kenar: '#ffd28a', bosluk: '#3a2a10', esya: ['kok', 'balbal', 'kupa'], ek: '#ffc766', ortam: .5, huzme: .16, dos: 6 },
   kok: { ad: 'Kök Derinliği', doku: 'z_kok', madalyon: 'm_kok', duvar: 'duvar_kok', sutun: 'sutun_kok', sis: '#0c1118', gok: ['#7fa8c0', '#33243a', 1.55], gun: ['#ffe6c4', 2.4], lamba: '#ffab5a', kenar: '#4fb8b0', bosluk: '#0d3b44', esya: ['kok', 'kaya', 'balbal', 'kupa', 'kemik'], ek: '#2fb3ae', huzme: .1 },
+  buz: { ad: 'Donmuş Göl', doku: 'z_buz', madalyon: 'm_buz', duvar: 'duvar_buz', sutun: 'sutun_buz', sis: '#0a121e', gok: ['#9cc4ea', '#22304e', 1.5], gun: ['#dcecff', 2.3], lamba: '#7fd4ff', kenar: '#9fdcff', bosluk: '#0f3a5c', esya: ['buzdik', 'buzdik', 'kaya', 'balbal', 'kemik'], ek: '#9fdcff', huzme: .12 },
+  kurgan: { ad: 'Altın Kurgan', doku: 'z_kurgan', madalyon: 'm_kurgan', duvar: 'duvar_kurgan', sutun: 'sutun_kurgan', sis: '#130c12', gok: ['#b09a88', '#3e2030', 1.4], gun: ['#ffdca0', 2.7], lamba: '#ffc04a', kenar: '#ffcf7a', bosluk: '#4a2410', esya: ['hazine', 'kupa', 'balbal', 'tug', 'kemik'], ek: '#ffcf6a', huzme: .13 },
   demir: { ad: 'Demir Ova', doku: 'z_demir', madalyon: 'm_demir', duvar: 'duvar_demir', sutun: 'sutun_demir', sis: '#150a0c', gok: ['#a08098', '#4a1c18', 1.45], gun: ['#ffc79a', 2.5], lamba: '#ff5a22', kenar: '#ff7a4a', bosluk: '#6a1c08', esya: ['kaya', 'kemik', 'davul', 'tug', 'kupa'], ek: '#ff6a2a', huzme: .07 },
   saray: { ad: 'Kara Saray', doku: 'z_saray', madalyon: 'm_saray', duvar: 'duvar_saray', sutun: 'sutun_saray', sis: '#070a10', gok: ['#6c86a8', '#1c2230', 1.6], gun: ['#dfe8ff', 2.2], lamba: '#6dffb0', kenar: '#6dffb0', bosluk: '#0a4030', esya: ['dikit', 'kemik', 'dikit', 'tug', 'kupa'], ek: '#7dffb0', huzme: .08 },
 };
@@ -113,6 +115,7 @@ export function odaKur(o) {
   huzMal.uniforms.r.value.set(t.gun[0]); huzMal.uniforms.g.value = t.huzme; for (let i = 0; i < 4; i++) { const h = new T.Mesh(huzG, huzMal); h.position.set((-.7 + i * .46 + rng() * .12) * a, 0, (-.62 + rng() * .5) * b); h.scale.set(1.6 + rng() * 1.6, 11, 1); h.rotation.set(-.25, .1, -.5); h.renderOrder = 7; h.userData.huz = 1; G.add(h); }
   if (o.ek) o.ek(G); return G;
 }
+export function alevKoy(g, x, z, y = .2, s = 1) { const f = new T.Mesh(alevG, alevMal); f.position.set(x, y, z); f.scale.setScalar(s); f.frustumCulled = false; g.add(f); oda.alev.push([x, z]); }
 export function kapiSimge(k, tuval, renk) { const t = new T.CanvasTexture(tuval); t.colorSpace = T.SRGBColorSpace; t.userData.atik = 1; const m = new T.Mesh(new T.PlaneGeometry(1.7, 1.7), new T.MeshBasicMaterial({ map: t, transparent: true, depthTest: false, fog: false })); m.userData.atik = 1; m.position.set(0, 1.9, 1.0); m.rotation.x = -.62; m.renderOrder = 9; m.material.opacity = 0; k.g.add(m); k.simge = m; k.iM.color.set(renk); }
 export const zeminParla = v => ZU.uParla.value = v;
 export function odaAdim(dt) {

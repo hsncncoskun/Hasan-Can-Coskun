@@ -7,8 +7,9 @@ import { Figur, varlikYukle, butunDoku } from './figur.js';
 import { n as PARCA } from './varlik.json';
 import { G, silahDegis } from './dovus.js';
 import { TUR } from './dusman.js';
-import { R, eveGit, inisAdim, kapiyaGir, inisBasla, gecis } from './inis.js';
+import { R, eveGit, inisAdim, kapiyaGir, inisBasla, gecis, devamEt, beyDiz, yolSil } from './inis.js';
 import { SILAH } from './silahlar.js';
+import { OLAY } from './karsilasma.js';
 import * as U from './arayuz.js';
 import * as A from './armagan.js';
 import * as V from './dovus.js';
@@ -17,13 +18,13 @@ import { cal, muzik, uyandir, sustur, kapali, durum, kis } from './ses.js';
 const olaylar = []; let sahne = 'title', kare = 0; const sahneYap = a => { sahne = a; document.body.dataset.sahne = a; U.gorunum(); };
 G.olay = (a, ...v) => {
   olaylar.push([a, +G.t.toFixed(2), typeof v[0] === 'string' || typeof v[0] === 'number' ? v[0] : v[0]?.tur || '']); if (olaylar.length > 400) olaylar.shift();
-  if (a === 'oldu') { kayit.olum++; kayit.sonOlum = G.oldu.tur; yaz(kayit); G.bek = { t: 2.1, f: () => { sahneYap('over'); muzik('ev'); U.olduAc(() => { sahneYap('play'); gecis(() => eveGit()); }); } }; }
-  if (a === 'bitir') { kis(.25); G.kisT = .9; if (v[1].son && v[1].tur === 'erlik') { G.secim = v[0]; kayit.zafer++; kayit.sonOlum = ''; yaz(kayit); G.bek = { t: 2.8, f: () => { sahneYap('results'); muzik('son'); U.sonAc(G.secim, () => { sahneYap('play'); gecis(() => eveGit()); }); } }; } }
+  if (a === 'oldu') { kayit.olum++; kayit.sonOlum = G.oldu.tur; kayit.yol = null; yaz(kayit); G.bek = { t: 2.1, f: () => { sahneYap('over'); muzik('ev'); U.olduAc(() => { sahneYap('play'); gecis(() => eveGit()); }); } }; }
+  if (a === 'bitir') { kis(.25); G.kisT = .9; if (v[1].boss && v[1].son) { const b = kayit.bey[v[1].tur] ||= { gor: 1, yen: 0 }; b.yen++; yaz(kayit); } if (v[1].son && v[1].tur === 'erlik') { G.secim = v[0]; kayit.zafer++; kayit.sonOlum = ''; kayit.sonSecim = v[0]; kayit.sonlar[v[0]] = (kayit.sonlar[v[0]] || 0) + 1; kayit.yol = null; yaz(kayit); G.bek = { t: 2.8, f: () => { sahneYap('results'); muzik('son'); U.sonAc(G.secim, () => { sahneYap('play'); gecis(() => eveGit()); }); } }; } }
   if (a === 'karsila') { kis(.4); G.kisT = .5; } if (a === 'enerjiyok' && !G.enSoz) { G.enSoz = 1; U.bildir('Gücün dolmadı', 'Vurdukça turkuaz çubuk dolar. Yarıyı geçince özel vuruş hazırdır.'); }
-  if (a === 'sersem' && !kayit.gorulen.includes('bitirici')) { kayit.gorulen.push('bitirici'); U.bildir('Düşman sersemledi', 'Yanına git. Canını AL, silahın bu iniş boyunca güçlenir. SAL, Ulukayın büyür.'); G.uzun = v[0]; if (v[0]) v[0].sersemT = 9; } if (a === 'sonsersem') U.bildir(v[0].ad + ' diz çöktü', 'Yanına git ve kararını ver.'); if (a === 'kut' || a === 'silah') yaz(kayit);
+  if (a === 'sersem' && !kayit.gorulen.includes('bitirici')) { kayit.gorulen.push('bitirici'); U.bildir('Düşman sersemledi', 'Yanına git. Canını AL, silahın bu iniş boyunca güçlenir. SAL, Ulukayın büyür.'); G.uzun = v[0]; if (v[0]) v[0].sersemT = 9; } if (a === 'sonsersem') beyDiz(v[0]); if (a === 'kut' || a === 'silah') yaz(kayit);
 };
-function duraklat() { if (sahne !== 'play' || U.acik()) return; sahneYap('pause'); cal('ac', { v: .5 }); kis(.35); U.durAc(() => { sahneYap('play'); kis(1); }, () => { sahneYap('play'); gecis(() => eveGit()); }); }
-function basla() { U.kapat(); sahneYap('play'); uyandir(); cal('sec', { v: .8 }); gecis(() => { kayitBasi(); }); } const kayitBasi = () => eveGit(true);
+function duraklat() { if (sahne !== 'play' || U.acik()) return; sahneYap('pause'); cal('ac', { v: .5 }); kis(.35); U.durAc(() => { sahneYap('play'); kis(1); }, () => { sahneYap('play'); yolSil(); gecis(() => eveGit()); }); }
+function basla() { U.kapat(); sahneYap('play'); uyandir(); cal('sec', { v: .8 }); gecis(() => { kayitBasi(); }); } const kayitBasi = () => { yolSil(); eveGit(true); }; function devam() { U.kapat(); sahneYap('play'); uyandir(); cal('sec', { v: .8 }); gecis(devamEt); }
 document.addEventListener('visibilitychange', () => { if (document.hidden) { basili.clear(); duraklat(); } });
 document.getElementById('game').addEventListener('webglcontextlost', () => { olaylar.push(['cizimkaybi']); basili.clear(); duraklat(); });
 // ---- Adım ----
@@ -52,7 +53,7 @@ function dongu() {
 let hataN = 0; const hata = e => { olaylar.push(['hata', String(e?.stack || e)]); if (hataN++ < 5) console.error(e); };
 // ---- Açılış ----
 export function ac() {
-  S.boyut(); S.dokulariYukle(); tohumla(+params.get('seed') || tune_seed()); const sc = params.get('scene'); if (sc === 'figures') { sahneYap('figures'); figurler(); } else { eveGit('sessiz'); sahneYap('title'); S.kam.x = S.kam.hx = -1; S.kam.z = S.kam.hz = -2.2; R.baslik = null; U.baslikAc(basla); if (sc === 'play') { U.kapat(); sahneYap('play'); eveGit(true); } muzik('ev'); }
+  S.boyut(); S.dokulariYukle(); tohumla(+params.get('seed') || tune_seed()); const sc = params.get('scene'); if (sc === 'figures') { sahneYap('figures'); figurler(); } else { eveGit('sessiz'); sahneYap('title'); S.kam.x = S.kam.hx = -1; S.kam.z = S.kam.hz = -2.2; R.baslik = null; U.baslikAc(basla, devam); if (sc === 'play') { U.kapat(); sahneYap('play'); eveGit(true); } muzik('ev'); }
   S.kameraAdim(.016, true); S.ciz3(); document.fonts?.load('800 20px Grenze', 'ğşıİ').catch(() => { }); document.fonts?.load('800 20px Alegreya', 'ğşıİ').catch(() => { }); const y = document.getElementById('yukleniyor'); y.classList.add('bitti'); setTimeout(() => y.remove(), 600); son = clock.now(); if (manuel) ciz(0); else requestAnimationFrame(dongu);
   if ('serviceWorker' in navigator && location.protocol === 'https:' && !params.has('scene')) navigator.serviceWorker.register('sw.js').catch(() => { });
 }
@@ -62,7 +63,7 @@ const oyun = {
   events: olaylar, press(k) { vurulan.add(k); dispatchEvent(new KeyboardEvent('keydown', { code: k, key: k })); basili.delete(k); }, hold(k, v = true) { v ? basili.add(k) : basili.delete(k); }, step(n = 1) { for (let i = 0; i < n; i++) adim(STEP); ciz(STEP * n); }, hizli(n) { for (let i = 0; i < n; i++) adim(STEP); }, G, R, S, kayit,
   yeniFigur(ad) { const q = TUR[ad], f = new Figur(q ? q.model : ad, { s: q ? q.s : 1, dur: q ? q.dur : {}, isi: q?.isi, yuru: q?.yuru }); if (q?.silah) f.silahTak(q.silah[0], 'R', q.silah[1], q.silah[2]); if (q?.silahL) f.silahTak(q.silahL, 'L', .4, 1.1); return pelTak(f); },
   pozla(f, tur, t) { f.birak(); f.gecis = 1; f.hiz = 0; const v = SILAH[G.o.silah], h = { h0: v.hafif[0], h1: v.hafif[1 % v.hafif.length], h2: v.hafif[2 % v.hafif.length], agir: v.agir, ozel: v.ozel }[tur]; if (tur === 'kos') { f.hiz = f.yuru.tam || 4; f.faz = t; f.adimla(1e-4, f.hiz); } else if (h) { f.oyna(h.har); f.gecis = 1; f.adimla(t, 0); f.gecis = 1; f.adimla(1e-5, 0); } else if (TUR[tur.split(':')[0]]) { const s = TUR[tur.split(':')[0]].sal[+tur.split(':')[1]]; f.oyna(s.har); f.gecis = 1; f.adimla(t, 0); f.adimla(1e-5, 0); } else f.adimla(1e-4, 0); f.gecis = 1; f.adimla(1e-5, tur === 'kos' ? f.yuru.tam || 4 : 0); },
-  kapiyaGir, inisBasla, eveGit, silahDegis, U, A, V, P,
+  kapiyaGir, inisBasla, devamEt, eveGit, OLAY, D: V, silahDegis, U, A, V, P,
 };
 window.onerror = (m, s, l, k, e) => { olaylar.push(['hata', String(e?.stack || m)]); };
 // ---- Yükleme: model parçaları sırayla iner, çubuk dolar ----

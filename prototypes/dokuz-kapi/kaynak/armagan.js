@@ -1,7 +1,8 @@
 // PROTOTYPE - NOT FOR PRODUCTION
 // Armağanlar: yedi tanrı, altışar güç ve birer çağrı; takımlar, birleşik güçler. k: nadirlik çarpanı, sev: aynı armağan yeniden alınınca artar
 import { rng, karistir, agirlikli, tune } from './cekirdek.js';
-import { G, damga, maxCan, atHakki } from './dovus.js';
+import { G, damga, maxCan, atHakki, dal } from './dovus.js';
+import { DIYAR } from './diyar.js';
 import { SILAH } from './silahlar.js';
 export const TANRI = {
   ulgen: { ad: 'Ülgen', san: 'Göğün efendisi', renk: '#7fd0ff', ikon: 'yanki', soz: ['Gök seni görüyor. Al bunu.', 'Yıldırımım yerin altına da iner.', 'Erlik benim kardeşimdir. Yine de sen haklısın.'] },
@@ -50,19 +51,22 @@ export function fark(id, eski, yeni) { const r = /(%?\d+(?:,\d)?)/, a = acikla(i
 export const kunye = id => { const g = ARMAGAN[id], d = BIRLESIK[id]; if (g) return { ad: g[1], renk: TANRI[g[0]].renk, tip: g[3] }; if (d) return { ad: d[1], renk: BRK, tip: 'Birleşik: ' + d[0].map(t => TANRI[t].ad).join(' ve ') }; const q = SILAH[G.o.silah].damga.find(x => x[0] === id); return { ad: q?.[1] || '', renk: '#e0a860', tip: q?.[3] || 'Damga', soz: q?.[2] }; };
 /** Bir tanrıdan dört kart. Uygun birleşik güç varsa biri o olabilir */
 export function kartlar(tanri, kadim, say = tune.kart) {
-  const l = karistir(Object.keys(ARMAGAN).filter(i => ARMAGAN[i][0] === tanri)).slice(0, say).map(id => { const v = G.armagan[id], r = rng(), kat = kadim ? 2 : Math.max(v ? KAT.findIndex(x => x[1] === v.k) : 0, r < .1 + G.kapi * .015 ? 2 : r < .42 + G.kapi * .02 ? 1 : 0); return { tur: 'armagan', id, ad: ARMAGAN[id][1], kat, yeni: { k: KAT[kat][1], sev: v ? v.sev + 1 : 1 }, tanri }; });
+  const l = karistir(Object.keys(ARMAGAN).filter(i => ARMAGAN[i][0] === tanri)).slice(0, say).map(id => { const v = G.armagan[id], r = rng(), kat = kadim ? 2 : Math.max(v ? KAT.findIndex(x => x[1] === v.k) : 0, r < tune.kadim_sans + Math.min(.2, G.kapi * .005) + .04 * dal('armagan') ? 2 : r < .4 + Math.min(.3, G.kapi * .01) ? 1 : 0); return { tur: 'armagan', id, ad: ARMAGAN[id][1], kat, yeni: { k: KAT[kat][1], sev: v ? v.sev + 1 : 1 }, tanri }; });
   const d = Object.keys(BIRLESIK).filter(i => !G.armagan[i] && BIRLESIK[i][0].includes(tanri) && BIRLESIK[i][0].every(t => takim(t) > 0)); if (d.length && rng() < tune.birlesik) l[Math.floor(rng() * l.length)] = (id => ({ tur: 'birlesik', id, ad: BIRLESIK[id][1], kat: 3, yeni: { k: 1, sev: 1 }, tanri }))(d[Math.floor(rng() * d.length)]); return l;
 }
 export function armaganAl(c) {
   const o = G.o, u2 = takim('umay'); if (cagriMi(c.id)) { for (const id in G.armagan) if (cagriMi(id) && id !== c.id) delete G.armagan[id]; o.cg = tune.cagri; c.ilk = 1; } G.armagan[c.id] = { ...c.yeni, kat: c.kat }; const e = o.maxC; o.maxC = maxCan(); if (o.maxC !== e) o.can = Math.min(o.maxC, Math.max(1, o.can + o.maxC - e)); if (c.id === 'cifte') o.atHak = atHakki(); if (u2 < 4 && takim('umay') >= 4 && !G.umayHak) { G.umayHak = 1; G.yenidenHak++; }
 }
 export const damgalar = () => SILAH[G.o.silah].damga.filter(d => !damga(d[0])).map(d => ({ tur: 'damga', id: d[0], ad: d[1], soz: d[2], tip: d[3] }));
-/** Kapının üstündeki ödül: tanrı, can, damga, kut */
-export function odulSec(disi = [], kapi = G.kapi) { const o = G.o, az = o.can / o.maxC, l = [...Object.keys(TANRI).map(g => ({ t: 'tanri', g, w: takim(g) ? 1.6 : .95 })), { t: 'can', w: az < .5 ? 3 : az < .8 ? 1.3 : .2 }, { t: 'damga', w: damgalar().length && kapi > 1 ? 1.7 : 0 }, { t: 'kut', w: .8 }].filter(x => x.w && !disi.some(d => d && d.t === x.t && d.g === x.g)); return agirlikli(l, x => x.w); }
-export const odulBilgi = o => o.t === 'tanri' ? { ad: TANRI[o.g].ad, alt: 'armağanı', renk: TANRI[o.g].renk, ikon: TANRI[o.g].ikon } : { can: { ad: 'Can', alt: 'yenilenir', renk: '#9ff0a8', ikon: 'can' }, damga: { ad: 'Silah damgası', alt: 'silahını değiştirir', renk: '#e0a860', ikon: 'damga' }, kut: { ad: 'Kut', alt: 'Ulukayın için', renk: '#ffc34d', ikon: 'kut' }, tepegoz: { ad: 'Tepegöz', alt: 'bekçi', renk: '#ff5a3a', ikon: 'tepegoz' }, erlik: { ad: 'Erlik Han', alt: 'son kapı', renk: '#7dffb0', ikon: 'erlik' } }[o.t];
+/** Kapının üstündeki ödül: tanrı, can, damga, kut, öz, akçe */
+export function odulSec(disi = [], kapi = G.kapi) { const o = G.o, az = o.can / o.maxC, l = [...Object.keys(TANRI).map(g => ({ t: 'tanri', g, w: takim(g) ? 1.5 : .85 })), { t: 'can', w: az < .5 ? 4 : az < .8 ? 1.8 : .2 }, { t: 'damga', w: damgalar().length && kapi > 1 ? 1.7 : 0 }, { t: 'kut', w: .7 }, { t: 'oz', w: 1.1 }, { t: 'akce', w: .8 }].filter(x => x.w && !disi.some(d => d && d.t === x.t && d.g === x.g)); return agirlikli(l, x => x.w); }
+const OB = { can: { ad: 'Can', alt: 'yenilenir', renk: '#9ff0a8', ikon: 'can' }, damga: { ad: 'Silah damgası', alt: 'silahını değiştirir', renk: '#e0a860', ikon: 'damga' }, kut: { ad: 'Kut', alt: 'Ulukayın için', renk: '#ffc34d', ikon: 'kut' }, oz: { ad: 'Can özü', alt: 'en yüksek canın artar', renk: '#ff8f8f', ikon: 'oz' }, akce: { ad: 'Akçe', alt: 'Çerçi için', renk: '#ffd98a', ikon: 'akce' }, olay: { ad: 'Karşılaşma', alt: 'dövüş yok, seçim var', renk: '#d9c8ff', ikon: 'soru' }, konak: { ad: 'Konak', alt: 'ateş ve dükkân', renk: '#ffb45a', ikon: 'ates' } };
+const BB = { tepegoz: '#ff7a4a', yelbegen: '#bfe9ff', temir: '#ff8a3a', altin: '#ffd24a', erlik: '#7dffb0' };
+export const odulBilgi = o => o.t === 'bey' ? { ad: { tepegoz: 'Tepegöz', yelbegen: 'Yelbegen', temir: 'Temir Kağan', altin: 'Altın Han', erlik: 'Erlik Han' }[o.bey], alt: o.bey === 'erlik' ? 'son kapı' : 'diyarın beyi', renk: BB[o.bey], ikon: o.bey } : { ...(o.t === 'tanri' ? { ad: TANRI[o.g].ad, alt: o.kadim ? 'kadim armağanı' : 'armağanı', renk: TANRI[o.g].renk, ikon: TANRI[o.g].ikon } : OB[o.t]), ...(o.azman ? { alt: 'kadim armağan, azman bekliyor' } : o.sinav ? { alt: (o.t === 'tanri' ? 'armağanı' : OB[o.t].alt) + ', sınav var' } : {}) };
 
 // ---- Ulukayın'ın dalları: kalıcı güç ----
 export const DAL = {
-  kok: ['Derin Kök', 'En yüksek canın 12 artar.', [15, 30, 50, 80, 120]], govde: ['Sert Gövde', 'Hasarın %6 artar.', [15, 30, 50, 80, 120]], dal: ['Ağır Dal', 'Düşmanı %10 çabuk sersemletirsin.', [20, 45, 90]], yaprak: ['Hafif Yaprak', 'Kaçınma %12 çabuk dolar.', [20, 45, 90]],
-  halka: ['Yaş Halkası', 'Karşılama için biraz daha uzun zamanın olur.', [20, 40, 70]], recine: ['Altın Reçine', 'Salınan can %15 fazla kut verir.', [25, 50, 90]], tomurcuk: ['Yeniden Tomurcuk', 'Her inişte bir kez, ölünce ayağa kalkarsın.', [80, 180]], tohum: ['Göğün Tohumu', 'İnişe bir armağanla başlarsın.', [70]], kismet: ['Kısmet Dalı', 'Kartları bir kez daha yeniden çekersin.', [30, 70]],
+  kok: ['Derin Kök', 'En yüksek canın 12 artar.', [15, 25, 40, 60, 90, 130, 180, 240]], govde: ['Sert Gövde', 'Hasarın %6 artar.', [15, 25, 40, 60, 90, 130, 180, 240]], dal: ['Ağır Dal', 'Düşmanı %10 çabuk sersemletirsin.', [20, 45, 90, 150]], yaprak: ['Hafif Yaprak', 'Kaçınma %12 çabuk dolar.', [20, 45, 90, 150]],
+  halka: ['Yaş Halkası', 'Karşılama için biraz daha uzun zamanın olur.', [20, 40, 70, 120]], recine: ['Altın Reçine', 'Salınan can %15 fazla kut verir.', [25, 50, 90, 140]], tomurcuk: ['Yeniden Tomurcuk', 'Her inişte bir kez, ölünce ayağa kalkarsın.', [80, 180, 320]], tohum: ['Göğün Tohumu', 'İnişe bir armağanla başlarsın.', [70]], kismet: ['Kısmet Dalı', 'Kartları bir kez daha yeniden çekersin.', [30, 70, 130]],
+  kese: ['Çerçi Kesesi', 'İnişe 20 akçeyle başlarsın, düşmanlar %10 fazla akçe bırakır.', [25, 50, 90, 140]], ates: ['Ocak Başı', 'Konaktaki ateş canının %10\'unu daha yeniler.', [30, 60, 100]], armagan: ['Göğün Gözü', 'Kadim armağanlar %4 daha sık çıkar.', [60, 120, 200]],
 };

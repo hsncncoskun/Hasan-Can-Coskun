@@ -3,7 +3,7 @@
 import { pelTak } from './pelerin.js';
 import { T, clock, params, STEP, CHEAP, tune, kayit, yaz, tohumla, vurulan, basili, bas, kolOku, min, max, yak, sonGirdi, tohumOku } from './cekirdek.js';
 import * as S from './sahne.js';
-import { Figur, varlikYukle, gecDoku } from './figur.js';
+import { Figur, varlikYukle, gecDoku, dokuHazirla } from './figur.js';
 import { n as PARCA } from './varlik.json';
 import { G, silahDegis } from './dovus.js';
 import { TUR } from './dusman.js';
@@ -41,7 +41,7 @@ function adim(dt) {
 }
 // ---- Figür sahnesi ----
 let FG = [], FAD = []; function figurler() {
-  S.odaKur({ a: 15, b: 8, r: 3, tema: 'kok', sutunlar: [], kapilar: [], sus: 0 }); const l = [['aybars', -10.6, 3.2, 'Aybars'], ...['cor', 'yek', 'al', 'arcura', 'kormos'].map((t, i) => [t, -7.4 + i * 3.1, 3.2, TUR[t].ad]), ['umay', 8.3, 3.2, 'Umay Ana'], ['kam', 10.9, 3.2, 'Kam Ata'], ['tepegoz', -4.6, -3.4, 'Tepegöz'], ['erlik', 4.4, -3.4, 'Erlik Han']]; for (const [m, x, z, ad] of l) { const q = TUR[m], f = new Figur(q ? q.model : m, { s: q ? q.s : 1.05, dur: q ? q.dur : m === 'aybars' ? SILAH.kilic.dur : {}, isi: q?.isi }); if (q?.silah) f.silahTak(q.silah[0], 'R', q.silah[1], q.silah[2]); if (q?.silahL) f.silahTak(q.silahL, 'L', .4, 1.1); if (m === 'aybars') f.silahTak('kilic', 'R', .34); f.kok.position.set(x, 0, z); f.kok.rotation.y = .25; S.sahne.add(f.kok); pelTak(f); FG.push(f); FAD.push([x, z, ad]); } S.kam.hx = 0; S.kam.hz = .6; S.kam.y = .4; S.kam.hyakin = S.ekran.dik ? .4 : .7;
+  S.odaKur({ a: 15, b: 8, r: 3, tema: 'kok', sutunlar: [], kapilar: [], sus: 0 }); const l = [['aybars', -10.6, 3.2, 'Aybars'], ...['cor', 'yek', 'al', 'arcura', 'kormos'].map((t, i) => [t, -7.4 + i * 3.1, 3.2, TUR[t].ad]), ['umay', 8.3, 3.2, 'Umay Ana'], ['kam', 10.9, 3.2, 'Kam Ata'], ...['barak', 'konc', 'kiynak', 'bekci'].map((t, i) => [t, -9 + i * 4.1, -.7, TUR[t].ad]), ['ayca', 6.4, -.7, 'Ayça'], ['cerci', 9.6, -.7, 'Çerçi'], ...['tepegoz', 'yelbegen', 'temir', 'altin', 'erlik'].map((t, i) => [t, -9.6 + i * 4.8, -5.2, TUR[t].ad])]; dokuHazirla([...new Set(['z_kok', 'm_kok', 'duvar_kok', 'sutun_kok', 'canak', 'kilic', ...l.flatMap(([m]) => TUR[m] ? [TUR[m].model, TUR[m].silah?.[0], TUR[m].silahL].filter(Boolean) : [m])])], S.cizer); for (const [m, x, z, ad] of l) { const q = TUR[m], f = new Figur(q ? q.model : m, { s: q ? q.s : 1.05, dur: q ? q.dur : m === 'aybars' ? SILAH.kilic.dur : {}, isi: q?.isi }); if (q?.silah) f.silahTak(q.silah[0], 'R', q.silah[1], q.silah[2]); if (q?.silahL) f.silahTak(q.silahL, 'L', .4, 1.1); if (m === 'aybars') f.silahTak('kilic', 'R', .34); f.kok.position.set(x, 0, z); f.kok.rotation.y = .25; S.sahne.add(f.kok); pelTak(f); FG.push(f); FAD.push([x, z, ad]); } S.kam.hx = 0; S.kam.hz = .6; S.kam.y = .4; S.kam.hyakin = S.ekran.dik ? .4 : .7;
 }
 function figurYazi() { const c = S.hc; c.clearRect(0, 0, S.ekran.w, S.ekran.h); for (const [x, z, a] of FAD) { const [px, py] = S.izdus(x, 0, z + .9); c.font = '800 20px Alegreya, sans-serif'; c.textAlign = 'center'; c.lineWidth = 5; c.strokeStyle = '#0c0912'; c.strokeText(a, px, py + 22); c.fillStyle = '#ece2cd'; c.fillText(a, px, py + 22); } }
 // ---- Çizim ve kalite ----

@@ -17,6 +17,8 @@ After play: Vuruş sesleri , geçiş sesleri çok kötü. Daha gerçekçi sesler
 
 After play: Ekrandaki oyun esnasında yazılar çok büyük yer kaplıyor. Ayrıca yürüme ve vuruş butonları da çok büyük. İsteğe göre saydam veya küçük orta büyük boy yapılmalı. Ekranı yan çevirin e bazen can barları ortada kalıyor.
 
+After play: Oyun kasıyor ve bazen siyah ekran verip geri geliyor. Onları da düzeltir misin?
+
 **Pitch:** Kardeşin Ayça en altta, senin de unuttuğun bir şey var. Yeraltının beş diyarını, her birinin dokuz kapısını ve onuncusunun ardındaki beyi aş; her ölümde Ulukayın'ın köklerinde yeniden uyan ve en baştan in.
 
 **Genre:** action-roguelite + character-action, Türk ve Altay mitolojisi

@@ -15,6 +15,9 @@
   yazi_orta: a(.8, .5, 1.2, .02),
   yazi_buyuk: a(1, .6, 1.4, .02),
   yazi_genis: a(1.25, 1, 1.6, .05),    // tablet ve bilgisayarda yukarıdakilerin çarpanı
+  // ---- çizim: milyon piksel tavanı; yavaşlarsa oyun çözünürlüğü kendisi indirir ----
+  piksel_dokunma: a(1.5, .5, 3, .1),   // telefon ve tablet
+  piksel_genis: a(3.7, 1, 8.3, .1),    // bilgisayar
   // ---- oyuncu ----
   hiz: a(6.2, 3, 10, .1),              // m/sn
   ivme: a(16, 4, 40, 1),               // hıza yaklaşma

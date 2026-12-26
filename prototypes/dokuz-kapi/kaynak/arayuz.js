@@ -148,4 +148,4 @@ export function ciz(dt) {
   // Düğmelerin hâli
   bitE.classList.toggle('ac', !!(dok && bt && !acikP && o.hal !== 'bitir')); const e = !acikP ? R.yakin : null; if (e) { const s = e.ad(); if (s) { const m = (dok ? '' : 'E: ') + s; if (etB.textContent !== m) etB.textContent = m; if (etS.textContent !== (e.alt || '')) etS.textContent = e.alt || ''; } etE.classList.toggle('ac', !!s); } else etE.classList.remove('ac'); tusE.ozel.classList.toggle('sonuk', o.en < tune.enerji_ozel); tusE.kacin.classList.toggle('sonuk', o.atHak < 1); perde(w, h);
 }
-function perde(w, h) { if (R.perde > 0) { c.fillStyle = `rgba(8,6,12,${R.perde})`; c.fillRect(0, 0, w, h); } }
+function perde(w, h) { if (R.perde > 0) { c.fillStyle = `rgba(8,6,12,${R.perde})`; c.fillRect(0, 0, w, h); if (R.perde >= 1 && R.is && R.bekY > .25) yz('Kapı açılıyor', w / 2, h * .5, 24 * K, '#b9ab97', 'center', 1, 801); } }

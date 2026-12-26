@@ -122,5 +122,7 @@ export function gucAdim(dt) {
   const ac = arm('korlar') > 0 && o.hal !== 'ol'; if (!ac && !korlar) return; if (!korlar) { korlar = [0, 1].map(() => { const m = new T.Mesh(korG, korM); m.frustumCulled = false; S.sahne.add(m); return m; }); }
   korlar.forEach((m, i) => { m.visible = ac; if (!ac) return; const a = G.t * 3.6 + i * PI, x = o.x + sin(a) * 1.95, z = o.z + cos(a) * 1.95; m.position.set(x, 1, z); S.zerre(x, 1, z, { r: '#ff7a2a', b: .16, o: .28, g: -1 }); for (const d of yakin(x, z, .5)) if (!(d.korT > G.t)) { d.korT = G.t + .7; hasarVer(d, 9 * arm('korlar'), { tur: 'tanri', el: 'ates', sersem: 3 }); yak_(d); } });
 }
+/** Isınma: güçlerin malzemeleri bir kez çizilsin diye */
+export function gucIsit() { const g = new T.Group(), b = new T.Mesh(buzG, buzM); g.add(b, new T.Mesh(korG, korM)); if (!dik) dikKur(); dik.m.visible = true; return g; }
 /** Oda boşalırken: dikenler ve korlar saklanır */
 export function gucTemizle() { for (const d of G.d) coz(d, 1); if (dik) { for (const q of dik.l) q.t = 9; dik.m.visible = false; } if (korlar) for (const m of korlar) m.visible = false; const o = G.o; if (o) { o.boruT = o.antT = o.kanatT = 0; } }

@@ -21,18 +21,19 @@ G.olay = (a, ...v) => {
   olaylar.push([a, +G.t.toFixed(2), typeof v[0] === 'string' || typeof v[0] === 'number' ? v[0] : v[0]?.tur || '']); if (olaylar.length > 400) olaylar.shift();
   if (a === 'oldu') { kayit.olum++; kayit.sonOlum = G.oldu.tur; kayit.yol = null; yaz(kayit); G.bek = { t: 2.1, f: () => { sahneYap('over'); muzik('ev'); U.olduAc(() => { sahneYap('play'); gecis(() => eveGit(), -1); }); } }; }
   if (a === 'bitir') { kis(.25); G.kisT = .9; if (v[1].boss && v[1].son) { const b = kayit.bey[v[1].tur] ||= { gor: 1, yen: 0 }; b.yen++; yaz(kayit); } if (v[1].son && v[1].tur === 'erlik') { G.secim = v[0]; kayit.zafer++; kayit.sonOlum = ''; kayit.sonSecim = v[0]; kayit.sonlar[v[0]] = (kayit.sonlar[v[0]] || 0) + 1; kayit.yol = null; yaz(kayit); G.bek = { t: 2.8, f: () => { sahneYap('results'); muzik('son'); U.sonAc(G.secim, () => { sahneYap('play'); gecis(() => eveGit(), -1); }); } }; } }
-  if (a === 'karsila') { kis(.4); G.kisT = .5; } if (a === 'enerjiyok' && !G.enSoz) { G.enSoz = 1; U.bildir('Gücün dolmadı', 'Vurdukça turkuaz çubuk dolar. Yarıyı geçince özel vuruş hazırdır.'); }
-  if (a === 'sersem' && !kayit.gorulen.includes('bitirici')) { kayit.gorulen.push('bitirici'); U.bildir('Düşman sersemledi', 'Yanına git. Canını AL, silahın bu iniş boyunca güçlenir. SAL, Ulukayın büyür.'); G.uzun = v[0]; if (v[0]) v[0].sersemT = 9; } if (a === 'sonsersem') beyDiz(v[0]); if (a === 'kut' || a === 'silah') yaz(kayit);
+  if (a === 'karsila') { kis(.4); G.kisT = .5; } if (a === 'enerjiyok' && !G.enSoz) { G.enSoz = 1; U.bildir('Gücün dolmadı', 'Vurdukça turkuaz çubuk dolar. Yarıyı geçince özel vuruş hazırdır.', 1); }
+  if (a === 'sersem' && !kayit.gorulen.includes('bitirici')) { kayit.gorulen.push('bitirici'); U.bildir('Düşman sersemledi', 'Yanına git. Canını AL, silahın bu iniş boyunca güçlenir. SAL, Ulukayın büyür.', 1); G.uzun = v[0]; if (v[0]) v[0].sersemT = 9; } if (a === 'sonsersem') beyDiz(v[0]); if (a === 'kut' || a === 'silah') yaz(kayit);
 };
 function duraklat() { if (sahne !== 'play' || U.acik()) return; sahneYap('pause'); cal('ac', { v: .5 }); kis(.35); U.durAc(() => { sahneYap('play'); kis(1); }, () => { sahneYap('play'); yolSil(); gecis(() => eveGit(), -1); }); }
-function basla() { U.kapat(); sahneYap('play'); uyandir(); cal('sec', { v: .8 }); gecis(() => { kayitBasi(); }, -1); } const kayitBasi = () => { yolSil(); eveGit(true); }; function devam() { U.kapat(); sahneYap('play'); uyandir(); cal('sec', { v: .8 }); gecis(devamEt, diyarNo(kayit.yol?.k || 1)); }
+const sakla = () => { try { navigator.storage?.persist?.().catch(() => { }); } catch { } }; // tarayıcıdan kaydı silmemesini ister
+function basla() { sakla(); U.kapat(); sahneYap('play'); uyandir(); cal('sec', { v: .8 }); gecis(() => { kayitBasi(); }, -1); } const kayitBasi = () => { yolSil(); eveGit(true); }; function devam() { sakla(); U.kapat(); sahneYap('play'); uyandir(); cal('sec', { v: .8 }); gecis(devamEt, diyarNo(kayit.yol?.k || 1)); }
 document.addEventListener('visibilitychange', () => { if (document.hidden) { basili.clear(); duraklat(); } });
 // Telefon belleği sıkışınca ekran kartı bağlantısını kesebilir. Oyun durur, siyah ekran yerine bilgi görünür, bağlantı dönünce her şey yeniden yüklenir
 let kayip = null; S.cv.addEventListener('webglcontextlost', () => { olaylar.push(['cizimkaybi']); basili.clear(); duraklat(); S.kaliteAyarla(max(1, S.kalite - 1)); kayit.cz = [S.kalite, Date.now()]; yaz(kayit); if (kayip) return; kayip = document.createElement('div'); kayip.id = 'kayip'; kayip.innerHTML = '<p>Görüntü yenileniyor</p>'; document.body.append(kayip); const k = kayip; setTimeout(() => { if (kayip !== k) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'dgm ana'; b.textContent = 'Oyunu yeniden aç'; b.onclick = () => location.reload(); k.append(b); }, 6000); });
 S.cv.addEventListener('webglcontextrestored', async () => { try { S.cizimYenile(); await dokuYenile(S.cizer); await isit(); } catch (e) { hata(e); } kayip?.remove(); kayip = null; });
 // ---- Adım ----
 function adim(dt) {
-  kare++; kolOku(); U.kolGezin(); if (vurulan.has('KeyM')) { sustur(!kapali); U.bildir(kapali ? 'Ses kapalı' : 'Ses açık'); } const dursun = U.acik();
+  kare++; kolOku(); U.kolGezin(); if (vurulan.has('KeyM')) { sustur(!kapali); U.bildir(kapali ? 'Ses kapalı' : 'Ses açık', '', 1); } const dursun = U.acik();
   if (sahne === 'title') { G.t += dt; S.kam.hx = -1 + Math.sin(G.t * .13) * 2; S.kam.hz = -2.2; S.kam.hyakin = S.ekran.dik ? 1.0 : 1.2; S.kam.y = 1.6; for (const f of R.halk) f.adimla(dt); G.o?.f.adimla(dt, 0); S.odaAdim(dt); S.efektAdim(dt); S.kameraAdim(dt); vurulan.clear(); return; }
   if (sahne === 'figures') { G.t += dt; for (const f of FG) f.adimla(dt, 0); S.odaAdim(dt); S.kameraAdim(dt, true); vurulan.clear(); return; }
   if (!dursun && bas('dur') && sahne === 'play') { duraklat(); vurulan.clear(); return; }
@@ -58,18 +59,20 @@ function dongu(ts) {
   requestAnimationFrame(dongu); const t = window.GAME_CLOCK ? clock.now() : ts / 1000; let dt = t - son; son = t; if (!(dt > 0)) return; kaliteBak(dt); if (dt > .25) dt = .05; if (kayip) return;
   // Saat 1 ms'ye yuvarlanır ve titrer: 60 ve 120 Hz'de süre tam kareye oturtulur, yoksa bir kare hiç, ardındaki iki adım ilerler ve oyun takılıyor görünür. Aradaki fark birikince geri verilir
   const k = Math.round(dt * 120), d = k / 120; if (k > 0 && k < 7 && Math.abs(dt - d) < .0011) { kayma += dt - d; dt = d; if (Math.abs(kayma) > STEP) { dt += kayma; kayma = 0; } }
-  birikim = min(birikim + dt, .1); let n = 0; while (birikim >= STEP - 1e-5 && n < 5) { birikim -= STEP; n++; try { adim(STEP); } catch (e) { hata(e); } } if (n) try { ciz(n * STEP); } catch (e) { hata(e); }
+  birikim = min(birikim + dt, .1); let n = 0; while (birikim >= STEP - 1e-5 && n < 5) { birikim -= STEP; n++; try { adim(STEP); ard = 0; } catch (e) { hata(e); if (++ard === 90) bozuk(); } } if (n) try { ciz(n * STEP); } catch (e) { hata(e); }
 }
 /** ilk: yüklemede örnek bir oda ve figürlerle; yoksa (bağlantı kopup gelince) eldeki sahneyle */
 async function isit(ilk) {
   isinmaKur(true); const g = P.gucIsit(), f = []; try { if (ilk) { S.odaKur({ a: 9, b: 7, r: 3, tema: 'kok', sutunlar: [[2, 0]], kapilar: [-3, 3] }); const k = document.createElement('canvas'); k.width = k.height = 4; for (const x of S.oda.kapi) S.kapiSimge(x, k, '#ffffff'); for (const m of ['aybars', 'cor']) { const q = new Figur(m); q.silahTak('kilic', 'R', .34); if (m === 'aybars') pelTak(q); q.kok.position.set(0, 0, 0); S.sahne.add(q.kok); f.push(q); } g.add(esya('kaya'), esya('ok'), S.parilti('#ffffff')); S.kameraAdim(.016, true); } S.isitCiz(g); } finally { for (const q of f) q.birakBellek(); isinmaKur(false); P.gucTemizle(); }
 }
+/** Adım üst üste hata verirse oyun sessizce donmasın: kayıt bölümün başında durur, oradan sürer */
+let ard = 0; function bozuk() { if (document.getElementById('kayip')) return; const k = document.createElement('div'), b = document.createElement('button'); k.id = 'kayip'; k.innerHTML = '<p>Bir şey ters gitti.<br>Bölümün başından devam edebilirsin.</p>'; b.type = 'button'; b.className = 'dgm ana'; b.textContent = 'Oyunu yeniden aç'; b.onclick = () => location.reload(); k.append(b); document.body.append(k); }
 let hataN = 0; const hata = e => { olaylar.push(['hata', String(e?.stack || e)]); if (hataN++ < 5) console.error(e); };
 // ---- Açılış ----
 export function ac() {
   S.boyut(); S.dokulariYukle(); tohumla(+params.get('seed') || tune_seed()); const sc = params.get('scene'); if (sc === 'figures') { sahneYap('figures'); figurler(); } else { eveGit('sessiz'); sahneYap('title'); S.kam.x = S.kam.hx = -1; S.kam.z = S.kam.hz = -2.2; R.baslik = null; U.baslikAc(basla, devam); if (sc === 'play') { U.kapat(); sahneYap('play'); eveGit(true); } muzik('ev'); }
   S.kameraAdim(.016, true); S.ciz3(); document.fonts?.load('800 20px Grenze', 'ğşıİ').catch(() => { }); document.fonts?.load('800 20px Alegreya', 'ğşıİ').catch(() => { }); const y = document.getElementById('yukleniyor'); y.classList.add('bitti'); setTimeout(() => y.remove(), 600); son = clock.now(); if (manuel) ciz(0); else requestAnimationFrame(dongu);
-  if ('serviceWorker' in navigator && location.protocol === 'https:' && !params.has('scene')) navigator.serviceWorker.register('sw.js').catch(() => { });
+  if ('serviceWorker' in navigator && location.protocol === 'https:' && !params.has('scene')) { const eski = navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js').catch(() => { }); /* Yeni sürüm indiyse: başlıktaysa hemen açılır, oyundaysa haber verilir */ if (eski) navigator.serviceWorker.addEventListener('controllerchange', () => { if (sahne === 'title' && document.querySelectorAll('.pencere').length === 1) location.reload(); else U.bildir('Yeni sürüm indi', 'Oyunu kapatıp açınca gelir.'); }, { once: true }); }
 }
 const tune_seed = () => CONFIG.seed.value;
 const oyun = {

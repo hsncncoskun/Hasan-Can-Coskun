@@ -6,6 +6,7 @@
   seed: a(1, 1, 999, 1),
   volume: a(1.15, 0, 1.5, .05),            // efekt sesi
   muzik: a(.5, 0, 1, .02),            // müzik sesi
+  muzik_sakin: a(1100, 200, 18000, 100), // dövüş bitince müziğin tiz sınırı, Hz
   cikis: a(.72, .3, 1, .02),            // son çıkış düzeyi; tepeler bundan sonra yumuşatılır
   // ---- ekran: boy ve saydamlık Ayarlar'dan seçilir ----
   dugme_kucuk: a(.62, .4, 1, .02),     // dokunmatik düğme boyları (1 = 86 piksellik vuruş düğmesi)
@@ -100,5 +101,8 @@
   cark: a(2, 0, 9, 1),                 // inişte kartları yeniden çekme hakkı
   cagri: a(100, 20, 300, 5),           // çağrının dolu hâli
   cagri_dolum: a(420, 100, 2000, 20),  // çağrıyı dolduran silah hasarı
+  kolay_oner: a(15, 0, 50, 1),         // bu bölüme kadar her üç ölümde bir Umay'ın Eli önerilir
+  ders_bekle: a(7, 0, 20, .5),         // ilk oyunda düşman, oyuncu yürüyene dek en çok bu kadar bekler, sn
+  bey_kamera: a(1.9, 0, 4, .1),        // yan telefonda beyi can çubuğunun altından indiren kamera payı, m
   kolay_hasar: a(.5, .1, 1, .05),      // "Umay'ın Eli" açıkken alınan hasar çarpanı
 }; })();

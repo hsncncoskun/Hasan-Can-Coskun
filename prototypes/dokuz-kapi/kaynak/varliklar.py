@@ -9,7 +9,7 @@ def koy(a, b, boy, q=82):
     p = f'{R}/{a}.png'
     if not os.path.exists(p): print('yok:', a); return
     m = Image.open(p).convert('RGB'); w, h = m.size; k = 6; m = m.crop((k, k, w - k, h - k)); m.resize((round(m.width * boy / m.height), boy), Image.LANCZOS).save(f'{G}/{b}.webp', quality=q)
-for a in 'umay kam erlik tepegoz aybars ayca ulgen odana yelana kizagan ayaz yerana yelbegen temir altin cerci'.split(): koy('p_' + a, a, 560)
+for a in 'umay kam erlik tepegoz aybars ayca ulgen odana yelana kizagan ayaz yerana yelbegen temir altin cerci'.split(): koy('p_' + a + ('2' if a == 'cerci' else ''), a, 560)
 for a in 'gol uyan buz kapi dev2 ay terazi han2 taht2 unut'.split(): koy('h_' + a, 'h_' + a.rstrip('2'), 600, 80)
 koy('p_son', 'son', 1000); koy('p_kapak', 'kapak', 1200, 80)
 for a in ('grenze-latin-800', 'grenze-latin-ext-800', 'alegreya-sans-latin-500', 'alegreya-sans-latin-ext-500', 'alegreya-sans-latin-800', 'alegreya-sans-latin-ext-800'): shutil.copy(f'{N}/node_modules/@fontsource/{"grenze" if a.startswith("grenze") else "alegreya-sans"}/files/{a}-normal.woff2', f'{G}/{a}.woff2')

@@ -35,6 +35,10 @@
   karsila_sersem: a(60, 10, 150, 5),
   duvar_sersem: a(28, 0, 100, 2),
   duvar_hasar: a(14, 0, 60, 1),
+  kilic_guc: a(1.04, .5, 1.5, .02),       // silahların hasar dengesi
+  balta_guc: a(1, .5, 1.5, .02),
+  kargi_guc: a(.78, .5, 1.5, .02),
+  yay_guc: a(1.16, .5, 1.5, .02),
   bitir_menzil: a(3.1, 1, 5, .1),
   al_guc: a(.06, 0, .3, .01),          // ilk "al"ın hasar artışı; sonrakiler azalarak ekler
   al_tavan: a(1.1, .2, 4, .05),        // al gücünün yaklaştığı en yüksek hasar artışı
@@ -45,7 +49,7 @@
   d_can: a(1.25, .3, 3, .05),
   d_hasar: a(1.1, .2, 3, .05),
   d_hiz: a(1, .5, 1.6, .05),
-  d_artis: a(.18, 0, .3, .005),       // bölüm başına can artışı
+  d_artis: a(.2, 0, .3, .005),       // bölüm başına can artışı
   d_hasar_artis: a(.07, 0, .2, .005),  // bölüm başına hasar artışı
   d_sersem: a(.06, 0, .3, .005),       // bölüm başına sersemleme eşiği artışı
   boss_direnc: a(1.2, 1, 2, .05),      // bey her bitiricide bu kadar zor sersemler

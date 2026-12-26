@@ -37,7 +37,7 @@ export const atHakki = () => 1 + (arm('cifte') ? 1 : 0); const atBekle = () => t
 const hizi = () => tune.hiz * (1 + .08 * arm('ayak')) * P.hizEk() * (G.o.yavasT > 0 ? .62 : 1), vurHiz = () => G.o.s.hiz * (1 + .1 * arm('keskin')) * P.vurHizEk();
 /** AL gücü: her alış biraz daha az ekler, tavana yaklaşır */
 export const alGuc = (n = G.al) => tune.al_tavan * (1 - Math.exp(-n * tune.al_guc / tune.al_tavan));
-function guc(v) { const o = G.o; return (1 + alGuc()) * (1 + .06 * dal('govde')) * (1 + .12 * arm('ofke')) * (arm('direnc') && o.can < o.maxC * .4 ? 1 + .3 * arm('direnc') : 1) * P.gucEk(); }
+function guc(v) { const o = G.o; return tune[o.silah + '_guc'] * (1 + alGuc()) * (1 + .06 * dal('govde')) * (1 + .12 * arm('ofke')) * (arm('direnc') && o.can < o.maxC * .4 ? 1 + .3 * arm('direnc') : 1) * P.gucEk(); }
 export const enerji = n => { const o = G.o; const e0 = o.en; o.en = min(tune.enerji, o.en + n * (1 + .4 * arm('sicak'))); if (e0 < tune.enerji_ozel && o.en >= tune.enerji_ozel) cal('hazir', { v: .5 }); };
 /** Yumuşak nişan: çubuğun yönüne yakın düşmanı seç */
 function hedef(yn, menzil, aci) { let e = null, ep = 1e9; for (const d of G.d) { if (d.oldu || d.gizli) continue; const u = hypot(d.x - G.o.x, d.z - G.o.z) - d.r, a = abs(aciF(yn, atan2(d.x - G.o.x, d.z - G.o.z))); if (u > menzil || a > aci) continue; const p = u + a * 2.2; if (p < ep) { ep = p; e = d; } } return e; }

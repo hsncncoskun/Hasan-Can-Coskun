@@ -15,9 +15,12 @@ function coz(ad) { const l = dokuAc(ad); if (!l) return; l.iste = true; return l
 /** Verilen modellerin dokularını açar ve ekran kartına yollar, ötekileri bırakır */
 export async function dokuHazirla(adlar, cizer, ilerle) {
   const ist = new Set(adlar); for (const [ad, l] of DOK) if (!ist.has(ad)) { l.iste = false; if (l.var) { l.var = false; l.forEach(t => { const b = t.image; t.dispose(); t.image = BOS; t.needsUpdate = true; b.close?.(); }); } }
-  let n = 0; const y = [...ist].filter(ad => BAS.find(m => m.ad === ad)?.t && !DOK.get(ad)?.var); await Promise.all([0, 1, 2, 3].map(async (_, k) => { for (let i = k; i < y.length; i += 4) { await coz(y[i]); const l = DOK.get(y[i]); if (l.var) for (const t of l) cizer.initTexture(t); ilerle?.(++n / y.length); } }));
+  let n = 0; const y = [...ist].filter(ad => BAS.find(m => m.ad === ad)?.t && !DOK.get(ad)?.var); await Promise.all([0, 1, 2, 3].map(async (_, k) => { for (let i = k; i < y.length; i += 4) { await coz(y[i]); const l = DOK.get(y[i]); if (l.var) for (const t of l) { cizer.initTexture(t); t.image.close?.(); } ilerle?.(++n / y.length); } }));
 }
-export const dokular = ad => { const l = dokuAc(ad); if (l && !l.var && !l.is) { gecDoku.push(ad); coz(ad); } return l; };
+/** Bağlantı kopunca karttaki dokular gider: açık olanlar paketten yeniden açılır */
+export async function dokuYenile(cizer) { const l = [...DOK].filter(([, l]) => l.var).map(([ad, l]) => { l.var = false; l.forEach(t => { t.dispose(); t.image = BOS; t.needsUpdate = true; }); return ad; }); if (l.length) await dokuHazirla(l, cizer); }
+let isinma = false; export const isinmaKur = v => isinma = v;
+export const dokular = ad => { const l = dokuAc(ad); if (l && !l.var && !l.is && !isinma) { gecDoku.push(ad); coz(ad); } return l; };
 export function geo(ad) {
   if (GEO.has(ad)) return GEO.get(ad); const m = bilgi(ad); if (!m) throw Error('model yok: ' + ad); let o = taban + m.o; const V = m.v, al = (T_, n, c, nor) => { const a = new T_(ham.buffer.slice(o, o + V * n * T_.BYTES_PER_ELEMENT)); o += a.byteLength; return new T.BufferAttribute(a, n, nor); }, g = new T.BufferGeometry();
   const q = new Int16Array(ham.buffer.slice(o, o + V * 8)); o += V * 8; const p = new Float32Array(V * 3); for (let i = 0; i < V; i++) for (let k = 0; k < 3; k++) p[i * 3 + k] = q[i * 4 + k] / 32767 * m.m; g.setAttribute('position', new T.BufferAttribute(p, 3)); g.setAttribute('normal', al(Int8Array, 4, 0, true)); if (m.t) g.setAttribute('uv', al(Uint16Array, 2, 0, true)); else g.setAttribute('renk', al(Uint8Array, 4, 0, true));

@@ -3,7 +3,7 @@
 import { pelTak } from './pelerin.js';
 import { T, clock, params, STEP, CHEAP, tune, kayit, yaz, tohumla, vurulan, basili, bas, kolOku, min, max, yak, sonGirdi, tohumOku } from './cekirdek.js';
 import * as S from './sahne.js';
-import { Figur, varlikYukle, gecDoku, dokuHazirla } from './figur.js';
+import { Figur, varlikYukle, gecDoku, dokuHazirla, dokuYenile, isinmaKur, esya } from './figur.js';
 import { n as PARCA } from './varlik.json';
 import { G, silahDegis } from './dovus.js';
 import { TUR } from './dusman.js';
@@ -27,7 +27,9 @@ G.olay = (a, ...v) => {
 function duraklat() { if (sahne !== 'play' || U.acik()) return; sahneYap('pause'); cal('ac', { v: .5 }); kis(.35); U.durAc(() => { sahneYap('play'); kis(1); }, () => { sahneYap('play'); yolSil(); gecis(() => eveGit(), -1); }); }
 function basla() { U.kapat(); sahneYap('play'); uyandir(); cal('sec', { v: .8 }); gecis(() => { kayitBasi(); }, -1); } const kayitBasi = () => { yolSil(); eveGit(true); }; function devam() { U.kapat(); sahneYap('play'); uyandir(); cal('sec', { v: .8 }); gecis(devamEt, diyarNo(kayit.yol?.k || 1)); }
 document.addEventListener('visibilitychange', () => { if (document.hidden) { basili.clear(); duraklat(); } });
-document.getElementById('game').addEventListener('webglcontextlost', () => { olaylar.push(['cizimkaybi']); basili.clear(); duraklat(); });
+// Telefon belleği sıkışınca ekran kartı bağlantısını kesebilir. Oyun durur, siyah ekran yerine bilgi görünür, bağlantı dönünce her şey yeniden yüklenir
+let kayip = null; S.cv.addEventListener('webglcontextlost', () => { olaylar.push(['cizimkaybi']); basili.clear(); duraklat(); S.kaliteAyarla(max(1, S.kalite - 1)); kayit.cz = [S.kalite, Date.now()]; yaz(kayit); if (kayip) return; kayip = document.createElement('div'); kayip.id = 'kayip'; kayip.innerHTML = '<p>Görüntü yenileniyor</p>'; document.body.append(kayip); const k = kayip; setTimeout(() => { if (kayip !== k) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'dgm ana'; b.textContent = 'Oyunu yeniden aç'; b.onclick = () => location.reload(); k.append(b); }, 6000); });
+S.cv.addEventListener('webglcontextrestored', async () => { try { S.cizimYenile(); await dokuYenile(S.cizer); await isit(); } catch (e) { hata(e); } kayip?.remove(); kayip = null; });
 // ---- Adım ----
 function adim(dt) {
   kare++; kolOku(); U.kolGezin(); if (vurulan.has('KeyM')) { sustur(!kapali); U.bildir(kapali ? 'Ses kapalı' : 'Ses açık'); } const dursun = U.acik();
@@ -45,11 +47,22 @@ let FG = [], FAD = []; function figurler() {
 }
 function figurYazi() { const c = S.hc; c.clearRect(0, 0, S.ekran.w, S.ekran.h); for (const [x, z, a] of FAD) { const [px, py] = S.izdus(x, 0, z + .9); c.font = '800 20px Alegreya, sans-serif'; c.textAlign = 'center'; c.lineWidth = 5; c.strokeStyle = '#0c0912'; c.strokeText(a, px, py + 22); c.fillStyle = '#ece2cd'; c.fillText(a, px, py + 22); } }
 // ---- Çizim ve kalite ----
-function ciz(dt) { kulak.x = S.kam.x; S.ciz3(); if (sahne === 'figures') figurYazi(); else U.ciz(dt); }
-let son = 0, birikim = 0, kotu = 0, iyi = 0, olcT = 0; const manuel = params.has('manual');
-function dongu() {
-  requestAnimationFrame(dongu); const t = clock.now(); let dt = t - son; son = t; if (!(dt > 0)) return; if (dt > .25) dt = .05; birikim = min(birikim + dt, .1); let n = 0; while (birikim >= STEP && n < 5) { birikim -= STEP; n++; try { adim(STEP); } catch (e) { hata(e); } } if (n) try { ciz(n * STEP); } catch (e) { hata(e); }
-  if (!CHEAP && !document.hidden) { olcT += dt; if (dt > .024) kotu++; else iyi++; if (olcT > 3.5) { if (kotu > iyi * 1.2 && S.kalite > 0) S.kaliteAyarla(S.kalite - 1); kotu = iyi = olcT = 0; } }
+function ciz(dt) { S.boyutBak(); kulak.x = S.kam.x; S.ciz3(); if (sahne === 'figures') figurYazi(); else U.ciz(dt); }
+let son = 0, birikim = 0, kayma = 0, kotu = 0, olcT = 0, olcN = 0, ilkK = null, kilit = false; const manuel = params.has('manual');
+/** Kareler yavaşsa çözünürlüğü basamak basamak indirir. En alta inmek de hızlandırmadıysa sorun çözünürlük değildir (düşük güç kipi 30 kareye kilitler): netliği geri verir */
+function kaliteBak(dt) {
+  if (CHEAP || kilit || document.hidden || kayip || dt > .4 || R.perde > 0) return; olcT += dt; olcN++; if (dt > .0215) kotu++; if (olcT < 2) return; const o = olcT / olcN, k = kotu / olcN; olcT = olcN = kotu = 0; if (k < .4) return;
+  if (S.kalite > 0) { ilkK ??= [S.kalite, o]; S.kaliteAyarla(S.kalite - 1); } else { kilit = true; if (ilkK && o > ilkK[1] * .85) { S.kaliteAyarla(ilkK[0]); kayit.cz = null; yaz(kayit); return; } } kayit.cz = [S.kalite, Date.now()]; yaz(kayit);
+}
+function dongu(ts) {
+  requestAnimationFrame(dongu); const t = window.GAME_CLOCK ? clock.now() : ts / 1000; let dt = t - son; son = t; if (!(dt > 0)) return; kaliteBak(dt); if (dt > .25) dt = .05; if (kayip) return;
+  // Saat 1 ms'ye yuvarlanır ve titrer: 60 ve 120 Hz'de süre tam kareye oturtulur, yoksa bir kare hiç, ardındaki iki adım ilerler ve oyun takılıyor görünür. Aradaki fark birikince geri verilir
+  const k = Math.round(dt * 120), d = k / 120; if (k > 0 && k < 7 && Math.abs(dt - d) < .0011) { kayma += dt - d; dt = d; if (Math.abs(kayma) > STEP) { dt += kayma; kayma = 0; } }
+  birikim = min(birikim + dt, .1); let n = 0; while (birikim >= STEP - 1e-5 && n < 5) { birikim -= STEP; n++; try { adim(STEP); } catch (e) { hata(e); } } if (n) try { ciz(n * STEP); } catch (e) { hata(e); }
+}
+/** ilk: yüklemede örnek bir oda ve figürlerle; yoksa (bağlantı kopup gelince) eldeki sahneyle */
+async function isit(ilk) {
+  isinmaKur(true); const g = P.gucIsit(), f = []; try { if (ilk) { S.odaKur({ a: 9, b: 7, r: 3, tema: 'kok', sutunlar: [[2, 0]], kapilar: [-3, 3] }); const k = document.createElement('canvas'); k.width = k.height = 4; for (const x of S.oda.kapi) S.kapiSimge(x, k, '#ffffff'); for (const m of ['aybars', 'cor']) { const q = new Figur(m); q.silahTak('kilic', 'R', .34); if (m === 'aybars') pelTak(q); q.kok.position.set(0, 0, 0); S.sahne.add(q.kok); f.push(q); } g.add(esya('kaya'), esya('ok'), S.parilti('#ffffff')); S.kameraAdim(.016, true); } S.isitCiz(g); } finally { for (const q of f) q.birakBellek(); isinmaKur(false); P.gucTemizle(); }
 }
 let hataN = 0; const hata = e => { olaylar.push(['hata', String(e?.stack || e)]); if (hataN++ < 5) console.error(e); };
 // ---- Açılış ----
@@ -71,6 +84,6 @@ window.onerror = (m, s, l, k, e) => { olaylar.push(['hata', String(e?.stack || m
 (async () => {
   const y = document.getElementById('yukleniyor'), oran = v => y.style.setProperty('--y', v.toFixed(3)); let bit = 0;
   const parca = (i, d = 0) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = `varlik${i}.js`; s.onload = () => { oran(++bit / PARCA * .8); s.remove(); ok(); }; s.onerror = () => { s.remove(); d < 3 ? setTimeout(() => parca(i, d + 1).then(ok, no), 600 * (d + 1)) : no(Error('parça inmedi: ' + i)); }; document.head.append(s); });
-  try { await Promise.all(Array.from({ length: PARCA }, (_, i) => parca(i + 1))); await varlikYukle(); await yerHazirla(-1, v => oran(.8 + v * .18)); window.game = oyun; ac(); }
+  try { await Promise.all(Array.from({ length: PARCA }, (_, i) => parca(i + 1))); await varlikYukle(); await yerHazirla(-1, v => oran(.8 + v * .16)); if (kayit.cz && Date.now() - kayit.cz[1] < 864e5) S.kaliteAyarla(kayit.cz[0]); window.game = oyun; S.boyut(); await isit(true); oran(1); ac(); }
   catch (e) { console.error(e); olaylar.push(['hata', String(e?.stack || e)]); y.classList.add('hata'); y.innerHTML = 'Oyun dosyaları inmedi<button type="button">Tekrar dene</button>'; y.querySelector('button').onclick = () => location.reload(); }
 })();

@@ -20,6 +20,7 @@ After play: Ekrandaki oyun esnasında yazılar çok büyük yer kaplıyor. Ayrı
 After play: Oyun kasıyor ve bazen siyah ekran verip geri geliyor. Onları da düzeltir misin?
 
 After play: Oyunu sürekli oyna ve hataları , geliştirilmesi gereken yerleri bul ve bunları düzelttir ve geliştir. Oyunu tam anmalıyla en iyi , en kusursuz şekilde oluncaya kadar devam et ve bana sıklıkla bilgi ver. Bu görsel , ses , oynayış, hikaye , optimizasyon aklına gelebilecek her şey ama her şey olabilir.
+After play: "Düşman saldırılarının yaklaşık üçte biri, düşman ekran dışındayken başlıyor", "bildirim başlığı bey can çubuğunun üstüne biniyor" (Aralık 2026, kullanıcının onayladığı deneme listesi)
 
 **Pitch:** Kardeşin Ayça en altta, senin de unuttuğun bir şey var. Yeraltının beş diyarını, her birinin dokuz kapısını ve onuncusunun ardındaki beyi aş; her ölümde Ulukayın'ın köklerinde yeniden uyan ve en baştan in.
 

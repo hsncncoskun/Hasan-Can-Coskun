@@ -9,3 +9,4 @@ iteration 8	düşman ekran dışından saldırmıyor, can çubukları ve hasar y
 iteration 9	odalarda çıkılmaz köşe cebi kalmıyor, her diyarın 5. bölümünden sonra ikinci bir müzik çalıyor	0	evidence/iteration-9-play.png
 iteration 10	DUVAR yazısı ve hasar sayısı ayrı okunuyor, kenara taşan yazılar ekranın içine çekiliyor, sıradaki müzik bir bölüm önceden iniyor, kâtip yazımı düzeldi	0	evidence/iteration-10-play.png
 iteration 11	duraklatma ekranında Devam et en üstte, bütün uzun pencerelerde kapatma düğmesi ekranın altında hep görünüyor	0	evidence/iteration-11-play.png
+iteration 12	silme ve inişi bırakma ayrı bir pencerede soruluyor, çift dokunuş silemiyor; kapatma düğmesinin altındaki şerit arkadaki düğmeye dokunuş geçirmiyor	0	evidence/iteration-12-play.png

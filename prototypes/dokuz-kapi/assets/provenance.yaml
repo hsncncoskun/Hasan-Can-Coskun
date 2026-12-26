@@ -172,10 +172,20 @@
   ships: true
 
 - path: kaynak/efekt.bin
-  origin: code
-  tool: "kaynak/sesler.py"
-  date: 2026-12-25
+  origin: cc0
+  tool: "kaynak/ses/karistir.py, recordings listed in kaynak/ses/KAYNAKLAR.tsv, fetched from the Hugging Face copy benjamin-paine/freesound-laion-640k"
+  source: {vendor: "Freesound contributors", product: "136 recordings", url: "https://freesound.org"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-26
   ships: true
+
+- path: kaynak/ses/ham
+  origin: cc0
+  tool: "trimmed from the same recordings"
+  source: {vendor: "Freesound contributors", product: "136 recordings", url: "https://freesound.org"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-26
+  ships: false
 
 - path: kaynak/ikon.js
   origin: licensed

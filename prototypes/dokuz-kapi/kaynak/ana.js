@@ -15,7 +15,7 @@ import * as U from './arayuz.js';
 import * as A from './armagan.js';
 import * as V from './dovus.js';
 import * as P from './guc.js';
-import { cal, muzik, uyandir, sustur, kapali, durum, kis } from './ses.js';
+import { cal, muzik, uyandir, sustur, kapali, durum, kis, kulak } from './ses.js';
 const olaylar = []; let sahne = 'title', kare = 0; const sahneYap = a => { sahne = a; document.body.dataset.sahne = a; U.gorunum(); };
 G.olay = (a, ...v) => {
   olaylar.push([a, +G.t.toFixed(2), typeof v[0] === 'string' || typeof v[0] === 'number' ? v[0] : v[0]?.tur || '']); if (olaylar.length > 400) olaylar.shift();
@@ -45,7 +45,7 @@ let FG = [], FAD = []; function figurler() {
 }
 function figurYazi() { const c = S.hc; c.clearRect(0, 0, S.ekran.w, S.ekran.h); for (const [x, z, a] of FAD) { const [px, py] = S.izdus(x, 0, z + .9); c.font = '800 20px Alegreya, sans-serif'; c.textAlign = 'center'; c.lineWidth = 5; c.strokeStyle = '#0c0912'; c.strokeText(a, px, py + 22); c.fillStyle = '#ece2cd'; c.fillText(a, px, py + 22); } }
 // ---- Çizim ve kalite ----
-function ciz(dt) { S.ciz3(); if (sahne === 'figures') figurYazi(); else U.ciz(dt); }
+function ciz(dt) { kulak.x = S.kam.x; S.ciz3(); if (sahne === 'figures') figurYazi(); else U.ciz(dt); }
 let son = 0, birikim = 0, kotu = 0, iyi = 0, olcT = 0; const manuel = params.has('manual');
 function dongu() {
   requestAnimationFrame(dongu); const t = clock.now(); let dt = t - son; son = t; if (!(dt > 0)) return; if (dt > .25) dt = .05; birikim = min(birikim + dt, .1); let n = 0; while (birikim >= STEP && n < 5) { birikim -= STEP; n++; try { adim(STEP); } catch (e) { hata(e); } } if (n) try { ciz(n * STEP); } catch (e) { hata(e); }

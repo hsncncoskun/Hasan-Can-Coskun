@@ -11,7 +11,7 @@ import { GIRIS, SOZ, ACILIS, TAHT, BEY, ANI, CERCI } from './sozluk.js';
 import { diyar, diyarNo, bolumNo, tur as bolumTur, dalgalar, doldur, DIYAR, SON_KAPI, beyKapisi } from './diyar.js';
 import { OLAY } from './karsilasma.js';
 import * as U from './arayuz.js';
-import { cal, muzik } from './ses.js';
+import { cal, muzik, yanki } from './ses.js';
 import { gucAdim, kapiBasi } from './guc.js';
 export const R = { yer: 'ev', asama: '', dalga: 0, dalgalar: [], odul: null, sonraki: [], perde: 0, perdeH: 0, is: null, t: 0, etk: [], halk: [], sure: 0, baslik: null };
 export const DUZEN = [
@@ -24,11 +24,12 @@ export const temaAdi = k => diyar(k).tema, KIM_EV = { umay: 'Umay Ana', kam: 'Ka
 const ORT = 'aybars kilic balta kargi yay gecit kanat canak kaya kemik cor cerci ates geyik kupa balbal davul hazine kok buzdik kaide'.split(' '), CAGRI = { 1: ['barak'], 2: ['barak'], 3: ['bekci'], 4: ['golge'] }; let yerNo = null, yerIs = null;
 function modeller(n) { const t = S.TEMA[n < 0 ? 'ev' : DIYAR[n].tema], l = [...ORT, t.doku, t.madalyon, t.duvar, t.sutun, ...t.esya]; if (n < 0) return [...l, 'ulukayin', 'umay', 'kam', 'ayca', 'tug']; if (n === 4) l.push('taht'); for (const a of new Set([...DIYAR[n].havuz.map(x => x[0]), ...DIYAR[n].azman, DIYAR[n].bey, 'golge', ...(CAGRI[n] || [])])) { const q = TUR[a]; l.push(q.model); if (q.silah) l.push(q.silah[0]); if (q.silahL) l.push(q.silahL); } return l; }
 export function yerHazirla(n, ilerle) { if (n === yerNo) return yerIs; yerNo = n; const p = dokuHazirla(modeller(n), S.cizer, ilerle).catch(e => { yerNo = null; G.olay?.('hata', String(e)); }).then(() => { if (yerIs === p) yerIs = null; }); return yerIs = p; }
-export function gecis(f, n) { if (R.is) return; R.is = f; R.isYer = n; R.bekY = 0; R.perdeH = 1; G.kontrol = false; }
+export function gecis(f, n) { if (R.is) return; cal('gecis', { v: .6 }); R.is = f; R.isYer = n; R.bekY = 0; R.perdeH = 1; G.kontrol = false; }
 function perdeAdim(dt) { R.perde = R.perdeH ? min(1, R.perde + dt / .32) : max(0, R.perde - dt / .4); if (R.is && R.perde >= 1) { if (R.isYer !== undefined && yerHazirla(R.isYer) && !params.has('manual') && (R.bekY += dt) < 9) return; const f = R.is; R.is = null; f(); R.perdeH = 0; G.kontrol = true; } }
 
 // ---- Kök evi ----
 export function eveGit(ilk) {
+  yanki('ev');
   yerHazirla(-1);
   Object.assign(R, { aniG: null, olayS: null, sinav: null, tur: '', yakin: null }); odaBosalt(); evTemizle(); S.efektTemizle(); if (G.o) { G.o.f.birakBellek(); } Object.assign(G, { kapi: 0, armagan: {}, damga: [], al: 0, sal: 0, kutBu: 0, akce: 0, oz: 0, oldu: null, yenidenHak: 0, zaman: 1, durma: 0, yavas: 0, yazi: [], kirmizi: 0, istat: {}, boss: null, dokunulmaz: true }); R.yer = 'ev'; R.asama = 'ev'; R.odul = null;
   S.TON.uPus.value.set(0, 0, 0, 0); S.TON.uSolgun.value = 0; S.odaKur({ a: 12, b: 8.4, r: 4, tema: 'ev', sutunlar: [], kapilar: [7], sus: 0, ek: g => { const a = esya('ulukayin'); a.position.set(-1, 0, -9.2); g.add(a); const i = new T.PointLight('#ffd27a', 26, 15, 1.5); i.position.set(-1, 3.4, -3.6); g.add(i); for (const [x, z, r, s] of [[-10, -4.5, 1, .9], [9.7, -5.4, 2, 1], [-10.4, 3, 4, .8], [10.2, 2.6, 5, .9]]) { const b = esya('balbal'); b.position.set(x, 0, z); b.rotation.y = r > 3 ? 1.4 * (x < 0 ? 1 : -1) : .6 * (x < 0 ? 1 : -1); b.scale.setScalar(s); g.add(b); S.oda.sutun.push({ x, z, r: .6 }); } } });
@@ -66,6 +67,7 @@ export function kapiyaGir(k, odul) {
   G.kapi = k; G.besikOldu = 0; G.yazi = []; G.boss = null; R.tur = tr; R.asama = tr === 'olay' ? 'olay' : tr === 'konak' ? 'konak' : 'savas'; R.odul = odul; R.t = 0; R.dalga = 0; R.sinav = null; R.dalgalar = olay ? [] : dalgalar(k, TUR); if (k > kayit.enDerin) { kayit.enDerin = k; yaz(kayit); }
   if (tr === 'sinav') sinavKur(k); let d; if (bey) d = BOSODA; else if (tr === 'konak') d = { ...DUZEN[0], kapi: [0] }; else { R.sonD = k === 1 || olay ? 0 : sec(DUZEN.map((x, i) => i).filter(i => i !== R.sonD)); d = DUZEN[R.sonD]; }
   const nt = son ? '' : bolumTur(k + 1); R.sonraki = nt === 'bey' ? [{ t: 'bey', bey: diyar(k + 1).bey }] : nt === 'konak' ? [{ t: 'konak' }] : null; const tek = !!R.sonraki;
+  yanki(dy.tema); cal('kapi_kap', { v: .7 }); if (b === 1) cal('diyar', { v: .8, gec: .35 });
   S.odaKur({ ...d, tema: dy.tema, kapilar: son ? [] : tek ? [0] : bey ? [-3.4, 3.4] : d.kapi, sus: bey ? 6 : 5, aralik: son ? 4.3 : 0, ek: son ? g => { const t = esya('taht'); t.position.set(0, 0, -d.b - 2.3); g.add(t); } : null });
   const o = G.o; o.x = 0; o.z = d.b - 1.6; o.vx = o.vz = 0; o.yn = PI; o.f.kok.rotation.y = PI; o.hal = 'serbest'; o.donY = o.donE = 0; o.zin = 0; o.yavasT = 0; o.f.birak(); { const g = o.f.tut.sil || o.f.tut.silL; if (g) g.g.visible = true; } o.dok = 1; kapiBasi(); o.atHak = atHakki(); S.kam.hx = 0; S.kam.hz = 0; S.kameraAdim(.016, true); R.bekD = bey ? 1.2 : tr === 'azman' ? 1.2 : .9;
   R.baslik = b === 1 ? { a: `${diyarNo(k) + 1}. Diyar`, b: dy.ad, c: dy.soz, t: 0, s: 4.2 } : { a: `${dy.ad}, ${b}. bölüm`, b: bey ? BEYAD(k) : { azman: 'Azman', sinav: R.sinav?.ad, konak: 'Konak', olay: 'Karşılaşma' }[tr] || `${b}. Kapı`, t: 0, s: 2.6 }; muzik(bey ? dy.bey : tr === 'konak' ? 'ev' : dy.muzik); if (tr === 'konak') konakKur(); if (olay) olayKur(); if (k === 41 && !kayit.gorulen.includes('taht')) { kayit.gorulen.push('taht'); yaz(kayit); R.bek = { t: .6, f: () => U.resimAc(TAHT) }; } G.olay('kapi', k);
@@ -105,7 +107,7 @@ function sinavAdim(dt) {
 }
 function dalgaDogur() {
   const l = R.dalgalar[R.dalga++]; if (!l) return; l.forEach(t0 => {
-    const azman = t0[0] === '*', t = azman ? t0.slice(1) : t0, boss = TUR[t].boss, d = dogur(t, boss ? { yer: [0, -4.4] } : azman ? { azman: 1, yer: [0, -2.4] } : { canK: R.sinav?.canK }); if (boss || azman) { G.boss = d; cal('kukre', { v: 1, hiz: t === 'erlik' ? .8 : azman ? 1.25 : 1 }); S.sars(.6); d.bekle = 1.2; }
+    const azman = t0[0] === '*', t = azman ? t0.slice(1) : t0, boss = TUR[t].boss, d = dogur(t, boss ? { yer: [0, -4.4] } : azman ? { azman: 1, yer: [0, -2.4] } : { canK: R.sinav?.canK }); if (boss || azman) { G.boss = d; cal(boss ? 'k_' + t : 'kukre', { v: 1 }); S.sars(.6); d.bekle = 1.2; }
     if (boss || azman && t === 'golge') R.bek = { t: 1.05, f: () => beySoz(t) }; else if (azman) U.bildir(d.ad, { hizli: 'Adımları çabuk. Kovalama, bekle.', dalgali: 'Her vuruşu yeri sarsar. Dalganın içinden kaçınarak geç.', cagiran: 'Çorlar onu yalnız bırakmaz.', zirhli: 'Derisi kalın. Sersemletince yumuşar.' }[d.huy]); else if (!kayit.gorulen.includes('t_' + t)) { kayit.gorulen.push('t_' + t); U.bildir(TUR[t].ad, TUR[t].soz); }
   });
 }
@@ -124,14 +126,14 @@ function ekOdul(sonra) {
 }
 export function odulVer(o, sonra) {
   if (o.t === 'can') { const n = Math.round(max(tune.oda_can, G.o.maxC * tune.oda_can / 100)); iyiles(n); cal('sal', { v: .8 }); U.bildir('Can yenilendi', `+${n} can`); return sonra(); } if (o.t === 'kut') { const n = Math.round(tune.oda_kut + G.kapi); kutKazan(n); cal('kut', { v: .8 }); U.bildir('Kut buldun', `Ulukayın için +${n}`); return sonra(); }
-  if (o.t === 'oz') { G.oz += tune.oda_oz; G.o.maxC = maxCan(); iyiles(tune.oda_oz); cal('sal', { v: .8 }); U.bildir('Can özü', `En yüksek canın ${tune.oda_oz} arttı.`); return sonra(); } if (o.t === 'akce') { const n = Math.round(tune.oda_akce * (1 + .15 * diyarNo(G.kapi))); G.akce += n; cal('kut', { v: .8 }); U.bildir('Akçe buldun', `+${n} akçe. Çerçi dokuzuncu bölümde bekler.`); return sonra(); }
+  if (o.t === 'oz') { G.oz += tune.oda_oz; G.o.maxC = maxCan(); iyiles(tune.oda_oz); cal('sal', { v: .8 }); U.bildir('Can özü', `En yüksek canın ${tune.oda_oz} arttı.`); return sonra(); } if (o.t === 'akce') { const n = Math.round(tune.oda_akce * (1 + .15 * diyarNo(G.kapi))); G.akce += n; cal('para', { v: .8 }); U.bildir('Akçe buldun', `+${n} akçe. Çerçi dokuzuncu bölümde bekler.`); return sonra(); }
   if (o.t === 'damga') { const l = damgalar(); if (!l.length) return odulVer({ t: 'kut' }, sonra); return U.kartAc({ baslik: 'Silah damgası', soz: `${SILAH[G.o.silah].ad} yeni bir iz taşıyacak.`, kart: karistir(l).slice(0, tune.kart) }, c => { G.damga.push(c.id); sonra(); }); }
   U.kartAc({ baslik: TANRI[o.g].ad, tanri: o.g, soz: sec(TANRI[o.g].soz), kart: kartlar(o.g, o.kadim), yenile: () => kartlar(o.g, o.kadim) }, c => { al(c); sonra(); });
 }
 function odulKoy() { const o = R.odul, b = odulBilgi(o), g = new T.Group(); let x = 0, z = -1.5; for (let i = 0; i < 12 && S.oda.sutun.some(s => hypot(s.x - x, s.z - z) < s.r + 1); i++) { x = (rng() - .5) * 6; z = (rng() - .5) * 5; } g.position.set(x, 0, z); g.add(esya('kaide'), S.parilti(b.renk, 1.9)); const t = new T.CanvasTexture(U.simge(b.ikon, b.renk, 128, 1)); t.colorSpace = T.SRGBColorSpace; const m = new T.Mesh(new T.PlaneGeometry(1.5, 1.5), new T.MeshBasicMaterial({ map: t, transparent: true, fog: false })); m.position.y = 1.7; m.rotation.x = -.6; m.renderOrder = 8; g.add(m); g.simge = m; S.sahne.add(g); R.odulG = g; R.odulY = { x, z, renk: b.renk }; cal('armagan', { v: .8 }); S.sac(x, 1, z, 30, { r: b.renk, h: 4, yk: 7, o: .9 }); S.parla(x, 2, z, b.renk, 90); }
 export function kapilariAc() {
   R.asama = 'kapi'; if (!R.sonraki) { const nt = bolumTur(G.kapi + 1), ek = nt === 'azman' ? { azman: 1, kadim: 1 } : nt === 'sinav' ? { sinav: 1 } : {}, T_ = Object.keys(TANRI), ck = d => nt === 'azman' ? { t: 'tanri', g: sec(T_.filter(g => g !== d?.g)), ...ek } : { ...odulSec([d]), ...ek }; const a = ck(), b = ck(a); delete a.w; delete b.w; R.sonraki = [a, b]; if ((nt === 'savas') && bolumNo(G.kapi + 1) > 1 && R.tur !== 'olay' && G.olayD < 2 && rng() < tune.olay_sans) R.sonraki[rng() < .5 ? 0 : 1] = { t: 'olay' }; }
-  S.oda.kapi.forEach((k, i) => { const o = R.sonraki[i], b = odulBilgi(o); k.h = 1; k.odul = o; S.kapiSimge(k, U.simge(b.ikon, b.renk, 160, 1), b.renk); }); cal('kapi', { v: .9 }); S.sars(.25); if (R.tur === 'yanki') aniKoy();
+  S.oda.kapi.forEach((k, i) => { const o = R.sonraki[i], b = odulBilgi(o); k.h = 1; k.odul = o; S.kapiSimge(k, U.simge(b.ikon, b.renk, 160, 1), b.renk); }); cal('kapi_ac', { v: .8 }); S.sars(.25); if (R.tur === 'yanki') aniKoy();
 }
 /** Yedinci bölüm: Ayça'nın ödediği, henüz bulunmamış bir anı */
 function aniKoy() { const i = ANI.findIndex((a, i) => a[0] === diyarNo(G.kapi) && !kayit.ani.includes(i)); if (i < 0) return; const g = new T.Group(); let x = 0, z = 1.6; for (let j = 0; j < 14 && (S.oda.sutun.some(s => hypot(s.x - x, s.z - z) < s.r + 1) || hypot(G.o.x - x, G.o.z - z) < 2); j++) { x = (rng() - .5) * 7; z = (rng() - .5) * 6; } g.position.set(x, 0, z); g.add(S.parilti('#ffe2a0', 2.6, .05)); const t = new T.CanvasTexture(U.simge('ani', '#ffe2a0', 128, 1)); t.colorSpace = T.SRGBColorSpace; t.userData.atik = 1; const m = new T.Mesh(new T.PlaneGeometry(1.3, 1.3), new T.MeshBasicMaterial({ map: t, transparent: true, fog: false })); m.userData.atik = 1; m.position.y = 1.3; m.rotation.x = -.6; m.renderOrder = 8; g.add(m); S.oda.grup.add(g); R.aniG = { g, m, x, z, i }; cal('armagan', { v: .5, hiz: 1.4 }); if (!kayit.gorulen.includes('ani_ilk')) { kayit.gorulen.push('ani_ilk'); U.bildir('Bir fener yanıyor', 'Birinin unuttuğu bir şey bu. Yanına git.'); } }
@@ -145,13 +147,13 @@ export function inisAdim(dt) {
   perdeAdim(dt); if (R.baslik && (R.baslik.t += dt) > (R.baslik.s || 2.6)) R.baslik = null; if (R.bek && (R.bek.t -= dt) <= 0) { const f = R.bek.f; R.bek = null; f(); } R.t += dt; const o = G.o; if (R.yer === 'inis') gucAdim(dt);
   if (R.yer === 'ev') {
     if (etkAdim(dt, o)) return;
-    const k = S.oda.kapi[0]; if (k && !R.is && abs(o.x - k.x) < 1.4 && o.z < -S.oda.b + 1.2) { cal('kapi', { v: .7 }); gecis(inisBasla, 0); }
+    const k = S.oda.kapi[0]; if (k && !R.is && abs(o.x - k.x) < 1.4 && o.z < -S.oda.b + 1.2) { gecis(inisBasla, 0); }
   } else {
     if (o.hal !== 'ol' && R.asama !== 'son') R.sure += dt; if (R.etk.length && etkAdim(dt, o)) return; if (R.aniG) { const a = R.aniG; a.m.position.y = 1.3 + sin(R.t * 2) * .1; if (random() < .3) S.zerre(a.x + ara(-.5, .5), ara(.2, 1.4), a.z + ara(-.5, .5), { r: '#ffe2a0', vy: 1, g: -.4, b: .09, o: .9, s: 1 }); if (hypot(o.x - a.x, o.z - a.z) < 1.3 && !R.is) { aniAl(); return; } }
     if (R.asama === 'olay') { if (o.z < 2.1 && !R.is && R.t > .5) { R.asama = 'olay1'; olayBasla(); return; } }
     else if (R.asama === 'savas') { if (R.sinav && !R.sinav.soyledi && R.bekD < .5) { R.sinav.soyledi = 1; U.bildir('Sınav: ' + R.sinav.ad, R.sinav.soz); } if (R.sinav) sinavAdim(dt); if (R.bekD > 0 && (R.bekD -= dt) <= 0) dalgaDogur(); else if (R.bekD <= 0) { const n = canliD().length; if (R.dalga < R.dalgalar.length && n <= (G.kapi >= 4 && R.dalgalar[0].length > 2 ? R.sinav ? 2 : 1 : 0)) { R.bekD = .55; } else if (R.dalga >= R.dalgalar.length && n === 0 && !(R.sinav?.t > 0) && o.hal !== 'ol' && o.hal !== 'bitir') { G.boss = null; if (G.kapi >= SON_KAPI) { if (R.asama !== 'son') { R.asama = 'son'; R.t = 0; } } else odaBitti(); } } }
     else if (R.asama === 'odul') { if (R.bekO > 0) { if ((R.bekO -= dt) <= 0) odulKoy(); } else if (R.odulG) { R.odulG.simge.position.y = 1.7 + sin(R.t * 2.4) * .12; if (random() < .4) S.zerre(R.odulY.x + ara(-.6, .6), ara(.4, 1.6), R.odulY.z + ara(-.6, .6), { r: R.odulY.renk, vy: 1.4, g: -.4, b: .1, o: .8, s: 1 }); if (hypot(o.x - R.odulY.x, o.z - R.odulY.z) < 1.35 && o.hal !== 'saldir') { R.asama = 'sec'; const q = R.odul; S.sac(R.odulY.x, 1.4, R.odulY.z, 24, { r: R.odulY.renk, h: 5 }); odulSil(); odulVer(q, () => ekOdul(kapilariAc)); } } }
-    else if (R.asama === 'kapi' && !R.is) for (const k of S.oda.kapi) if (k.h && abs(o.x - k.x) < 1.45 && o.z < -S.oda.b + 1.35) { const q = k.odul, n = G.kapi + 1; cal('kapi', { v: .7 }); gecis(() => kapiyaGir(n, q), diyarNo(n)); break; }
+    else if (R.asama === 'kapi' && !R.is) for (const k of S.oda.kapi) if (k.h && abs(o.x - k.x) < 1.45 && o.z < -S.oda.b + 1.35) { const q = k.odul, n = G.kapi + 1; gecis(() => kapiyaGir(n, q), diyarNo(n)); break; }
   }
   oyuncuAdim(dt); dusmanAdim(dt); mermiAdim(dt); alanAdim(dt);
   S.gorunur([o, ...G.d.filter(d => !d.oldu && !d.gizli)]);

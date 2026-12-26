@@ -13,6 +13,8 @@ After play: Ses yok , ileri giderken karakter bazen yüzü ekrana dönük ileri 
 
 After play: Oyunu bitirdim. Çok kısa sürüyor ve hikayesi çok kötü kalıyor. 9 bölüm sonra oyun bitti. Aslında şöyle olmalı 5*10 bölüm şeklinde ki oyun uzasın karakter sürekli en baştan başlasın ve uzun bir süre sonra oyunu biterebilsin
 
+After play: Vuruş sesleri , geçiş sesleri çok kötü. Daha gerçekçi sesler olabilir.
+
 **Pitch:** Kardeşin Ayça en altta, senin de unuttuğun bir şey var. Yeraltının beş diyarını, her birinin dokuz kapısını ve onuncusunun ardındaki beyi aş; her ölümde Ulukayın'ın köklerinde yeniden uyan ve en baştan in.
 
 **Genre:** action-roguelite + character-action, Türk ve Altay mitolojisi

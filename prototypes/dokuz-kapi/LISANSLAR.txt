@@ -10,7 +10,11 @@ DOKUZ KAPI: kullanılan dosyalar ve lisansları
 5. Portreler, hikâye resimleri, kapak, son görseli, zemin ve model çizimleri: FLUX.2 klein ile bu oyun için üretildi (yapay zekâ).
 6. 3B karakterler, silahlar ve dünya parçaları: yukarıdaki çizimlerden TRELLIS-image-large ile bu oyun için
    üretildi (yapay zekâ), sonra oyun için sadeleştirildi ve eklemlendi (kaynak/heykel).
-7. Hareketler, pelerin benzetimi, efektler ve ses efektleri: bu oyun için kodla yapıldı.
+7. Hareketler, pelerin benzetimi ve görsel efektler: bu oyun için kodla yapıldı.
+8. Ses efektleri: freesound.org kayıtlarından karıştırıldı, hepsi CC0 1.0 (kamu malı).
+   https://creativecommons.org/publicdomain/zero/1.0/
+   Kayıtların tek tek listesi: kaynak/ses/KAYNAKLAR.tsv
+   Kaydedenler: Albasty, Ali_6868, ALLANZ10D, Anthousai, Artmasterrich, bevibeldesign, brandondelehoy, C_Rogers, CapsLok, carson12070419, cognito perceptu, craigsmith, cylon8472, Darsycho, davidjvitale, Denys, Dreeme, ecfike, ethanchase7744, Flying_Deer_Fx, gagglepod, Gammelsmurfen778, hnhnh, ihitokage, jawbutch, JNay20, Joao_Janz, JoeDinesSound, JoelAudio, kev_durr, Kinoton, kyles, lauramellis, lucabia, Lydmakeren, magnuswaker, MarcMatthewsMusic, micahlg, mooseranger, NeoSpica, newagesoup, Nightflame, Nox_Sound, PaceSmith, Paveroux, pepingrillin, PostProdDog, ps2u, qubodup, rickeyc, Rimych, RutgerMuller, Samulis, saturdaysoundguy, Sejebel, Sheyvan, SpaceJoe, spookymodem, strangehorizon, sunnyflower, SypherZent, the_very_Real_Horst, TheFilmLook, unreadpages, Wakerone.
 
 ==== three ====
 The MIT License

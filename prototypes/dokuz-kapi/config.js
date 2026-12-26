@@ -4,8 +4,9 @@
 // Bütün ayar değerleri burada; oyun bunları tune.<ad> ile her seferinde yeniden okur.
 (() => { const a = (value, min, max, step) => ({ value, min, max, step }); window.CONFIG = {
   seed: a(1, 1, 999, 1),
-  volume: a(.8, 0, 1, .05),            // efekt sesi
-  muzik: a(.55, 0, 1, .02),            // müzik sesi
+  volume: a(1.15, 0, 1.5, .05),            // efekt sesi
+  muzik: a(.5, 0, 1, .02),            // müzik sesi
+  cikis: a(.72, .3, 1, .02),            // son çıkış düzeyi; tepeler bundan sonra yumuşatılır
   // ---- oyuncu ----
   hiz: a(6.2, 3, 10, .1),              // m/sn
   ivme: a(16, 4, 40, 1),               // hıza yaklaşma

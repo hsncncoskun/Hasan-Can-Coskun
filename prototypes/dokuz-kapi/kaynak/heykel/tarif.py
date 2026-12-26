@@ -32,6 +32,7 @@ T = {
  'kargi': dict(boy=1.2, alt=.42, don=90, ucgen=1900, isima=[TURKUAZ], net=.7, son=uzat(.42, .82, -1.1)),
  'yay': dict(dosya='yay_3_a', boy=1.6, alt=-.8, cev=((0, 1, 0), (1, 0, 0), (0, 0, -1)), ucgen=1500, isima=[], son=lambda v, n: ((v - [0, 0, .25]) * [.66, 1, .92], n), ip=((0, -.75, -.5), (0, .75, -.5), .009), doy=1.2, net=.7),
  'asa': dict(boy=2.3, don=90, ucgen=2200, isima=[NANE, (.36, .06, .5, .4)], net=.7, gama=.72, isik=1.2),
+ 'cekic': dict(boy=2.9, alt=-.5, ucgen=2200, isima=[KOR], isik=1.8, gama=.7, kirp=lambda c: c[:, 1] > .2, sap=(.032, -.5, .24)),
  'sopa': dict(boy=3.4, alt=-.5, ucgen=2200, isima=[], gama=.9),
  # dünya
  'sutun_kok': dict(isik=1.4, gama=.76, kutu=(2.5, 2.9, 2.4), ucgen=2800, isima=[], renksil=[(.5, .12, .25, .2)]), 'sutun_demir': dict(isik=1.6, gama=.74, boy=2.9, ucgen=2600, isima=[KOR]), 'sutun_saray': dict(isik=1.4, boy=3.0, ucgen=2600, isima=[NANE], gama=.8),

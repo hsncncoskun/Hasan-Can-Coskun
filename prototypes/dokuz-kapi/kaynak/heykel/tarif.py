@@ -32,6 +32,9 @@ T = {
  'kargi': dict(boy=1.2, alt=.42, don=90, ucgen=1900, isima=[TURKUAZ], net=.7, son=uzat(.42, .82, -1.1)),
  'yay': dict(dosya='yay_3_a', boy=1.6, alt=-.8, cev=((0, 1, 0), (1, 0, 0), (0, 0, -1)), ucgen=1500, isima=[], son=lambda v, n: ((v - [0, 0, .25]) * [.66, 1, .92], n), ip=((0, -.75, -.5), (0, .75, -.5), .009), doy=1.2, net=.7),
  'asa': dict(boy=2.3, don=90, ucgen=2200, isima=[NANE, (.36, .06, .5, .4)], net=.7, gama=.72, isik=1.2),
+ 'sutun_buz': dict(isik=.78, gama=1.25, kutu=(2.5, 2.9, 2.4), ucgen=2800, isima=[]), 'duvar_buz': dict(kirp=lambda c: c[:, 2] > .06, isik=.85, gama=1.15, kutu=(4.12, 2.6, None), ucgen=2800, isima=[(.6, .06, .6, .6)]),
+ 'sutun_kurgan': dict(isik=1.3, gama=.86, boy=2.9, ucgen=2600, isima=[], kirp=lambda c: c[:, 1] < .405), 'duvar_kurgan': dict(don=-90, kirp=lambda c: c[:, 2] > .02, isik=2.1, gama=.72, kutu=(4.12, 2.6, None), ucgen=2800, isima=[]),
+ 'buzdik': dict(boy=2.0, alt=-.1, isik=.82, gama=1.15, ucgen=1800, isima=[(.52, .06, .45, .8)]), 'hazine': dict(don=180, boy=1.25, isik=1.7, gama=.78, ucgen=2400, isima=[]), 'geyik': dict(don=-60, boy=2.4, isik=1.6, gama=.8, ucgen=2200, isima=[]), 'ates': dict(boy=1.5, isik=1.8, gama=.75, ucgen=2600, isima=[KOR]),
  'cekic': dict(boy=2.9, alt=-.5, ucgen=2200, isima=[KOR], isik=1.8, gama=.7, kirp=lambda c: c[:, 1] > .2, sap=(.032, -.5, .24)),
  'sopa': dict(boy=3.4, alt=-.5, ucgen=2200, isima=[], gama=.9),
  # dünya

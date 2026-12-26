@@ -11,7 +11,7 @@ def dikissiz(m, k=.14):
     return m
 def kabart(l, guc, sar):
     md = 'wrap' if sar else 'nearest'; h = sum(a * nd.gaussian_filter(l, s, mode=md) for a, s in ((.5, 1.), (.8, 2.5), (1.4, 6))); gx = nd.sobel(h, 1, mode=md) * guc; gy = nd.sobel(h, 0, mode=md) * guc; n = np.stack([-gx, -gy, np.ones_like(gx)], -1); return n / np.linalg.norm(n, axis=-1, keepdims=True)
-R = {'z_buz': (TURKUAZ, .84, .86, .92, 2.4), 'z_kurgan': (None, 1.0, 1., .95, 3.2), 'z_kok': (TURKUAZ, 1.15, .95, .9, 3.), 'z_demir': (KOR, 1.2, .9, 1., 3.4), 'z_saray': (NANE, 1.25, .88, 1., 3.), 'z_ev': (None, 1.05, .95, 1., 3.)}
+R = {'z_buz': (TURKUAZ, .84, .86, .92, 2.4), 'z_kurgan': (None, .86, 1.04, .88, 3.2), 'z_kok': (TURKUAZ, 1.15, .95, .9, 3.), 'z_demir': (KOR, 1.2, .9, 1., 3.4), 'z_saray': (NANE, 1.25, .88, 1., 3.), 'z_ev': (None, 1.05, .95, 1., 3.)}
 for a, (k, isik, gama, doy, g) in R.items():
     p = f'{D}/{RD}/{a}.png'
     if not os.path.exists(p): p = p.replace('/r/', '/rg/')

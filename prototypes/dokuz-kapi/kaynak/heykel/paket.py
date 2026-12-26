@@ -1,4 +1,3 @@
-# PROTOTYPE - NOT FOR PRODUCTION
 # Heykelleri oyun paketine çevirir. python paket.py [ad ...]  (ara sonuç: hazir/ad.pkl), sonra varlik*.js yazar
 import sys, os, json, struct, io, base64, pickle, time, glob
 import numpy as np
@@ -6,8 +5,7 @@ K = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, K)
 from pisir import *
 from iskele import *
 from tarif import T
-D = os.environ['DK_IS']  # çizim, heykel ve ara dosyaların klasörü
-OYUN = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')); os.makedirs(D + '/hazir', exist_ok=True)
+D = '/tmp/claude-0/s/306278326974/scratchpad/dk2'; OYUN = '/home/user/Hasan-Can-Coskun/prototypes/dokuz-kapi'; os.makedirs(D + '/hazir', exist_ok=True)
 from PIL import Image
 def webp(a, q, sharp=False): b = io.BytesIO(); Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)).save(b, 'WEBP', quality=q, method=6, **({'use_sharp_yuv': True} if sharp else {})); return b.getvalue()
 def rgb2hsv(a):

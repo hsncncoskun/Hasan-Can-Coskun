@@ -21,6 +21,7 @@ After play: Oyun kasıyor ve bazen siyah ekran verip geri geliyor. Onları da d�
 
 After play: Oyunu sürekli oyna ve hataları , geliştirilmesi gereken yerleri bul ve bunları düzelttir ve geliştir. Oyunu tam anmalıyla en iyi , en kusursuz şekilde oluncaya kadar devam et ve bana sıklıkla bilgi ver. Bu görsel , ses , oynayış, hikaye , optimizasyon aklına gelebilecek her şey ama her şey olabilir.
 After play: "Düşman saldırılarının yaklaşık üçte biri, düşman ekran dışındayken başlıyor", "bildirim başlığı bey can çubuğunun üstüne biniyor" (Aralık 2026, kullanıcının onayladığı deneme listesi)
+After play: "Köşedeki ateş çanağı ile yakınındaki süs eşyası arasında, oyuncunun sığdığı ama odaya bağlı olmayan küçük bir cep kalıyor" (Aralık 2026, kullanıcının onayladığı deneme listesi)
 
 **Pitch:** Kardeşin Ayça en altta, senin de unuttuğun bir şey var. Yeraltının beş diyarını, her birinin dokuz kapısını ve onuncusunun ardındaki beyi aş; her ölümde Ulukayın'ın köklerinde yeniden uyan ve en baştan in.
 

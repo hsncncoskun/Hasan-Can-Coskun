@@ -33,7 +33,7 @@ export function yon() { let x = (tut('sag') ? 1 : 0) - (tut('sol') ? 1 : 0), y =
 
 // ---- Kayıt: depolama kapalıysa da oyun çalışır ----
 const AD = 'dokuz-kapi-1'; let bellek = null;
-export const YENI = () => ({ s: 2, kut: 0, topSal: 0, dal: {}, inis: 0, olum: 0, zafer: 0, enDerin: 0, silah: 'kilic', gorulen: [], sonOlum: '', ses: 1, muzik: 1, titresim: 1, sarsinti: 1, kolay: 0, ogrendi: 0, bey: {}, ani: [], sonlar: {}, sonSecim: '', yol: null });
+export const YENI = () => ({ s: 2, kut: 0, topSal: 0, dal: {}, inis: 0, olum: 0, zafer: 0, enDerin: 0, silah: 'kilic', gorulen: [], sonOlum: '', ses: 1, muzik: 1, titresim: 1, sarsinti: 1, kolay: 0, dugme: 1, saydam: .4, yazi: 1, ogrendi: 0, bey: {}, ani: [], sonlar: {}, sonSecim: '', yol: null });
 /** Eski, dokuz kapılı kayıt: kut, ağaç ve ayarlar kalır, hikâye baştan başlar */
 const tasi = v => ({ ...YENI(), ...v, s: 2, zafer: 0, enDerin: 0, sonOlum: '', gorulen: (v.gorulen || []).filter(x => x.startsWith('t_') || x === 'bitirici'), bey: {}, ani: [], sonlar: {}, sonSecim: '', yol: null });
 export function oku() { try { const v = JSON.parse(localStorage.getItem(AD)); if (v && v.s === 1) return tasi(v); if (v && v.s === 2) return { ...YENI(), ...v }; } catch { } return bellek || YENI(); }

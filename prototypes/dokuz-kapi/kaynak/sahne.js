@@ -9,10 +9,12 @@ export const ekran = { w: 1, h: 1, dik: false, pr: 1, uz: 17 }; export let kalit
 const golgeK = .25; let son = null;
 function RT(w, h, o) { return new T.WebGLRenderTarget(w, h, { type: T.HalfFloatType, ...o }); }
 export function boyut() {
-  const w = ekran.w = innerWidth, h = ekran.h = innerHeight; ekran.dik = h > w * 1.05; ekran.pr = CHEAP ? .5 : min(devicePixelRatio || 1, kalite === 2 ? 2 : kalite === 1 ? 1.4 : 1); cizer.setPixelRatio(ekran.pr); cizer.setSize(w, h, false);
+  const w = ekran.w = hud.clientWidth || innerWidth, h = ekran.h = hud.clientHeight || innerHeight; ekran.dp = devicePixelRatio; ekran.dik = h > w * 1.05; ekran.pr = CHEAP ? .5 : min(devicePixelRatio || 1, kalite === 2 ? 2 : kalite === 1 ? 1.4 : 1); cizer.setPixelRatio(ekran.pr); cizer.setSize(w, h, false);
   kamera.aspect = w / h; kamera.fov = ekran.dik ? 50 : 40; const yari = Math.tan(kamera.fov * PI / 360); ekran.uz = max(ekran.dik ? 18 : 15.4, (ekran.dik ? 5.1 : 9) / (yari * kamera.aspect)); kamera.updateProjectionMatrix();
   const hp = min(devicePixelRatio || 1, 2); hud.width = w * hp; hud.height = h * hp; hc.setTransform(hp, 0, 0, hp, 0, 0); if (son) { son.dispose(); son = null; }
 }
+/** Telefon dönerken tarayıcı ölçüyü geç bildirebilir: tuvalin gerçek boyuna her karede bakılır */
+export function boyutBak() { const w = hud.clientWidth, h = hud.clientHeight; if (w && h && (w !== ekran.w || h !== ekran.h || devicePixelRatio !== ekran.dp)) boyut(); if (scrollX || scrollY) scrollTo(0, 0); }
 export const boyutSil = () => { if (son) { son.dispose(); son = null; } };
 addEventListener('resize', boyut); addEventListener('orientationchange', () => { setTimeout(boyut, 120); setTimeout(boyut, 500); }); visualViewport?.addEventListener('resize', boyut);
 export function kaliteAyarla(k) { if (k === kalite) return; kalite = k; gunes.castShadow = k > 0; cizer.shadowMap.enabled = k > 0 && !CHEAP; sahne.traverse(o => { if (o.material) for (const m of [].concat(o.material)) m.needsUpdate = true; }); boyut(); }

@@ -7,6 +7,14 @@
   volume: a(1.15, 0, 1.5, .05),            // efekt sesi
   muzik: a(.5, 0, 1, .02),            // müzik sesi
   cikis: a(.72, .3, 1, .02),            // son çıkış düzeyi; tepeler bundan sonra yumuşatılır
+  // ---- ekran: boy ve saydamlık Ayarlar'dan seçilir ----
+  dugme_kucuk: a(.62, .4, 1, .02),     // dokunmatik düğme boyları (1 = 86 piksellik vuruş düğmesi)
+  dugme_orta: a(.76, .4, 1.2, .02),
+  dugme_buyuk: a(1, .6, 1.4, .02),
+  yazi_kucuk: a(.68, .5, 1, .02),      // oyun içi yazı ve gösterge boyları, telefonda
+  yazi_orta: a(.8, .5, 1.2, .02),
+  yazi_buyuk: a(1, .6, 1.4, .02),
+  yazi_genis: a(1.25, 1, 1.6, .05),    // tablet ve bilgisayarda yukarıdakilerin çarpanı
   // ---- oyuncu ----
   hiz: a(6.2, 3, 10, .1),              // m/sn
   ivme: a(16, 4, 40, 1),               // hıza yaklaşma

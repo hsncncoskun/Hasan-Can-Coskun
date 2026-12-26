@@ -37,7 +37,7 @@ button:focus { outline: none; }
 #baslik .tuslar { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 16px; color: var(--kece2); margin-top: 6px; }
 kbd { font: 800 15px Alegreya, sans-serif; color: #1a1522; background: var(--kece); padding: 2px 8px 3px; border-radius: 3px; }
 @media (orientation: portrait) { #baslik { align-items: flex-end; justify-content: center; padding-left: 16px; padding-bottom: calc(40px + var(--alt)); background: linear-gradient(0deg, rgba(9, 7, 14, .95) 22%, rgba(9, 7, 14, .55) 55%, rgba(9, 7, 14, 0) 80%); } #baslik h1 { font-size: 84px; } }
-@media (max-height: 520px) and (orientation: landscape) { #baslik .ic { width: min(500px, 62vw); gap: 11px; } #baslik h1 { font-size: 66px; } #baslik h1 span { display: inline; margin-left: .22em; } #baslik .alt { max-width: 44ch; margin-bottom: 2px; } #baslik .tuslar { display: none; } }
+@media (max-height: 520px) and (orientation: landscape) { #baslik .ic { width: min(500px, 62vw); gap: 7px; } #baslik .alt { font-size: 16px; line-height: 1.35; } #baslik .dgm { min-height: 46px; padding-top: 7px; padding-bottom: 7px; } #baslik h1 { font-size: 58px; } #baslik h1 span { display: inline; margin-left: .22em; } #baslik .alt { max-width: 44ch; margin-bottom: 2px; } #baslik .tuslar { display: none; } }
 /* Kartlar */
 .secim { width: min(1040px, 100%); display: grid; gap: 18px; }
 .secim header { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; }

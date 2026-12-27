@@ -26,6 +26,7 @@ After play: "Duvara çarpan düşmanda DUVAR yazısı ile hasar sayısı aynı n
 After play: "Devam et armağan listesinin altında kalıyor ve pencere hep en üstten açılıyor. Dokunmatikte başka kapatma yolu yok" (Aralık 2026, kullanıcının onayladığı deneme listesi)
 After play: "İkinci dokunuş bütün kaydı siliyor", "dokunuş, arkada görünmeyen düğmeye geçiyor" (Aralık 2026, kullanıcının onayladığı deneme listesi)
 After play: "Karakterlerin vuruşları aynı sadece bölüm değişiyor", "sersemletme olayı oyunu çok kolay yapıyor", "Ülgen tanrısında kaçma esnasında etrafında vurma özelliği çok op nerf gerekiyor" (Aralık 2026)
+After play: 13. sürümün denge listesi: "Ateş İzi hatası", "Son diyarlar kolay", beylere kendine özgü hareketler, "İlk diyarı ayrıca zorlaştırma" (Aralık 2026)
 
 **Pitch:** Kardeşin Ayça en altta, senin de unuttuğun bir şey var. Yeraltının beş diyarını, her birinin dokuz kapısını ve onuncusunun ardındaki beyi aş; her ölümde Ulukayın'ın köklerinde yeniden uyan ve en baştan in.
 

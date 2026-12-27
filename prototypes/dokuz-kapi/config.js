@@ -35,6 +35,7 @@
   karsila_sure: a(.45, .2, 1, .05),    // kalkan süresi, sn
   karsila_kes: a(.6, 0, 1, .05),       // geç karşılamada kesilen hasar oranı
   hasar_sonrasi: a(.6, .1, 1.5, .05),  // vurulunca dokunulmazlık, sn
+  hasar_sonrasi_derin: a(.5, .1, 1.5, .05), // derin_bolum'den sonra
   enerji: a(100, 50, 200, 5),
   enerji_vurus: a(9, 1, 30, 1),        // vuruş başına
   enerji_ozel: a(50, 10, 100, 5),      // özel vuruşun bedeli
@@ -64,7 +65,7 @@
   yakin_hasar: a(.84, .5, 1, .02),        // kılıç ve baltayla alınan hasar; dibinde dövüşmenin karşılığı
   bitir_menzil: a(3.1, 1, 5, .1),
   al_guc: a(.06, 0, .3, .01),          // ilk "al"ın hasar artışı; sonrakiler azalarak ekler
-  al_tavan: a(1.1, .2, 4, .05),        // al gücünün yaklaştığı en yüksek hasar artışı
+  al_tavan: a(.8, .2, 4, .05),        // al gücünün yaklaştığı en yüksek hasar artışı
   sal_kut: a(1.5, .5, 4, .1),          // salınan canın verdiği kut çarpanı
   al_can: a(12, 0, 50, 1),
   boss_bitir: a(.05, .02, .5, .01),    // bossa bitiricinin can oranı
@@ -75,12 +76,15 @@
   d_hiz: a(1, .5, 1.6, .05),
   d_artis: a(.2, 0, .3, .005),       // bölüm başına can artışı
   d_hasar_artis: a(.07, 0, .2, .005),  // bölüm başına hasar artışı
+  d_hasar_derin: a(.11, 0, .3, .005),  // onuncu bölümden sonra bölüm başına hasar artışı
   d_sersem: a(.095, 0, .3, .005),       // bölüm başına sersemleme eşiği artışı
   bey_sersem: a(.06, 0, .3, .005),     // bey ve azmanlarda
   boss_direnc: a(1.2, 1, 2, .05),      // bey her bitiricide bu kadar zor sersemler
   saldiran: a(2, 1, 5, 1),             // aynı anda saldırabilen (ilk diyar)
   disari_bekle: a(6, 0, 20, .5),       // ekran dışındaki düşman en çok bu kadar saldırmadan bekler, sn
-  saldiran_sonra: a(3, 1, 6, 1),       // ikinci diyardan sonra
+  saldiran_sonra: a(3, 1, 6, 1),       // ikinci diyarda
+  saldiran_derin: a(4, 1, 6, 1),       // derin_bolum'den sonra
+  derin_bolum: a(20, 10, 50, 1),       // son diyarların zorluğu bu bölümden sonra başlar
   tepegoz_can: a(2300, 400, 6000, 50),
   yelbegen_can: a(7500, 600, 15000, 50),
   temir_can: a(12000, 800, 30000, 50),
@@ -113,6 +117,8 @@
   birlesik: a(.6, 0, 1, .05),          // uygun birleşik gücün karta çıkma olasılığı
   cark: a(2, 0, 9, 1),                 // inişte kartları yeniden çekme hakkı
   adim_ara: a(1.2, 0, 5, .1),          // Yıldırım Adımı ve Fırtına Yürüyüşü en sık bu kadar sn'de bir çalışır
+  kacin_ara: a(1.2, 0, 5, .1),         // Kar Fırtınası ve Yer Sarsan aynı düşmana en sık bu kadar sn'de bir değer
+  kacin_ara_acemi: a(.8, 0, 5, .1),    // ilk beyi hiç geçmemiş oyuncuda
   adim_r: a(2.1, 1, 4, .1),            // Yıldırım Adımı'nın menzili, m
   adim_say: a(3, 1, 8, 1),             // bir kaçınmada çarpılan düşman
   cagri: a(100, 20, 300, 5),           // çağrının dolu hâli

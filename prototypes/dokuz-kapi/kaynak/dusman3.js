@@ -1,0 +1,52 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Düşmanların sonradan öğrendiği saldırılar (enaz: çıkmaya başladığı bölüm) ve irkilme, sersemleme, düşme, duruş çeşitleri
+import { PI, sin, cos, ara, random } from './cekirdek.js';
+import { S_ } from './saldiri.js';
+import { hareket as H } from './figur.js';
+import * as S from './sahne.js';
+import { mermiAt } from './dovus.js';
+import { diyarNo } from './diyar.js';
+import { cal } from './ses.js';
+const kolA = (a, b = 0) => ({ kolUL: [a, 0, .4 + b], kolUR: [a, 0, -.4 - b], kolAL: [-.3, 0, 0], kolAR: [-.3, 0, 0] });
+const PS = [{ govde: [.05, -.9, 0], kolUR: [-1.6, 0, -1.4], kolAR: [-1.0, 0, 0], kolUL: [-.6, 0, .6], yer: [0, -.1, -.08] }, { govde: [.55, .8, 0], kolUR: [-1.3, 0, .7], kolAR: [-.15, 0, 0], kolUL: [-.2, 0, .8], yer: [0, -.12, .15] }], PL = [{ govde: [.05, .9, 0], kolUL: [-1.6, 0, 1.4], kolAL: [-1.0, 0, 0], kolUR: [-.6, 0, -.6], yer: [0, -.1, -.08] }, { govde: [.55, -.8, 0], kolUL: [-1.3, 0, -.7], kolAL: [-.15, 0, 0], kolUR: [-.2, 0, -.8], yer: [0, -.12, .15] }];
+const cok = { bacUL: [-1.1, 0, .15], bacUR: [-1.0, 0, -.15], bacAL: [1.6, 0, 0], bacAR: [1.6, 0, 0] }, uc = { bacUL: [-1.2, 0, .1], bacUR: [-.8, 0, -.1], bacAL: [1.4, 0, 0], bacAR: [1.3, 0, 0], yer: [0, .7, 0] };
+const DON = [{ govde: [.15, -1.2, 0], kolUR: [-1.45, 0, -1.4], kolAR: [-.1, 0, 0], kolUL: [-1.2, 0, 1.2], yer: [0, -.2, 0] }, { govde: [.12, .1, 0], kolUR: [-1.55, 0, -1.4], kolAR: [0, 0, 0], kolUL: [-1.4, 0, 1.3], yer: [0, -.1, 0] }];
+const izle = (d, r) => { S.halka(d.x, d.z, r, d.renk, .35, .5); };
+/** Saldırıların zinciri listedeki sırayla kurulur: n, türün o ana kadarki saldırı sayısı */
+export const EK = {
+  cor: (d, n) => [
+    S_({ ad: 'Çift pençe', min: 0, max: 2.3, enaz: 11, hazir: .52, sure: .1, bitis: .14, bekle: 2.4, hasar: 8, sekil: { r: 2.25, aci: 1.7 }, atil: .7, iz: 1, zincir: n + 1 }, ...PS, d), S_({ ad: 'çift2', min: 99, max: 0, hazir: .34, sure: .1, bitis: .6, bekle: 2.4, hasar: 9, sekil: { r: 2.25, aci: 1.7 }, atil: .7, iz: -1 }, ...PL, d),
+    S_({ ad: 'Tepeden iniş', min: 2.4, max: 5.4, enaz: 14, hazir: .75, sure: .3, bitis: .85, bekle: 3.6, hasar: 12, sekil: { sekil: 'cember', r: 1.7, on: 3.2 }, atil: 3.2, yer: .5 }, { govde: [.6, 0, 0], bas: [-.5, 0, 0], ...kolA(.8), ...cok, yer: [0, -.3, 0] }, { govde: [.5, 0, 0], ...kolA(-2.7), ...uc }, d)],
+  yek: (d, n) => [S_({ ad: 'Geri sekme', min: 0, max: 4.4, enaz: 12, hazir: .6, sure: .22, bitis: .55, bekle: 3.6, hasar: 10, uzun: 1, bos: 1, sekil: { sekil: 'duz', uz: 9, en: .5 }, atil: -3.2, fn: q => { mermiAt({ ad: 'ok', x: q.x + sin(q.yn) * .8, z: q.z + cos(q.yn) * .8, y: 1.4, yn: q.yn, hiz: 16, r: .28, omur: 1, hasar: 10, sahip: q, renk: '#7de3ff', buyuk: 1.25 }); cal('ok', { v: .45, x: q.x }); } }, { govde: [.25, -1.0, 0], bas: [-.1, .95, 0], kolUL: [-1.57, 0, 1.0], kolAL: [0, 0, 0], silL: [1.57, 0, .6], kolUR: [-1.5, 0, -1.3], kolAR: [-2.2, 0, 0], ...cok, yer: [0, -.3, 0] }, { govde: [-.25, -1.0, 0], bas: [.1, .95, 0], kolUL: [-1.57, 0, 1.0], kolAL: [0, 0, 0], silL: [1.57, 0, .6], kolUR: [-1.4, 0, -1.9], kolAR: [-.7, 0, 0], bacUL: [-.9, 0, .1], bacUR: [.4, 0, -.1], bacAL: [.6, 0, 0], bacAR: [.9, 0, 0], yer: [0, .45, 0] }, d)],
+  al: (d, n) => [S_({ ad: 'Saç kırbacı', min: 0, max: 3.1, enaz: 21, hazir: .72, sure: .32, bitis: .85, bekle: 4.2, hasar: 13, itme: 7, sekil: { r: 3, aci: 6.3 }, fir: 1 }, { govde: [.5, -1.0, 0], bas: [.5, -.4, 0], ...kolA(.3, .4), yer: [0, -.25, 0] }, { govde: [-.25, .2, 0], bas: [-.5, 0, 0], ...kolA(-1.5, 1.0), yer: [0, .1, 0] }, d)],
+  arcura: (d, n) => [S_({ ad: 'Yer yarma', min: 3, max: 8, enaz: 21, hazir: 1.0, sure: .1, bitis: .95, bekle: 5, hasar: 15, itme: 7, uzun: 1, sekil: { sekil: 'duz', uz: 7.5, en: 1.5 }, yer: 1, fn: q => { S.saplama(q.x, .2, q.z, q.yn, 7.5, 1.6, '#c4e58c', .45); for (let i = 1; i < 7; i++) S.sac(q.x + sin(q.yn) * i * 1.15, .2, q.z + cos(q.yn) * i * 1.15, 5, { r: '#a6d46e', h: 2, yk: 7, o: .6 }); } }, { govde: [-.4, .5, 0], kolUR: [-2.9, 0, -.5], kolAR: [-.2, 0, 0], kolUL: [-1.2, 0, .5], bacUR: [-1.1, 0, -.1], bacAR: [1.1, 0, 0], yer: [0, .08, -.1] }, { govde: [.7, -.4, 0], kolUR: [-.7, 0, .1], kolAR: [0, 0, 0], kolUL: [.3, 0, .6], bacUR: [-.5, 0, -.1], bacAR: [.3, 0, 0], yer: [0, -.24, .15] }, d)],
+  kormos: (d, n) => [S_({ ad: 'Ruh çığlığı', min: 0, max: 3.6, enaz: 22, hazir: .8, sure: .1, bitis: .8, bekle: 5, hasar: 12, itme: 10, sekil: { sekil: 'cember', r: 3.1 }, fn: q => { izle(q, 3.2); S.sac(q.x, 1.2, q.z, 20, { r: q.renk, h: 7, yk: 3 }); cal('kukre', { v: .4, hiz: 1.5, x: q.x }); } }, { govde: [.7, 0, 0], bas: [.5, 0, 0], ...kolA(-1.0, -.7), yer: [0, -.2, 0] }, { govde: [-.4, 0, 0], bas: [-.6, 0, 0], ...kolA(-1.6, 1.0), yer: [0, .3, 0] }, d)],
+  barak: (d, n) => [S_({ ad: 'Çift ısırık', min: 0, max: 2.4, enaz: 16, hazir: .45, sure: .1, bitis: .12, bekle: 2.6, hasar: 8, sekil: { r: 2.3, aci: 1.3 }, atil: .8, zincir: n + 1 }, { bas: [.3, .5, 0], govde: [.06, .2, 0], yer: [0, -.08, -.2] }, { bas: [-.4, -.4, .3], govde: [-.1, -.2, 0], yer: [.1, .02, .2] }, d), S_({ ad: 'ısırık2', min: 99, max: 0, hazir: .32, sure: .1, bitis: .65, bekle: 2.6, hasar: 9, sekil: { r: 2.3, aci: 1.3 }, atil: 1.1 }, { bas: [.3, -.5, 0], govde: [.12, -.2, 0], yer: [0, -.14, -.2] }, { bas: [-.5, .4, -.3], govde: [-.22, .2, 0], kolUL: [-.7, 0, 0], yer: [-.1, .12, .25] }, d)],
+  konc: (d, n) => [S_({ ad: 'Çift yumruk', min: 0, max: 3.4, enaz: 17, hazir: .78, sure: .1, bitis: .18, bekle: 3, hasar: 11, itme: 5, sekil: { r: 3.2, aci: 1.5 }, atil: .6, iz: 1, zincir: n + 1 }, ...PS, d), S_({ ad: 'yumruk2', min: 99, max: 0, hazir: .55, sure: .12, bitis: .95, bekle: 3, hasar: 14, itme: 9, sekil: { r: 3.3, aci: 1.5 }, atil: .8, iz: -1 }, ...PL, d)],
+  kiynak: (d, n) => [S_({ ad: 'Makas', min: 3, max: 7, enaz: 26, hazir: .72, sure: .26, bitis: .85, bekle: 3.8, hasar: 14, sekil: { sekil: 'duz', uz: 6, en: 1.7 }, atil: 5.2, govdeVur: 1 }, { govde: [.5, 0, 0], bas: [-.4, 0, 0], ...kolA(-1.4, 1.1), ...cok, yer: [0, -.28, -.1] }, { govde: [.9, 0, 0], bas: [-.7, 0, 0], kolUL: [-1.6, 0, -.5], kolUR: [-1.6, 0, .5], kolAL: [0, 0, 0], kolAR: [0, 0, 0], bacUL: [.8, 0, .1], bacUR: [-.6, 0, -.1], bacAL: [.3, 0, 0], bacAR: [.9, 0, 0], yer: [0, .15, .1] }, d)],
+  bekci: (d, n) => [S_({ ad: 'Döner kesik', min: 0, max: 3.1, enaz: 35, hazir: .75, sure: .38, bitis: .9, bekle: 4.2, hasar: 14, itme: 7, sekil: { r: 3, aci: 6.3 }, fir: 1 }, { ...DON[0], sil: [1.35, 0, 1.5] }, { ...DON[1], sil: [1.35, 0, 1.5] }, d)],
+  golge: (d, n) => [S_({ ad: 'Gölge dönüşü', min: 0, max: 3.4, enaz: 45, hazir: .62, sure: .42, bitis: 1, bekle: 4.4, hasar: 13, itme: 7, sekil: { r: 3, aci: 6.3 }, fir: 2 }, { ...DON[0], sil: [1.35, 0, 1.5] }, { ...DON[1], sil: [1.35, 0, 1.5] }, d)],
+};
+/** Çıplak elle vuranlar: her saldırıda sağ ya da sol */
+export const CIFTEL = new Set(['cor', 'al', 'konc', 'kiynak', 'barak']);
+
+// ---- İrkilme: geriye, sağa, sola, öne katlanarak ----
+const irk = (a, b) => H([[0, a], [.3, b]]), irkSon = { govde: [-.1, .1, 0], bas: [0, 0, 0], kolUL: [-.2, 0, .3], kolUR: [-.2, 0, -.3], yer: [0, 0, 0] };
+export const IRK = [irk({ govde: [-.45, .3, 0], bas: [-.4, 0, 0], kolUL: [-.6, 0, .9], kolUR: [-.6, 0, -.9], yer: [0, 0, -.08] }, irkSon), irk({ govde: [-.15, .85, .3], bas: [-.1, .6, .3], kolUL: [-.3, 0, 1.1], kolUR: [-.9, 0, .2], bacUL: [.3, 0, .1], bacUR: [-.3, 0, -.1], yer: [.1, -.04, -.05] }, irkSon), irk({ govde: [-.15, -.85, -.3], bas: [-.1, -.6, -.3], kolUL: [-.9, 0, -.2], kolUR: [-.3, 0, -1.1], bacUL: [-.3, 0, .1], bacUR: [.3, 0, -.1], yer: [-.1, -.04, -.05] }, irkSon), irk({ govde: [.75, .1, 0], bas: [.5, 0, 0], kolUL: [-.8, 0, -.3], kolUR: [-.8, 0, .3], kolAL: [-1.2, 0, 0], kolAR: [-1.2, 0, 0], yer: [0, -.12, -.14] }, irkSon)];
+
+// ---- Sersemleme: sallanan ve diz çöken ----
+const SA = { govde: [.5, 0, .12], bas: [.35, 0, .2], kolUL: [.25, 0, .15], kolUR: [.25, 0, -.15], kolAL: [-.1, 0, 0], kolAR: [-.1, 0, 0], bacUL: [-.35, 0, .12], bacUR: [.25, 0, -.12], bacAL: [.5, 0, 0], bacAR: [.4, 0, 0], yer: [0, -.12, 0] }, SB = { govde: [.45, .25, 0], bas: [.6, 0, .1], kolUL: [-.5, 0, -.1], kolUR: [.35, 0, -.35], kolAL: [-.9, 0, 0], kolAR: [-.2, 0, 0], bacUL: [-1.4, 0, .1], bacAL: [1.6, 0, 0], bacUR: [.1, 0, -.1], bacAR: [1.45, 0, 0], yer: [0, -.4, 0] };
+const sur = l => { const h = H(l); h.kal = true; return h; };
+export const SERSEM = [sur([[0, SA], [.9, { ...SA, govde: [.55, 0, -.14], bas: [.4, 0, -.2] }], [1.8, SA], [60, SA]]), sur([[0, SA], [.35, SB, 1], [1.4, { ...SB, govde: [.6, .1, .08], bas: [.75, 0, -.1] }], [2.4, SB], [60, SB]])];
+
+// ---- Düşme: sırtüstü, yüzüstü, yana. Kalça yüksekliği modele göre ----
+const DUSB = new Map();
+export function dus(f, nx, nz, yn) {
+  const y0 = f.b.kalca.ilk.y, k = f.ad; if (!DUSB.has(k)) { const al = -(y0 - .22), sal = { kolUL: [-1.0, 0, 1.2], kolUR: [-1.0, 0, -1.2], kolAL: [-.4, 0, 0], kolAR: [-.4, 0, 0], bacUL: [-.3, 0, .2], bacUR: [.1, 0, -.2], bacAL: [.5, 0, 0], bacAR: [.3, 0, 0], govde: [0, 0, 0], bas: [-.2, 0, 0] }; DUSB.set(k, [[-1.4, 0, 0], [1.4, 0, 0], [-.3, .4, 1.4], [-.3, -.4, -1.4]].map(a => sur([[0, { kalca: a.map(x => x * .12) }], [.16, { ...sal, kalca: a.map(x => x * .3), yer: [0, .06, 0] }, 2], [.46, { ...sal, kalca: a, yer: [0, al, 0] }, 1], [.6, { ...sal, kalca: a.map(x => x * .95), yer: [0, al * .93, 0] }], [.72, { ...sal, kalca: a, yer: [0, al, 0] }]]))); }
+  const on = nx * sin(yn) + nz * cos(yn), yan = nx * cos(yn) - nz * sin(yn); f.oyna(DUSB.get(k)[k === 'barak' ? (yan > 0 ? 3 : 2) : Math.abs(yan) > .6 || random() < .25 ? (yan > 0 ? 3 : 2) : on > .1 ? 1 : 0]);
+}
+
+// ---- Duruş: diyar derinleştikçe duruş ve yürüyüş değişir, her düşman biraz farklıdır ----
+const DURUS = [{}, { govde: [.12, .12, 0], bas: [-.08, -.1, 0], bacAL: [.12, 0, 0], yer: [0, -.05, 0] }, { govde: [-.08, -.18, 0], bas: [.05, .15, 0], kolUL: [-.25, 0, .1], kolUR: [-.2, 0, -.1] }, { govde: [.2, 0, .06], bas: [-.18, 0, -.05], kolUL: [.2, 0, .2], kolUR: [.2, 0, -.2], yer: [0, -.09, 0] }, { govde: [-.12, .2, 0], bas: [.1, -.18, 0], kolUL: [-.35, 0, .15], kolUR: [.15, 0, -.2] }];
+export const durus = (q, k) => { const e = DURUS[diyarNo(k)], c = { ...q.dur }; if (q.model !== 'barak' && !q.silahL) for (const a in e) c[a] = (c[a] || [0, 0, 0]).map((v, i) => v + e[a][i]); return c; };
+export const yuruyus = q => ({ ...q.yuru, adim: (q.yuru?.adim || 1.5) * ara(.88, 1.14), zipla: (q.yuru?.zipla ?? .07) * ara(.7, 1.4), egil: (q.yuru?.egil ?? .14) + ara(-.05, .08), nefes: (q.yuru?.nefes || 2.1) * ara(.8, 1.2) });

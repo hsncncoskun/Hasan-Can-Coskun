@@ -45,7 +45,14 @@
   lamba: a(26, 0, 80, 1),
   agir_cekim: a(.28, .05, 1, .01),     // tam karşılama ve bitiricide zaman hızı
   // ---- sersemletme ve bitirici ----
-  sersem_sure: a(4, 1, 8, .25),        // sn
+  sersem_sure: a(3, 1, 8, .25),        // sn
+  sersem_bey: a(5.5, 1, 8, .25),       // beylerde sn
+  sersem_esik: a(1.1, .5, 3, .05),    // sıradan düşmanların sersemleme eşiği çarpanı
+  sersem_guc: a(.5, 0, 1, .05),        // armağanlardan gelen sersemletmenin düşmana işleyen payı (silah 1)
+  sersem_ust: a(1.5, 1, 3, .05),       // her sersemleyişten sonra eşik bu kadar büyür
+  irkilme_hak: a(1, 0, 8, 1),          // art arda bu kadar vuruştan sonraki irkilme son olur, sonra bir süre irkilmez
+  irkilme_zirh: a(2.4, 0, 5, .1),      // sn; bu sırada ağır vuruş da bölmez, özel vuruş böler
+  irkilme_son: a(.4, 0, 1, .05),       // hazırlığın bu payından sonra hafif vuruş saldırıyı bölemez
   sersem_azalma: a(5, 0, 30, 1),       // sn başına
   karsila_sersem: a(60, 10, 150, 5),
   duvar_sersem: a(28, 0, 100, 2),
@@ -58,6 +65,7 @@
   bitir_menzil: a(3.1, 1, 5, .1),
   al_guc: a(.06, 0, .3, .01),          // ilk "al"ın hasar artışı; sonrakiler azalarak ekler
   al_tavan: a(1.1, .2, 4, .05),        // al gücünün yaklaştığı en yüksek hasar artışı
+  sal_kut: a(1.5, .5, 4, .1),          // salınan canın verdiği kut çarpanı
   al_can: a(12, 0, 50, 1),
   boss_bitir: a(.05, .02, .5, .01),    // bossa bitiricinin can oranı
   azman_bitir: a(.25, .05, 1, .05),   // azmana bitiricinin can oranı; altına inince ölür
@@ -67,7 +75,8 @@
   d_hiz: a(1, .5, 1.6, .05),
   d_artis: a(.2, 0, .3, .005),       // bölüm başına can artışı
   d_hasar_artis: a(.07, 0, .2, .005),  // bölüm başına hasar artışı
-  d_sersem: a(.06, 0, .3, .005),       // bölüm başına sersemleme eşiği artışı
+  d_sersem: a(.095, 0, .3, .005),       // bölüm başına sersemleme eşiği artışı
+  bey_sersem: a(.06, 0, .3, .005),     // bey ve azmanlarda
   boss_direnc: a(1.2, 1, 2, .05),      // bey her bitiricide bu kadar zor sersemler
   saldiran: a(2, 1, 5, 1),             // aynı anda saldırabilen (ilk diyar)
   disari_bekle: a(6, 0, 20, .5),       // ekran dışındaki düşman en çok bu kadar saldırmadan bekler, sn
@@ -103,6 +112,9 @@
   kart: a(4, 2, 4, 1),                 // seçimde kart sayısı
   birlesik: a(.6, 0, 1, .05),          // uygun birleşik gücün karta çıkma olasılığı
   cark: a(2, 0, 9, 1),                 // inişte kartları yeniden çekme hakkı
+  adim_ara: a(1.2, 0, 5, .1),          // Yıldırım Adımı ve Fırtına Yürüyüşü en sık bu kadar sn'de bir çalışır
+  adim_r: a(2.1, 1, 4, .1),            // Yıldırım Adımı'nın menzili, m
+  adim_say: a(3, 1, 8, 1),             // bir kaçınmada çarpılan düşman
   cagri: a(100, 20, 300, 5),           // çağrının dolu hâli
   cagri_dolum: a(420, 100, 2000, 20),  // çağrıyı dolduran silah hasarı
   kolay_oner: a(15, 0, 50, 1),         // bu bölüme kadar her üç ölümde bir Umay'ın Eli önerilir

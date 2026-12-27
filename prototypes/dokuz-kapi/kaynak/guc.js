@@ -8,7 +8,7 @@ import { setTimeoutK } from './dusman.js';
 import { HAREKET } from './silahlar.js';
 import { cal } from './ses.js';
 export const EL = { gok: '#a9e2ff', ates: '#ff9a4a', buz: '#cfc6ff', yer: '#c4e58c', yel: '#d5f6f5', yara: '#ff9d86' };
-const var_ = id => !!G.armagan[id], yakin = (x, z, r, disi) => G.d.filter(d => d !== disi && !d.oldu && !d.gizli && hypot(d.x - x, d.z - z) < r + d.r).sort((a, b) => hypot(a.x - x, a.z - z) - hypot(b.x - x, b.z - z));
+const var_ = id => !!G.armagan[id]; export const yakin = (x, z, r, disi) => G.d.filter(d => d !== disi && !d.oldu && !d.gizli && hypot(d.x - x, d.z - z) < r + d.r).sort((a, b) => hypot(a.x - x, a.z - z) - hypot(b.x - x, b.z - z));
 
 // ---- Çarpanlar ----
 /** Hedeften bağımsız: oyuncunun bütün hasarına */
@@ -85,13 +85,13 @@ export function vurusOldu(v, tur, son, ha, ilk) {
 export function ozelBasladi() { const o = G.o; if (!arm('tac')) return; S.halka(o.x, o.z, 4.6, '#8fd8ff', .35, .4); for (const d of yakin(o.x, o.z, 4.5)) { S.simsek(o.x, 2.4, o.z, d.x, 1.2, d.z); hasarVer(d, 18 * arm('tac'), { tur: 'tanri', el: 'gok', sersem: 24 }); } cal('simsek', { v: .5 }); }
 export function kacinBasladi() { const o = G.o; o.kacinT = 0; if (arm('kar')) { S.halka(o.x, o.z, 3, '#b7a8ff', .35, .4); for (const d of yakin(o.x, o.z, 2.9)) { hasarVer(d, 12 * arm('kar'), { tur: 'tanri', el: 'buz', sersem: 6 }); usut(d, 2); } cal('buz', { v: .4 }); } o.tipT = 0; }
 export function kacinAdim(dt) { const o = G.o; if (var_('tipi') && (o.tipT -= dt) <= 0) { o.tipT = .11; G.alan.push({ tur: 'tipi', x: o.x, z: o.z, r: 1.1, t: 0, bit: 2.6, ara: .5, n: 0, hasar: 3.5, el: 'buz', vurunca: d => { if (!(d.tipB > G.t)) { d.tipB = G.t + .6; usut(d); } } }); } }
-export function kacinBitti() { const o = G.o; o.sonKac = G.t; if (arm('sarsak')) { S.halka(o.x, o.z, 2.8, '#a6d46e', .3, .5); S.tozKalk(o.x, o.z, 9); cal('yer', { v: .4, hiz: 1.2 }); for (const d of yakin(o.x, o.z, 2.6)) hasarVer(d, 15 * arm('sarsak'), { tur: 'tanri', el: 'yer', sersem: 16, x: d.x - o.x, z: d.z - o.z }); } if (var_('firtina')) { const l = yakin(o.x, o.z, 9).slice(0, 3); for (const d of l) yildirim(d, 20); if (l.length) cal('simsek', { v: .5 }); } }
+export function kacinBitti() { const o = G.o; o.sonKac = G.t; if (arm('sarsak')) { S.halka(o.x, o.z, 2.8, '#a6d46e', .3, .5); S.tozKalk(o.x, o.z, 9); cal('yer', { v: .4, hiz: 1.2 }); for (const d of yakin(o.x, o.z, 2.6)) hasarVer(d, 15 * arm('sarsak'), { tur: 'tanri', el: 'yer', sersem: 16, x: d.x - o.x, z: d.z - o.z }); } if (var_('firtina') && !(o.firT > G.t)) { const l = yakin(o.x, o.z, 7).slice(0, 2); for (const d of l) yildirim(d, 20, { sersem: 0 }); if (l.length) { o.firT = G.t + tune.adim_ara; cal('simsek', { v: .5 }); } } }
 /** Vuruş değerken kaçındı */
 export function tamKacti() { const o = G.o; yaz3(o.x, 2.6, o.z, 'Kıl payı', '#d5f6f5', 18); if (arm('golge')) { yavaslat(.5); o.golge = 1; o.f.flas(.05, .1, .12); cal('hazir', { v: .5 }); } }
 export function karsiladi(d) { if (arm('isik')) iyiles(4 * arm('isik')); if (d && !d.oldu && arm('ayna')) { don(d, 1.8 * arm('ayna')); usut(d); } }
 export function vuruldu() { const o = G.o; if (arm('tandir') && !(o.tanT > G.t)) { o.tanT = G.t + 2; patla(o.x, o.z, 3.1, 28 * arm('tandir')); } }
 export function zirhKirildi() { const o = G.o; if (o.buzK) { o.buzK = 0; S.halka(o.x, o.z, 3.4, '#b7a8ff', .4, .4); cal('buz', { v: .55 }); for (const d of yakin(o.x, o.z, 3.4)) usut(d, 2); } }
-export function kapiBasi() { const o = G.o; o.buzK = 0; if (arm('buzZ')) { o.kalkan = max(o.kalkan || 0, 12 * arm('buzZ')); o.kalkT = 1e9; o.buzK = 1; } o.tanT = 0; o.sonKac = -9; }
+export function kapiBasi() { const o = G.o; o.buzK = 0; if (arm('buzZ')) { o.kalkan = max(o.kalkan || 0, 12 * arm('buzZ')); o.kalkT = 1e9; o.buzK = 1; } o.tanT = 0; o.adimT = o.firT = 0; o.sonKac = -9; }
 export function dusmanOldu(d, k) { if (!d.cagri && arm('kan')) iyiles(1.6 * arm('kan')); if (var_('kutlu') && k?.el === 'gok') iyiles(5); }
 export function bitirdi() { if (var_('kardes')) { G.o.antT = 6; yaz3(G.o.x, 3.2, G.o.z, 'Ant kardeşliği', '#f3a6ff', 18); } }
 export function sersemledi(d) { if (takimVar('yerana', 4) && !d.son) dikenHalka(d.x, d.z, 3, 28, d); }

@@ -6,6 +6,7 @@ import * as S from './sahne.js';
 import { G, oyuncuKur, odaBosalt, oyuncuAdim, mermiAdim, alanAdim, canliD, iyiles, kutKazan, maxCan, atHakki, arm, dal, yaz3, silahDegis, yavaslat, dur, bitirilebilir, oldur } from './dovus.js';
 import { dogur, dusmanAdim, TUR } from './dusman.js';
 import { SILAH, HAREKET } from './silahlar.js';
+import { ZINCIR } from './hareketler.js';
 import { TANRI, kartlar, armaganAl, damgalar, odulSec, odulBilgi, takim, cagriMi, TAKIM } from './armagan.js';
 import { GIRIS, SOZ, ACILIS, TAHT, BEY, ANI, CERCI } from './sozluk.js';
 import { diyar, diyarNo, bolumNo, tur as bolumTur, dalgalar, doldur, DIYAR, SON_KAPI, beyKapisi } from './diyar.js';
@@ -71,7 +72,7 @@ export function kapiyaGir(k, odul) {
   yanki(dy.tema); cal('kapi_kap', { v: .7 }); if (b === 1) cal('diyar', { v: .8, gec: .35 });
   S.odaKur({ ...d, tema: dy.tema, kapilar: son ? [] : tek ? [0] : bey ? [-3.4, 3.4] : d.kapi, sus: bey ? 6 : 5, aralik: son ? 4.3 : 0, ek: son ? g => { const t = esya('taht'); t.position.set(0, 0, -d.b - 2.3); g.add(t); } : null });
   const o = G.o; o.x = 0; o.z = d.b - 1.6; o.vx = o.vz = 0; o.yn = PI; o.f.kok.rotation.y = PI; o.hal = 'serbest'; o.donY = o.donE = 0; o.zin = 0; o.yavasT = 0; o.f.birak(); { const g = o.f.tut.sil || o.f.tut.silL; if (g) g.g.visible = true; } o.dok = 1; kapiBasi(); o.atHak = atHakki(); S.kam.hx = 0; S.kam.hz = 0; S.kameraAdim(.016, true); R.bekD = bey ? 1.2 : tr === 'azman' ? 1.2 : .9;
-  R.baslik = b === 1 ? { a: `${diyarNo(k) + 1}. Diyar`, b: dy.ad, c: dy.soz, t: 0, s: G.ders ? 2.6 : 4.2 } : { a: `${dy.ad}, ${b}. bölüm`, b: bey ? BEYAD(k) : { azman: 'Azman', sinav: R.sinav?.ad, konak: 'Konak', olay: 'Karşılaşma' }[tr] || `${b}. Kapı`, t: 0, s: 2.6 }; if (b === 1 && !G.ders) R.bekD = 2.4; muzik(parca(k, tr)).then(() => { if (G.kapi === k && R.yer === 'inis') hazirla(son ? 'son' : parca(k + 1, nt)); }); if (tr === 'konak') konakKur(); if (olay) olayKur(); if (k === 41 && !kayit.gorulen.includes('taht')) { kayit.gorulen.push('taht'); yaz(kayit); R.bek = { t: .6, f: () => U.resimAc(TAHT) }; } G.olay('kapi', k);
+  R.baslik = b === 1 ? { a: `${diyarNo(k) + 1}. Diyar`, b: dy.ad, c: dy.soz, t: 0, s: G.ders ? 2.6 : 4.2 } : { a: `${dy.ad}, ${b}. bölüm`, b: bey ? BEYAD(k) : { azman: 'Azman', sinav: R.sinav?.ad, konak: 'Konak', olay: 'Karşılaşma' }[tr] || `${b}. Kapı`, t: 0, s: 2.6 }; if (b === 1 && !G.ders) R.bekD = 2.4; muzik(parca(k, tr)).then(() => { if (G.kapi === k && R.yer === 'inis') hazirla(son ? 'son' : parca(k + 1, nt)); }); if (tr === 'konak') konakKur(); if (olay) olayKur(); if (k === 41 && !kayit.gorulen.includes('taht')) { kayit.gorulen.push('taht'); yaz(kayit); R.bek = { t: .6, f: () => U.resimAc(TAHT) }; } G.olay('kapi', k); if (b === 1 && diyarNo(k)) U.bildir('Yeni hareket: ' + ZINCIR[o.silah][diyarNo(k)].ad, 'Vuruşlarına yeni bir zincir katıldı.');
 }
 // ---- Konak: ateş, Çerçi ----
 const kes = (a, b) => Math.round(a * tune.fiyat * (1 + tune.fiyat_diyar * diyarNo(G.kapi)) / 5) * 5 || b;

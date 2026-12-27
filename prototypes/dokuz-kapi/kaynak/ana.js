@@ -9,6 +9,8 @@ import { G, silahDegis } from './dovus.js';
 import { TUR } from './dusman.js';
 import { R, eveGit, inisAdim, kapiyaGir, inisBasla, gecis, devamEt, beyDiz, yolSil, yerHazirla } from './inis.js';
 import { SILAH } from './silahlar.js';
+import { ZINCIR, AGIR, CIKIS } from './hareketler.js';
+import { dus } from './dusman3.js';
 import { diyarNo } from './diyar.js';
 import { OLAY } from './karsilasma.js';
 import * as U from './arayuz.js';
@@ -79,7 +81,8 @@ const oyun = {
   get scene() { return sahne; }, get state() { const o = G.o; return { sahne, yer: R.yer, asama: R.asama, kapi: G.kapi, pencere: U.acik() ? document.querySelector('.pencere:last-of-type')?.id : null, x: o?.x, z: o?.z, can: o?.can, maxC: o?.maxC, en: o?.en, hal: o?.hal, silah: o?.silah, d: G.d.map(d => ({ tur: d.tur, x: d.x, z: d.z, can: d.can, hal: d.hal, sersem: d.sersem, gizli: !!d.gizli, son: !!d.son })), kut: kayit.kut, al: G.al, sal: G.sal, dalga: R.dalga, t: G.t, kare, seed: tohumOku(), ses: durum(), kalite: S.kalite, armagan: Object.keys(G.armagan), perde: R.perde }; },
   events: olaylar, press(k) { vurulan.add(k); dispatchEvent(new KeyboardEvent('keydown', { code: k, key: k })); basili.delete(k); }, hold(k, v = true) { v ? basili.add(k) : basili.delete(k); }, step(n = 1) { for (let i = 0; i < n; i++) adim(STEP); ciz(STEP * n); }, hizli(n) { for (let i = 0; i < n; i++) adim(STEP); }, G, R, S, kayit,
   yeniFigur(ad) { const q = TUR[ad], f = new Figur(q ? q.model : ad, { s: q ? q.s : 1, dur: q ? q.dur : {}, isi: q?.isi, yuru: q?.yuru }); if (q?.silah) f.silahTak(q.silah[0], 'R', q.silah[1], q.silah[2]); if (q?.silahL) f.silahTak(q.silahL, 'L', .4, 1.1); return pelTak(f); },
-  pozla(f, tur, t) { f.birak(); f.gecis = 1; f.hiz = 0; const v = SILAH[G.o.silah], h = { h0: v.hafif[0], h1: v.hafif[1 % v.hafif.length], h2: v.hafif[2 % v.hafif.length], agir: v.agir, ozel: v.ozel }[tur]; if (tur === 'kos') { f.hiz = f.yuru.tam || 4; f.faz = t; f.adimla(1e-4, f.hiz); } else if (h) { f.oyna(h.har); f.gecis = 1; f.adimla(t, 0); f.gecis = 1; f.adimla(1e-5, 0); } else if (TUR[tur.split(':')[0]]) { const s = TUR[tur.split(':')[0]].sal[+tur.split(':')[1]]; f.oyna(s.har); f.gecis = 1; f.adimla(t, 0); f.adimla(1e-5, 0); } else f.adimla(1e-4, 0); f.gecis = 1; f.adimla(1e-5, tur === 'kos' ? f.yuru.tam || 4 : 0); },
+  pozla(f, tur, t) { f.birak(); f.gecis = 1; f.hiz = 0; const v = SILAH[G.o.silah], h = { h0: v.hafif[0], h1: v.hafif[1 % v.hafif.length], h2: v.hafif[2 % v.hafif.length], agir: v.agir, ozel: v.ozel, cikis: CIKIS[G.o.silah], a1: AGIR[G.o.silah][0], a2: AGIR[G.o.silah][1] }[tur] || (/^z\d\d$/.test(tur) ? ZINCIR[G.o.silah][tur[1] - 1].hafif[tur[2]] : null); if (tur === 'kos') { f.hiz = f.yuru.tam || 4; f.faz = t; f.adimla(1e-4, f.hiz); } else if (h) { f.oyna(h.har); f.gecis = 1; f.adimla(t, 0); f.gecis = 1; f.adimla(1e-5, 0); } else if (TUR[tur.split(':')[0]]) { const s = TUR[tur.split(':')[0]].sal[+tur.split(':')[1]]; f.oyna(s.har); f.gecis = 1; f.adimla(t, 0); f.adimla(1e-5, 0); } else f.adimla(1e-4, 0); f.gecis = 1; f.adimla(1e-5, tur === 'kos' ? f.yuru.tam || 4 : 0); },
+  dusDene: (f, x, z) => dus(f, x, z, 0),
   kapiyaGir, inisBasla, devamEt, eveGit, OLAY, D: V, gecDoku, yerHazirla, gecisDene: k => gecis(() => kapiyaGir(k, { t: 'kut' }), diyarNo(k)), silahDegis, U, A, V, P,
 };
 window.onerror = (m, s, l, k, e) => { olaylar.push(['hata', String(e?.stack || m)]); };

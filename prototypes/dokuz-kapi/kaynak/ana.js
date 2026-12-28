@@ -1,7 +1,7 @@
 // PROTOTYPE - NOT FOR PRODUCTION
 // Ana döngü: sabit adım, zaman oyunları, sahneler, denetim kancaları
 import { pelTak } from './pelerin.js';
-import { T, clock, params, STEP, CHEAP, tune, kayit, yaz, tohumla, vurulan, basili, bas, kolOku, min, max, yak, sonGirdi, tohumOku } from './cekirdek.js';
+import { T, clock, params, STEP, CHEAP, tune, kayit, yaz, tohumla, vurulan, basili, bas, kolOku, min, max, hypot, yak, sonGirdi, tohumOku } from './cekirdek.js';
 import * as S from './sahne.js';
 import { Figur, varlikYukle, gecDoku, dokuHazirla, dokuYenile, isinmaKur, esya } from './figur.js';
 import { n as PARCA } from './varlik.json';
@@ -52,18 +52,22 @@ let FG = [], FAD = []; function figurler() {
 }
 function figurYazi() { const c = S.hc; c.clearRect(0, 0, S.ekran.w, S.ekran.h); for (const [x, z, a] of FAD) { const [px, py] = S.izdus(x, 0, z + .9); c.font = '800 20px Alegreya, sans-serif'; c.textAlign = 'center'; c.lineWidth = 5; c.strokeStyle = '#0c0912'; c.strokeText(a, px, py + 22); c.fillStyle = '#ece2cd'; c.fillText(a, px, py + 22); } }
 // ---- Çizim ve kalite ----
-function ciz(dt) { S.boyutBak(); kulak.x = S.kam.x; S.ciz3(); if (sahne === 'figures') figurYazi(); else U.ciz(dt); }
-let son = 0, birikim = 0, kayma = 0, kotu = 0, olcT = 0, olcN = 0, ilkK = null, kilit = false; const manuel = params.has('manual');
+function ciz(dt) { S.boyutBak(); kulak.x = S.kam.x; const p = document.querySelector('.pencere:last-of-type'); if (!(U.acik() && p?.id === 'anlati')) S.ciz3(dt); if (sahne === 'figures') figurYazi(); else U.ciz(dt); }
+/** İki çizim arası en az süre. Pencere açıkken ya da kimse kıpırdamıyorken 60 kare çizmek yalnızca pili harcar ve telefonu ısıtır */
+const durgun = () => { const o = G.o; return !!o && !R.is && !R.perde && !R.baslik && !G.bek && !R.bek && !G.bitis && !(G.durma > 0) && !G.yazi.length && o.hal === 'serbest' && hypot(o.vx, o.vz) < .15 && hypot(S.kam.x - S.kam.hx, S.kam.z - S.kam.hz) < .06 && S.kam.sars < .02 && !(R.yer === 'inis' && (R.asama === 'savas' || G.d.some(d => !d.oldu))); };
+const aralik = () => { if (sahne === 'title' || U.acik()) return 1 / (sahne === 'title' ? tune.kare_durgun : tune.kare_pencere); const t = kayit.pil ? 0 : 1 / tune.kare_tasarruf; return durgun() ? max(t, 1 / tune.kare_durgun) : t; };
+let cizT = 0, son = 0, birikim = 0, kayma = 0, kotu = 0, olcT = 0, olcN = 0, ilkK = null, kilit = false; const manuel = params.has('manual');
 /** Kareler yavaşsa çözünürlüğü basamak basamak indirir. En alta inmek de hızlandırmadıysa sorun çözünürlük değildir (düşük güç kipi 30 kareye kilitler): netliği geri verir */
 function kaliteBak(dt) {
-  if (CHEAP || kilit || document.hidden || kayip || dt > .4 || R.perde > 0) return; olcT += dt; olcN++; if (dt > .0215) kotu++; if (olcT < 2) return; const o = olcT / olcN, k = kotu / olcN; olcT = olcN = kotu = 0; if (k < .4) return;
+  if (CHEAP || kilit || document.hidden || kayip || dt > .4 || R.perde > 0) return; olcT += dt; olcN++; if (dt > (kayit.pil ? .0215 : .042)) kotu++; if (olcT < 2) return; const o = olcT / olcN, k = kotu / olcN; olcT = olcN = kotu = 0; if (k < .4) return;
   if (S.kalite > 0) { ilkK ??= [S.kalite, o]; S.kaliteAyarla(S.kalite - 1); } else { kilit = true; if (ilkK && o > ilkK[1] * .85) { S.kaliteAyarla(ilkK[0]); kayit.cz = null; yaz(kayit); return; } } kayit.cz = [S.kalite, Date.now()]; yaz(kayit);
 }
+U.pilDegisince(() => { S.pilAyarla(kayit.pil); kilit = false; ilkK = null; kayit.cz = null; olcT = olcN = kotu = 0; });
 function dongu(ts) {
   requestAnimationFrame(dongu); const t = window.GAME_CLOCK ? clock.now() : ts / 1000; let dt = t - son; son = t; if (!(dt > 0)) return; kaliteBak(dt); if (dt > .25) dt = .05; if (kayip) return;
   // Saat 1 ms'ye yuvarlanır ve titrer: 60 ve 120 Hz'de süre tam kareye oturtulur, yoksa bir kare hiç, ardındaki iki adım ilerler ve oyun takılıyor görünür. Aradaki fark birikince geri verilir
   const k = Math.round(dt * 120), d = k / 120; if (k > 0 && k < 7 && Math.abs(dt - d) < .0011) { kayma += dt - d; dt = d; if (Math.abs(kayma) > STEP) { dt += kayma; kayma = 0; } }
-  birikim = min(birikim + dt, .1); let n = 0; while (birikim >= STEP - 1e-5 && n < 5) { birikim -= STEP; n++; try { adim(STEP); ard = 0; } catch (e) { hata(e); if (++ard === 90) bozuk(); } } if (n) try { ciz(n * STEP); } catch (e) { hata(e); }
+  birikim = min(birikim + dt, .1); let n = 0; while (birikim >= STEP - 1e-5 && n < 5) { birikim -= STEP; n++; try { adim(STEP); ard = 0; } catch (e) { hata(e); if (++ard === 90) bozuk(); } } cizT += n * STEP; if (n && cizT >= aralik() - .001) { const d = cizT; cizT = 0; try { ciz(min(d, .1)); } catch (e) { hata(e); } }
 }
 /** ilk: yüklemede örnek bir oda ve figürlerle; yoksa (bağlantı kopup gelince) eldeki sahneyle */
 async function isit(ilk) {
@@ -92,6 +96,6 @@ window.onerror = (m, s, l, k, e) => { olaylar.push(['hata', String(e?.stack || m
 (async () => {
   const y = document.getElementById('yukleniyor'), oran = v => y.style.setProperty('--y', v.toFixed(3)); let bit = 0;
   const parca = (i, d = 0) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = `varlik${i}.js`; s.onload = () => { oran(++bit / PARCA * .8); s.remove(); ok(); }; s.onerror = () => { s.remove(); d < 3 ? setTimeout(() => parca(i, d + 1).then(ok, no), 600 * (d + 1)) : no(Error('parça inmedi: ' + i)); }; document.head.append(s); });
-  try { await Promise.all(Array.from({ length: PARCA }, (_, i) => parca(i + 1))); await varlikYukle(); await yerHazirla(-1, v => oran(.8 + v * .16)); if (kayit.cz && Date.now() - kayit.cz[1] < 864e5) S.kaliteAyarla(kayit.cz[0]); window.game = oyun; S.boyut(); await isit(true); oran(1); ac(); }
+  try { await Promise.all(Array.from({ length: PARCA }, (_, i) => parca(i + 1))); await varlikYukle(); await yerHazirla(-1, v => oran(.8 + v * .16)); S.pilAyarla(kayit.pil); if (kayit.cz && Date.now() - kayit.cz[1] < 864e5) S.kaliteAyarla(kayit.cz[0]); window.game = oyun; S.boyut(); await isit(true); oran(1); ac(); }
   catch (e) { console.error(e); olaylar.push(['hata', String(e?.stack || e)]); y.classList.add('hata'); y.innerHTML = 'Oyun dosyaları inmedi<button type="button">Tekrar dene</button>'; y.querySelector('button').onclick = () => location.reload(); }
 })();

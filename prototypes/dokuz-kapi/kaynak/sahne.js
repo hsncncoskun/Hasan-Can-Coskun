@@ -12,7 +12,7 @@ function cizerKur() {
 export const cizer = cizerKur(); cizer.shadowMap.enabled = !CHEAP; cizer.shadowMap.type = T.PCFShadowMap; cizer.toneMapping = T.ACESFilmicToneMapping; cizer.info.autoReset = true;
 export const sahne = new T.Scene(), kamera = new T.PerspectiveCamera(40, 1, 1, 160); sahne.fog = new T.Fog('#0b0912', 26, 64); sahne.background = new T.Color('#0b0912');
 export const ekran = { w: 1, h: 1, dik: false, pr: 1, pk: 1, uz: 17 }; export let kalite = CHEAP ? 0 : 3; // 3 en net, 0 en hafif
-const dokunma = navigator.maxTouchPoints > 0 && matchMedia('(pointer: coarse)').matches, OLCEK = [.55, .7, .85, 1]; let golgeN = 0, progN = 0;
+const dokunma = navigator.maxTouchPoints > 0 && matchMedia('(pointer: coarse)').matches, OLCEK = [.55, .7, .85, 1]; let progN = 0;
 const golgeK = .25; let son = null;
 function RT(w, h, o) { return new T.WebGLRenderTarget(w, h, { type: T.HalfFloatType, ...o }); }
 const olcek = document.createElement('div'); olcek.id = 'olcek'; olcek.setAttribute('aria-hidden', 'true'); document.documentElement.append(olcek);
@@ -30,7 +30,10 @@ export function boyut() {
 /** Tuvalin boyu değişince içi silinir. O yüzden yalnızca burada, yeni kare çizilmeden hemen önce değişir; başka yerde değişirse ekran siyah görünür */
 export function boyutBak() { const [w, h] = ekranOlcu(); if (w && h && (w !== ekran.w || h !== ekran.h || devicePixelRatio !== ekran.dp)) boyut(); if (scrollX || scrollY) scrollTo(0, 0); }
 /** Yalnızca ara hedefin çözünürlüğü değişir: tuval silinmez, hiçbir gölgelendirici yeniden derlenmez */
-export function kaliteAyarla(k) { k = max(0, min(3, k)); if (CHEAP || k === kalite) return; kalite = k; ekran.pk = ekran.pr * OLCEK[k]; if (son) { son.dispose(); son = null; } }
+let tavan = 3, golgeSik = 0, golgeT = 0;
+/** Pil seçeneği: 0 tasarruf, 1 dengeli, 2 en güzel. Telefonda netliğin tavanını ve gölgenin yenilenme sıklığını belirler */
+export function pilAyarla(p) { tavan = p > 1 ? 3 : p > 0 ? (dokunma ? 2 : 3) : 1; golgeSik = p < 2 ? 1 : 0; kaliteAyarla(tavan); }
+export function kaliteAyarla(k) { k = max(0, min(tavan, k)); if (CHEAP || k === kalite) return; kalite = k; ekran.pk = ekran.pr * OLCEK[k]; if (son) { son.dispose(); son = null; } }
 /** Derlenen program bellekte kalsın: son kullanan nesne silinince atılıp bir sonraki odada yeniden derleniyordu */
 function progTut() { const l = cizer.info.programs; if (!l || l.length === progN) return; for (const p of l) if (!p.tutuk) { p.tutuk = 1; p.usedTimes++; } progN = l.length; }
 // ---- Son işlem: ışıma, renk tonu, kenar karartma ----
@@ -41,9 +44,9 @@ const birles = sm(`uniform sampler2D b, c; uniform vec3 uGolge, uIsik; uniform v
 vec3 aces(vec3 x) { return clamp((x * (2.51 * x + .03)) / (x * (2.43 * x + .59) + .14), 0., 1.); }
 void main() { vec3 r = texture2D(a, v).rgb + texture2D(b, v).rgb * .55 + texture2D(c, v).rgb * .5; r = aces(r * .92); float l = dot(r, vec3(.3, .59, .11)); r *= mix(uGolge, uIsik, smoothstep(.05, .6, l)); r = mix(r, vec3(l), uSolgun); vec2 q = v - .5; float k = smoothstep(.42, .86, length(q * vec2(1.05, 1.))); r *= 1. - k * .62; r = mix(r, uPus.rgb, uPus.a * (k * .9 + .1)); gl_FragColor = vec4(pow(r, vec3(1. / 2.2)), 1.); }`, { b: { value: null }, c: { value: null }, ...TON });
 function gec(m, hedef) { tamE.material = m; cizer.setRenderTarget(hedef); cizer.render(SK, OK); }
-export function ciz3() {
+export function ciz3(dt = 1) {
   if (CHEAP) { cizer.setRenderTarget(null); cizer.render(sahne, kamera); progTut(); return; }
-  cizer.shadowMap.autoUpdate = kalite > 1; if (kalite < 2) cizer.shadowMap.needsUpdate = !(golgeN++ & 1);
+  { const sik = golgeSik || kalite < 2; golgeT += dt; cizer.shadowMap.autoUpdate = !sik; if (sik && golgeT > 1 / tune.golge_kare - .002) { golgeT = 0; cizer.shadowMap.needsUpdate = true; } }
   const w = floor(ekran.w * ekran.pk), h = floor(ekran.h * ekran.pk); if (!son) { const a = RT(w, h, { samples: dokunma ? 2 : 4 }), b1 = RT(w >> 2, h >> 2, { depthBuffer: false }), b2 = b1.clone(), c1 = RT(w >> 4, h >> 4, { depthBuffer: false }), c2 = c1.clone(); son = { a, b1, b2, c1, c2, dispose() { for (const r of [a, b1, b2, c1, c2]) r.dispose(); } }; }
   const { a, b1, b2, c1, c2 } = son; cizer.setRenderTarget(a); cizer.render(sahne, kamera);
   parlak.uniforms.a.value = a.texture; parlak.uniforms.d.value.set(1.4 / w, 1.4 / h); gec(parlak, b1); const bl = (x, y, dx, dy) => { bulan.uniforms.a.value = x.texture; bulan.uniforms.d.value.set(dx, dy); gec(bulan, y); }; bl(b1, b2, 4 / w, 0); bl(b2, b1, 0, 4 / h); bl(b1, c1, 8 / w, 0); bl(c1, c2, 0, 16 / h); bl(c2, c1, 16 / w, 0);

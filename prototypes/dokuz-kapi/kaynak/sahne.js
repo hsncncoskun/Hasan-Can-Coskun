@@ -15,13 +15,20 @@ export const ekran = { w: 1, h: 1, dik: false, pr: 1, pk: 1, uz: 17 }; export le
 const dokunma = navigator.maxTouchPoints > 0 && matchMedia('(pointer: coarse)').matches, OLCEK = [.55, .7, .85, 1]; let golgeN = 0, progN = 0;
 const golgeK = .25; let son = null;
 function RT(w, h, o) { return new T.WebGLRenderTarget(w, h, { type: T.HalfFloatType, ...o }); }
+const olcek = document.createElement('div'); olcek.id = 'olcek'; olcek.setAttribute('aria-hidden', 'true'); document.documentElement.append(olcek);
+/** Ekranın gerçek boyu. iPhone dönüşte eni yeni, boyu eski bırakabiliyor (844×844): sayfanın dediği, telefonun kendi eni ve boyuyla denetlenir */
+export function ekranOlcu() {
+  let w = olcek.clientWidth || innerWidth, h = olcek.clientHeight || innerHeight; const kis = min(screen.width, screen.height), uz = max(screen.width, screen.height), iw = innerWidth, ih = innerHeight; if (!dokunma || !kis || max(w, h) > uz + 1) return [w, h];
+  const y = screen.orientation?.type || (window.parent === window && typeof window.orientation === 'number' ? (window.orientation % 180 ? 'landscape' : 'portrait') : ''), yan = w > kis + 1 && h <= kis + 1 || (h > kis + 1 && w <= kis + 1 ? false : y ? y.startsWith('landscape') : w > kis + 1);
+  if (yan) { if (h > kis + 1) h = ih && ih <= kis + 1 ? ih : kis; if (w <= h && iw > w) w = min(iw, uz); } else { if (w > kis + 1) w = iw && iw <= kis + 1 ? iw : kis; if (h <= w && ih > h) h = min(ih, uz); } return [w, h];
+}
 export function boyut() {
-  const w = ekran.w = hud.clientWidth || innerWidth, h = ekran.h = hud.clientHeight || innerHeight; ekran.dp = devicePixelRatio; ekran.dik = h > w * 1.05; ekran.pr = CHEAP ? .5 : min(devicePixelRatio || 1, 2, sqrt(tune[dokunma ? 'piksel_dokunma' : 'piksel_genis'] * 1e6 / (w * h))); ekran.pk = CHEAP ? .5 : ekran.pr * OLCEK[kalite]; cizer.setPixelRatio(ekran.pr); cizer.setSize(w, h, false);
+  const [w, h] = ekranOlcu(), g = document.body.style; ekran.w = w; ekran.h = h; g.width = w + 'px'; g.height = h + 'px'; ekran.dp = devicePixelRatio; ekran.dik = h > w * 1.05; ekran.pr = CHEAP ? .5 : min(devicePixelRatio || 1, 2, sqrt(tune[dokunma ? 'piksel_dokunma' : 'piksel_genis'] * 1e6 / (w * h))); ekran.pk = CHEAP ? .5 : ekran.pr * OLCEK[kalite]; cizer.setPixelRatio(ekran.pr); cizer.setSize(w, h, false);
   kamera.aspect = w / h; kamera.fov = ekran.dik ? 50 : 40; const yari = Math.tan(kamera.fov * PI / 360); ekran.uz = max(ekran.dik ? 18 : 15.4, (ekran.dik ? 5.1 : 9) / (yari * kamera.aspect)); kamera.updateProjectionMatrix();
   const hp = min(devicePixelRatio || 1, 2, max(1, sqrt(2.4e6 / (w * h)))); hud.width = w * hp; hud.height = h * hp; hc.setTransform(hp, 0, 0, hp, 0, 0); if (son) { son.dispose(); son = null; }
 }
 /** Tuvalin boyu değişince içi silinir. O yüzden yalnızca burada, yeni kare çizilmeden hemen önce değişir; başka yerde değişirse ekran siyah görünür */
-export function boyutBak() { const w = hud.clientWidth, h = hud.clientHeight; if (w && h && (w !== ekran.w || h !== ekran.h || devicePixelRatio !== ekran.dp)) boyut(); if (scrollX || scrollY) scrollTo(0, 0); }
+export function boyutBak() { const [w, h] = ekranOlcu(); if (w && h && (w !== ekran.w || h !== ekran.h || devicePixelRatio !== ekran.dp)) boyut(); if (scrollX || scrollY) scrollTo(0, 0); }
 /** Yalnızca ara hedefin çözünürlüğü değişir: tuval silinmez, hiçbir gölgelendirici yeniden derlenmez */
 export function kaliteAyarla(k) { k = max(0, min(3, k)); if (CHEAP || k === kalite) return; kalite = k; ekran.pk = ekran.pr * OLCEK[k]; if (son) { son.dispose(); son = null; } }
 /** Derlenen program bellekte kalsın: son kullanan nesne silinince atılıp bir sonraki odada yeniden derleniyordu */

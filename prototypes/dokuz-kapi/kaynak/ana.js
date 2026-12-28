@@ -18,6 +18,8 @@ import * as A from './armagan.js';
 import * as V from './dovus.js';
 import * as P from './guc.js';
 import { cal, muzik, uyandir, sustur, kapali, durum, kis, kulak } from './ses.js';
+// Kapsayıcı sorgusu bilmeyen eski tarayıcı (iOS 15 ve öncesi): aynı kurallar @media olarak eklenir
+if (!globalThis.CSS?.supports?.('container-type', 'size')) fetch('stil.css').then(r => r.text()).then(t => { const e = document.createElement('style'); e.textContent = t.replaceAll('@container ', '@media ').replace(/(\d)cq([wh])\b/g, '$1v$2').replace(/@font-face[^}]*}/g, ''); document.head.append(e); }).catch(() => { });
 const olaylar = []; let sahne = 'title', kare = 0; const sahneYap = a => { sahne = a; document.body.dataset.sahne = a; U.gorunum(); };
 G.olay = (a, ...v) => {
   olaylar.push([a, +G.t.toFixed(2), typeof v[0] === 'string' || typeof v[0] === 'number' ? v[0] : v[0]?.tur || '']); if (olaylar.length > 400) olaylar.shift();

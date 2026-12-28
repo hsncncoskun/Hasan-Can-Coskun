@@ -21,6 +21,11 @@
   // ---- çizim: milyon piksel tavanı; yavaşlarsa oyun çözünürlüğü kendisi indirir ----
   piksel_dokunma: a(1.5, .5, 3, .1),   // telefon ve tablet
   piksel_genis: a(3.7, 1, 8.3, .1),    // bilgisayar
+  // ---- pil: saniyede kaç kare çizileceği. Oyunun kendi adımı hep 60, yalnızca çizim seyrekleşir ----
+  kare_pencere: a(15, 5, 60, 5),       // pencere açıkken arkadaki sahne
+  kare_durgun: a(30, 15, 60, 5),       // düşman yokken ve oyuncu dururken
+  kare_tasarruf: a(30, 20, 60, 5),     // "Tasarruf" seçiliyken dövüşte de
+  golge_kare: a(30, 10, 60, 5),        // gölge saniyede en çok bu kadar yenilenir ("En güzel" dışında)
   // ---- oyuncu ----
   hiz: a(6.2, 3, 10, .1),              // m/sn
   ivme: a(16, 4, 40, 1),               // hıza yaklaşma

@@ -867,6 +867,30 @@
   ],
   "2026-12-28": [
    {
+    "ad": "Ayhan Eczanesi",
+    "ilce": "Seyhan",
+    "adres": "Tellidere Mahallesi 72083 Sokak No: 22 Karabulut Mobilya Sokağından Giriş Tellidere ASM Yanı",
+    "tel": [
+     "03222252588"
+    ],
+    "konum": [
+     37.022933,
+     35.294099
+    ]
+   },
+   {
+    "ad": "Konak Eczanesi",
+    "ilce": "Seyhan",
+    "adres": "Eski Adliye Civarı Sabancı Kültür Merkezi Kavşağı BİM Market Yanı",
+    "tel": [
+     "03223523857"
+    ],
+    "konum": [
+     36.989714,
+     35.33029
+    ]
+   },
+   {
     "ad": "Acar Plus Eczanesi",
     "ilce": "Seyhan",
     "adres": "Mavi Bulvar Cadde Üzeri,Eski Baraj Lisesi Çaprazı, Mesko Kavşağı Köşebaşı, Eski PTT Lojmanları Yanı",
@@ -964,27 +988,15 @@
     ]
    },
    {
-    "ad": "Ayhan Eczanesi",
-    "ilce": "Seyhan",
-    "adres": "Tellidere Mahallesi 72083 Sokak No: 22 Karabulut Mobilya Sokağından Giriş Tellidere ASM Yanı",
+    "ad": "Figen Eczanesi",
+    "ilce": "Çukurova",
+    "adres": "Kurttepe Mh.83025 Sk.No:4/G Çukurova Devlet Hastanesi Yanı",
     "tel": [
-     "03222252588"
+     "03222394128"
     ],
     "konum": [
-     37.022933,
-     35.294099
-    ]
-   },
-   {
-    "ad": "İkizler Eczanesi",
-    "ilce": "Seyhan",
-    "adres": "Kuruköprü Mah. Eski Müze Karşısı Tapu Dairesi Arkası Mavi Sürmeli Oteli Civarı Kotçu Münir Yanı",
-    "tel": [
-     "03223633411"
-    ],
-    "konum": [
-     36.989731,
-     35.32337
+     37.059861,
+     35.280481
     ]
    },
    {
@@ -1024,15 +1036,15 @@
     ]
    },
    {
-    "ad": "Figen Eczanesi",
-    "ilce": "Çukurova",
-    "adres": "Kurttepe Mh.83025 Sk.No:4/G Çukurova Devlet Hastanesi Yanı",
+    "ad": "Çelebi Eczanesi",
+    "ilce": "Yüreğir",
+    "adres": "Özgür Mah. 75.Yıl Anadolu Lisesinden Girne Bulvarına Çıkan Kanal Yolu Üzerinde",
     "tel": [
-     "03222394128"
+     "05054081858"
     ],
     "konum": [
-     37.059861,
-     35.280481
+     36.991217,
+     35.358554
     ]
    },
    {
@@ -1073,15 +1085,15 @@
     ]
    },
    {
-    "ad": "Çelebi Eczanesi",
-    "ilce": "Yüreğir",
-    "adres": "Özgür Mah. 75.Yıl Anadolu Lisesinden Girne Bulvarına Çıkan Kanal Yolu Üzerinde",
+    "ad": "Salih Eczanesi",
+    "ilce": "Sarıçam",
+    "adres": "Yeşiltepe Mah.Dilek Atlığ Cad. Eski Sofulu Köy Yolu Kapanan Petrol Arası",
     "tel": [
-     "05054081858"
+     "05303839239"
     ],
     "konum": [
-     36.991217,
-     35.358554
+     37.03282993744641,
+     35.40985656766999
     ]
    },
    {
@@ -1098,15 +1110,51 @@
     ]
    },
    {
-    "ad": "Salih Eczanesi",
-    "ilce": "Sarıçam",
-    "adres": "Yeşiltepe Mah.Dilek Atlığ Cad. Eski Sofulu Köy Yolu Kapanan Petrol Arası",
+    "ad": "Murat Eczanesi",
+    "ilce": "Ceyhan",
+    "adres": "Sanayi Sitesi 6 Ocak Sağlık Ocağı Karşısı",
     "tel": [
-     "05303839239"
+     "03226111011"
     ],
     "konum": [
-     37.03282993744641,
-     35.40985656766999
+     37.04227,
+     35.818274
+    ]
+   },
+   {
+    "ad": "Deniz Eczanesi",
+    "ilce": "Ceyhan",
+    "adres": "Demir Köprüden Girince Kavşaktan Sağa Dön 100Mt İlerde",
+    "tel": [
+     "03226138881"
+    ],
+    "konum": [
+     37.03107,
+     35.813061
+    ]
+   },
+   {
+    "ad": "Demircioğlu Eczanesi",
+    "ilce": "Tufanbeyli",
+    "adres": "İstiklal Mah. Tufanbeyli Aile Sağlığı Merkezi Karşısı",
+    "tel": [
+     "03227818787"
+    ],
+    "konum": [
+     38.25428,
+     36.217758
+    ]
+   },
+   {
+    "ad": "Demiray Eczanesi",
+    "ilce": "Karataş",
+    "adres": "Kemaliye Mah. Atatürk Cad. Tedaş ve Eski Polis Lojmanı Karşısı",
+    "tel": [
+     "03226814141"
+    ],
+    "konum": [
+     36.570701,
+     35.38323
     ]
    },
    {
@@ -1122,18 +1170,6 @@
     ]
    },
    {
-    "ad": "Nevin Eczanesi",
-    "ilce": "Kozan",
-    "adres": "Devlet Hastanesi Feke Yolu",
-    "tel": [
-     "03225162562"
-    ],
-    "konum": [
-     37.464298,
-     35.825882
-    ]
-   },
-   {
     "ad": "Şifa Yolu Eczanesi",
     "ilce": "Kozan",
     "adres": "Tufanpaşa Mah. İmamhatip Sok. No:38/A Müftülük Karşısı",
@@ -1143,6 +1179,18 @@
     "konum": [
      37.45733327136846,
      35.818557696526
+    ]
+   },
+   {
+    "ad": "Nevin Eczanesi",
+    "ilce": "Kozan",
+    "adres": "Devlet Hastanesi Feke Yolu",
+    "tel": [
+     "03225162562"
+    ],
+    "konum": [
+     37.464298,
+     35.825882
     ]
    },
    {
@@ -1215,54 +1263,6 @@
     "konum": [
      37.551095,
      35.392546
-    ]
-   },
-   {
-    "ad": "Deniz Eczanesi",
-    "ilce": "Ceyhan",
-    "adres": "Demir Köprüden Girince Kavşaktan Sağa Dön 100Mt İlerde",
-    "tel": [
-     "03226138881"
-    ],
-    "konum": [
-     37.03107,
-     35.813061
-    ]
-   },
-   {
-    "ad": "Murat Eczanesi",
-    "ilce": "Ceyhan",
-    "adres": "Sanayi Sitesi 6 Ocak Sağlık Ocağı Karşısı",
-    "tel": [
-     "03226111011"
-    ],
-    "konum": [
-     37.04227,
-     35.818274
-    ]
-   },
-   {
-    "ad": "Demircioğlu Eczanesi",
-    "ilce": "Tufanbeyli",
-    "adres": "İstiklal Mah. Tufanbeyli Aile Sağlığı Merkezi Karşısı",
-    "tel": [
-     "03227818787"
-    ],
-    "konum": [
-     38.25428,
-     36.217758
-    ]
-   },
-   {
-    "ad": "Demiray Eczanesi",
-    "ilce": "Karataş",
-    "adres": "Kemaliye Mah. Atatürk Cad. Tedaş ve Eski Polis Lojmanı Karşısı",
-    "tel": [
-     "03226814141"
-    ],
-    "konum": [
-     36.570701,
-     35.38323
     ]
    }
   ]

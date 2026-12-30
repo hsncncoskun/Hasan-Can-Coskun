@@ -130,6 +130,29 @@
   cagri_dolum: a(420, 100, 2000, 20),  // çağrıyı dolduran silah hasarı
   kolay_oner: a(15, 0, 50, 1),         // bu bölüme kadar her üç ölümde bir Umay'ın Eli önerilir
   ders_bekle: a(7, 0, 20, .5),         // ilk oyunda düşman, oyuncu yürüyene dek en çok bu kadar bekler, sn
+  // ---- ustalık: çeşitli vuruşla yükselen basamak ----
+  ust_1: a(5, 1, 20, 1),               // basamakların puanı; öncekinden farklı vuruş 2, bir öncekine dönüş 1 puan
+  ust_2: a(13, 2, 40, 1),
+  ust_3: a(24, 3, 60, 1),
+  ust_4: a(38, 4, 90, 1),
+  ust_sure: a(3.5, 1, 10, .25),          // yeni vuruş gelmezse basamak bu kadar sn'de düşer
+  ust_ayni: a(3, 1, 10, 1),            // aynı vuruş en çok bu kadar kez süreyi tazeler
+  ust_balta: a(1.45, 1, 3, .05),       // baltada puan ve süre çarpanı
+  ust_akce: a(.5, 0, 10, .5),           // bölümde ilk kez çıkılan basamağın akçesi, basamak sayısıyla çarpılır
+  ust_cagri: a(.15, 0, 1, .01),        // basamak başına çağrının dolma hızı
+  ust_ses: a(.035, 0, .1, .005),       // basamak başına vuruş sesinin incelmesi
+  // ---- zincirlerin son vuruşu ----
+  etki_it: a(1.8, 1, 4, .1),           // iten son vuruşun itiş çarpanı
+  etki_at: a(2.6, 0, 6, .1),           // atılan son vuruşun fazladan yolu, m
+  etki_kok: a(1.1, 0, 4, .1),          // mıhlanan düşman yürüyemez, sn
+  etki_yer: a(.3, 0, 1, .05),          // yere çakmanın yakındakilere değen hasar payı
+  etki_yer_r: a(2.6, 1, 5, .1),
+  // ---- zorlu kapı ----
+  zorlu_sans: a(.4, 0, 1, .05),        // sıradan bölümden önce iki kapıdan birinin zorlu olma olasılığı
+  zorlu_ilk: a(3, 2, 50, 1),           // en erken bu bölümde çıkar
+  zorlu_can: a(1.6, 1, 4, .05),
+  zorlu_hasar: a(1.45, 1, 3, .05),
+  zorlu_sersem: a(1.35, 1, 3, .05),    // sersemletme çubuğunun büyümesi
   bey_kamera: a(1.9, 0, 4, .1),        // yan telefonda beyi can çubuğunun altından indiren kamera payı, m
   kolay_hasar: a(.5, .1, 1, .05),      // "Umay'ın Eli" açıkken alınan hasar çarpanı
 }; })();

@@ -1,0 +1,31 @@
+name: Geçici eczane kaynağı denemesi
+on:
+  push:
+    branches: [gecici-eczane-denemesi]
+permissions:
+  contents: read
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Kaynakları oku
+        run: |
+          python3 - <<'P'
+          import urllib.request, urllib.error
+          for ad, u in [('ODA','https://www.adanaeo.org.tr/nobetci-eczaneler'),('GENTR','https://www.eczaneler.gen.tr/nobetci-adana'),('ORG','https://adana.eczaneleri.org/')]:
+              r = urllib.request.Request(u, headers={'User-Agent': 'AdanaNobetciEczane/1.0 (kisisel uygulama)'})
+              try:
+                  with urllib.request.urlopen(r, timeout=30) as y: kod, t = y.status, y.read().decode('utf-8', 'replace')
+              except urllib.error.HTTPError as e: kod, t = e.code, e.read().decode('utf-8', 'replace')
+              except OSError as e: kod, t = 'HATA', str(e)
+              print('=====', ad, kod, len(t))
+              if kod == 200:
+                  i = max(t.find('akşamından') - 3000, 0)
+                  print(t[i:i+9000])
+                  for x in range(3):
+                      i = t.find('akşamından', i + 3001)
+                      if i < 0: break
+                      print('----- bölüm', x); print(t[max(i-900,0):i+2500])
+              else: print(t[:600])
+          P

@@ -1,5 +1,5 @@
 // PROTOTYPE - NOT FOR PRODUCTION
-// Kahramanın vuruş çeşitleri: her silahta altı zincir, üç ağır vuruş, kaçınma çıkışı. Süre, hasar ve alan silahlar.js'teki asıl vuruşundur; yalnızca hareket ve iz değişir
+// Kahramanın vuruş çeşitleri: her silahta altı zincir, üç ağır vuruş, kaçınma çıkışı. Süre ve hasar silahlar.js'teki asıl vuruşundur; hareket, iz ve son vuruşun etkisi değişir
 import { hareket as H } from './figur.js';
 import { SILAH, V, adim, IKI, GER, BIRAK, yayDur } from './silahlar.js';
 import { G } from './dovus.js';
@@ -49,13 +49,13 @@ const O = {
   duz: atis({}), diz: atis(diz), yatay: atis({ silL: [1.57, 0, 0], govde: [.12, -.95, .15], ...adim(1, .7), yer: [0, -.12, 0] }), geri: atis({ govde: [-.32, -1.05, 0], bas: [.25, .95, 0], ...adim(-1, .75), yer: [0, -.16, -.12] }),
   sic: atis({ ...cok(.55, .7), govde: [.18, -1.05, 0] }), don: atis({ ...adim(1, .55), yer: [0, -.1, 0] }, { don: 1, donB: 0, donS: .13 }), egik: atis({ govde: [.1, -1.05, -.16], bas: [-.02, .95, .14], ...adim(1, .95), yer: [0, -.3, 0] }),
 };
-const zincir = (silah, dur, l) => l.map(([ad, ...h]) => ({ ad, hafif: h.map((x, i) => Y(SILAH[silah].hafif[i], dur, x)) }));
+const zincir = (silah, dur, l) => l.map(([ad, etki, ...h]) => ({ ad, etki, hafif: h.map((x, i) => Y(SILAH[silah].hafif[i], dur, x)) }));
 /** İlk zincir silahlar.js'teki asıldır. Her yeni diyar bir zincir daha açar */
 export const ZINCIR = {
-  kilic: zincir('kilic', SILAH.kilic.dur, [['Kurt Kapanı', K.alt, K.capS, K.donY], ['Buz Yaran', K.durt, K.altS, K.sic], ['Örs Vuruşu', K.cap, K.sol, { ...K.durt, sap: 1.6 }], ['Altın Pençe', K.don, K.alt, K.sic], ['Kara Yel', K.capS, K.don, { ...K.don, ...K.alt, don: 1, donS: .24 }]]),
-  balta: zincir('balta', SILAH.balta.dur, [['Ayı Pençesi', B.alt, B.tepe], ['Çığ', B.don, B.capS], ['Örs Kıran', B.cap, B.alt], ['Yer Döven', B.tepe, B.don], ['Kara Fırtına', B.don, B.tepe]]),
-  kargi: zincir('kargi', SILAH.kargi.dur, [['Turna Gagası', R.ust, R.kal, R.donA], ['Buz Sarkıtı', R.tepe, R.duz, R.donG], ['Mızrak Ormanı', R.dip, R.tepe, R.donU], ['Gök Direği', R.kal, R.ust, { ...R.donA, don: 2 }], ['Son Yıldız', R.tepe, R.kal, { ...R.donU, don: -2 }]]),
-  yay: zincir('yay', yayDur, [['Pusu', O.diz, O.duz, O.yatay], ['Kar Şahini', O.don, O.geri, O.sic], ['Kıvılcım', O.yatay, O.egik, O.diz], ['Altın Göz', O.sic, O.don, O.geri], ['Gece Avı', O.egik, O.sic, { ...O.yatay, don: 1, donB: 0, donS: .13 }]]),
+  kilic: zincir('kilic', SILAH.kilic.dur, [['Kurt Kapanı', 'cek', K.alt, K.capS, K.donY], ['Buz Yaran', 'us', K.durt, K.altS, K.sic], ['Örs Vuruşu', 'at', K.cap, K.sol, { ...K.durt, sap: 1.6 }], ['Altın Pençe', 'yer', K.don, K.alt, K.sic], ['Kara Yel', 'cev', K.capS, K.don, { ...K.don, ...K.alt, don: 1, donS: .24 }]]),
+  balta: zincir('balta', SILAH.balta.dur, [['Ayı Pençesi', 'cek', B.alt, B.tepe], ['Çığ', 'us', B.don, B.capS], ['Örs Kıran', 'at', B.cap, B.alt], ['Yer Döven', 'yer', B.tepe, B.don], ['Kara Fırtına', 'cev', B.don, { ...B.tepe, don: 1, donS: .3 }]]),
+  kargi: zincir('kargi', SILAH.kargi.dur, [['Turna Gagası', 'cek', R.ust, R.kal, R.donA], ['Buz Sarkıtı', 'us', R.tepe, R.duz, R.donG], ['Mızrak Ormanı', 'kok', R.dip, R.tepe, R.donU], ['Gök Direği', 'yer', R.kal, R.ust, { ...R.donA, don: 2 }], ['Son Yıldız', 'at', R.tepe, R.kal, { ...R.donU, don: -2 }]]),
+  yay: zincir('yay', yayDur, [['Pusu', 'kok', O.diz, O.duz, O.yatay], ['Kar Şahini', 'us', O.don, O.geri, O.sic], ['Kıvılcım', 'yer', O.yatay, O.egik, O.diz], ['Altın Göz', 'geri', O.sic, O.don, O.geri], ['Gece Avı', 'sac', O.egik, O.sic, { ...O.yatay, don: 1, donB: 0, donS: .13 }]]),
 };
 const agirY = (s, x) => Y(SILAH[s].agir, SILAH[s].dur, x);
 export const AGIR = {
@@ -68,6 +68,8 @@ export const AGIR = {
 export const CIKIS = { kilic: Y(SILAH.kilic.hafif[0], SILAH.kilic.dur, K.durt), balta: Y(SILAH.balta.hafif[0], SILAH.balta.dur, B.don), kargi: Y(SILAH.kargi.hafif[0], SILAH.kargi.dur, R.dip), yay: Y(SILAH.yay.hafif[0], yayDur, O.diz) };
 /** Bu bölümde açık zincir sayısı, asıl zincir dahil */
 export const acik = () => diyarNo(G.kapi) + 2;
+/** Zincirin son vuruşunun etkisi: asıl zincir iter, ötekiler kendi işini yapar */
+export const sonEtki = o => o.cz ? ZINCIR[o.silah][o.cz - 1].etki : 'it';
 /** Sıradaki hafif vuruş. Zincir baştan başlayınca sıradaki çeşide geçer, en yeniden başlar */
 export function hafifSec(o, i, cikis) { if (i === 0) { const n = acik(); G.zn = ((G.zn ?? -1) + 1) % n; o.cz = n - 1 - G.zn; if (cikis) return CIKIS[o.silah]; } return o.cz ? ZINCIR[o.silah][o.cz - 1].hafif[i] : o.s.hafif[i]; }
 export function agirSec(o) { const n = Math.min(3, acik()); G.an = ((G.an ?? -1) + 1) % n; return G.an ? AGIR[o.silah][G.an - 1] : o.s.agir; }

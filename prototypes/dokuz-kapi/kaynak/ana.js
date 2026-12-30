@@ -7,7 +7,7 @@ import { Figur, varlikYukle, gecDoku, dokuHazirla, dokuYenile, isinmaKur, esya }
 import { n as PARCA } from './varlik.json';
 import { G, silahDegis } from './dovus.js';
 import { TUR } from './dusman.js';
-import { R, eveGit, inisAdim, kapiyaGir, inisBasla, gecis, devamEt, beyDiz, yolSil, yerHazirla } from './inis.js';
+import { R, eveGit, inisAdim, kapiyaGir, inisBasla, gecis, devamEt, beyDiz, yolSil, yerHazirla, yenidenIn } from './inis.js';
 import { SILAH } from './silahlar.js';
 import { ZINCIR, AGIR, CIKIS } from './hareketler.js';
 import { dus } from './dusman3.js';
@@ -23,7 +23,7 @@ if (!globalThis.CSS?.supports?.('container-type', 'size')) fetch('stil.css').the
 const olaylar = []; let sahne = 'title', kare = 0; const sahneYap = a => { sahne = a; document.body.dataset.sahne = a; U.gorunum(); };
 G.olay = (a, ...v) => {
   olaylar.push([a, +G.t.toFixed(2), typeof v[0] === 'string' || typeof v[0] === 'number' ? v[0] : v[0]?.tur || '']); if (olaylar.length > 400) olaylar.shift();
-  if (a === 'oldu') { kayit.olum++; kayit.sonOlum = G.oldu.tur; kayit.yol = null; yaz(kayit); G.bek = { t: 2.1, f: () => { sahneYap('over'); muzik('ev'); U.olduAc(() => { sahneYap('play'); gecis(() => eveGit(), -1); }); } }; }
+  if (a === 'oldu') { kayit.olum++; kayit.sonOlum = G.oldu.tur; kayit.yol = null; yaz(kayit); const b = G.boss; if (b && !b.oldu) G.oldu.bey = { ad: b.ad, oran: max(1, Math.round(100 * b.can / b.maxC)) }; G.bek = { t: 1.6, f: () => { sahneYap('over'); muzik('ev'); U.olduAc(() => { sahneYap('play'); gecis(() => eveGit(), -1); }, () => { sahneYap('play'); gecis(yenidenIn, 0); }); } }; }
   if (a === 'bitir') { kis(.25); G.kisT = .9; if (v[1].boss && v[1].son) { const b = kayit.bey[v[1].tur] ||= { gor: 1, yen: 0 }; b.yen++; yaz(kayit); } if (v[1].son && v[1].tur === 'erlik') { G.secim = v[0]; kayit.zafer++; kayit.sonOlum = ''; kayit.sonSecim = v[0]; kayit.sonlar[v[0]] = (kayit.sonlar[v[0]] || 0) + 1; kayit.yol = null; yaz(kayit); G.bek = { t: 2.8, f: () => { sahneYap('results'); muzik('son'); U.sonAc(G.secim, () => { sahneYap('play'); gecis(() => eveGit(), -1); }); } }; } }
   if (a === 'karsila') { kis(.4); G.kisT = .5; } if (a === 'enerjiyok' && !G.enSoz) { G.enSoz = 1; U.bildir('Gücün dolmadı', 'Vurdukça turkuaz çubuk dolar. Yarıyı geçince özel vuruş hazırdır.', 1); }
   if (a === 'sersem' && !kayit.gorulen.includes('bitirici')) { kayit.gorulen.push('bitirici'); U.bildir('Düşman sersemledi', 'Yanına git. Canını AL, silahın bu iniş boyunca güçlenir. SAL, Ulukayın büyür.', 1); G.uzun = v[0]; if (v[0]) v[0].sersemT = 9; } if (a === 'sonsersem') beyDiz(v[0]); if (a === 'kut' || a === 'silah') yaz(kayit);

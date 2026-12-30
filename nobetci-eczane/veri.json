@@ -5,11 +5,7 @@
   "2026-12-29": "yedek",
   "2026-12-30": "yedek"
  },
- "eksik": {
-  "2026-12-30": [
-   "Ceyhan"
-  ]
- },
+ "eksik": {},
  "gunler": {
   "2026-12-28": [
    {
@@ -727,6 +723,24 @@
     "adres": "Aladağ Hastanesi Civarı PTT Yanı",
     "tel": [
      "05055963701"
+    ],
+    "konum": null
+   },
+   {
+    "ad": "Nisa Eczanesi",
+    "ilce": "Ceyhan",
+    "adres": "Çiftlikhat Yolu Go Petrol Karşısı",
+    "tel": [
+     "03226121894"
+    ],
+    "konum": null
+   },
+   {
+    "ad": "Özlemin Eczanesi",
+    "ilce": "Ceyhan",
+    "adres": "Ulus Mah. Hastane Cad. No:53/1 Eski Devlet Hastanesi 100 Metre Geçince BİM, Şok Marketlerinin Sol Yönünde",
+    "tel": [
+     "03225041515"
     ],
     "konum": null
    },

@@ -59,12 +59,12 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke
 <input id="q" type="search" placeholder="Eczane, mahalle ya da cadde ara" aria-label="Ara" autocomplete="off">
 <div id="chips" role="group" aria-label="İlçe"></div>
 <ul id="list"></ul>
-<p class="src">Kaynak: <a href="https://www.adanaeo.org.tr/nobetci-eczaneler">Adana Eczacı Odası</a>. Nöbetler gün içinde değişebilir, gitmeden önce ara. <span id="ins" hidden>Ana ekrana eklemek için Safari'de Paylaş, sonra Ana Ekrana Ekle.</span></p>
+<p class="src">Kaynak: <span id="src"><a href="https://www.adanaeo.org.tr/nobetci-eczaneler">Adana Eczacı Odası</a></span>. Nöbetler gün içinde değişebilir, gitmeden önce ara. <span id="ins" hidden>Ana ekrana eklemek için Safari'de Paylaş, sonra Ana Ekrana Ekle.</span></p>
 </div></section></div>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const AY='Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık'.split(' '),GUN='Pazar Pazartesi Salı Çarşamba Perşembe Cuma Cumartesi'.split(' ');
-const SRC='https://raw.githubusercontent.com/hsncncoskun/Hasan-Can-Coskun/main/nobetci-eczane/veri.json',SITE='https://www.adanaeo.org.tr/nobetci-eczaneler';
+const SRC='https://raw.githubusercontent.com/hsncncoskun/Hasan-Can-Coskun/main/nobetci-eczane/veri.json',SITE='https://www.adanaeo.org.tr/nobetci-eczaneler',YEDEK='https://adana.eczaneleri.org/';
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('nobet-'+k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem('nobet-'+k,JSON.stringify(v))}catch{}};
 const par=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},add=(s,n)=>{const d=par(s);d.setDate(d.getDate()+n);return iso(d)};
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -99,6 +99,10 @@ function warn(){
   if(day&&!days().includes(duty())){const d=par(duty());t=`${d.getDate()} ${AY[d.getMonth()]} listesi henüz gelmedi. Aşağıdaki liste eski, güncelini <a href="${SITE}">Eczacı Odası sitesinde</a> bulabilirsin.`}
   else if(!day&&tried)t=`Listeye ulaşılamadı. <a href="${SITE}">Eczacı Odası sitesini aç</a>`;
   else if(day&&day!==duty())t=day<duty()?'Bu, bitmiş bir nöbetin listesi.':'Bu nöbet henüz başlamadı.';
+  // Oda'nın sitesi okunamayan günlerde liste yedek kaynaktan gelir, orada bazı ilçeler eksik olabilir
+  const yedek=day&&data.kaynaklar?.[day]==='yedek',e=day&&data.eksik?.[day];
+  $('src').innerHTML=yedek?`<a href="${YEDEK}">Eczaneleri.org</a> (yedek kaynak, Eczacı Odası'nın sitesi okunamadı)`:`<a href="${SITE}">Adana Eczacı Odası</a>`;
+  if(Array.isArray(e)&&e.length)t+=`${t?' ':''}Bu listede ${esc(e.join(', '))} için nöbetçi eczane yok. ${e.length>1?'Bu ilçelerin':'Bu ilçenin'} nöbetçisini <a href="${SITE}">Eczacı Odası sitesinden</a> kontrol et.`;
   w.innerHTML=t;w.hidden=!t}
 function draw(){if(!busy)$('pA').innerHTML=page(day);list();warn()}
 

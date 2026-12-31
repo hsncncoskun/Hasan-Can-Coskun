@@ -31,6 +31,7 @@ After play: "Bak bu ekranda dikeyden yataya geçişte böyle oluyor." (armağan 
 After play: "Kapılara girişte nereye girdiğim yazmıyor , sadece görsel var.", "Çok şarj gidiyor.", "Telefonda ısınma sorunu devam ediyoruz" (Aralık 2026)
 After play: "Üçünü de yaptır": son vuruşu ayrı iş yapan zincirler ve ustalık sayacı, zorlu kapı, düşünce hemen yeniden inme (Aralık 2026)
 After play: "Önce düzeltilsin": düşünce büyütülecek dal varsa büyük düğme Köklerde uyan, dövüş bitince ustalık yazısı kapıların üstünden kalkıyor (Aralık 2026)
+After play: "Mızrakla tek oyunda bitirimdim. Oyunu daha da zorlaştırabiliriz." ve "karakter köşelerdeyken açılar kötü oluyor": silahlar dengelendi, 20. bölümden sonrası ve Erlik'i yenenin sonraki inişleri zorlaştı; kamera kahramanı izliyor, öndeki ateş saydamlaşıyor (Aralık 2026)
 
 **Pitch:** Kardeşin Ayça en altta, senin de unuttuğun bir şey var. Yeraltının beş diyarını, her birinin dokuz kapısını ve onuncusunun ardındaki beyi aş; her ölümde Ulukayın'ın köklerinde yeniden uyan ve en baştan in.
 

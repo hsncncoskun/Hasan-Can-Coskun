@@ -8,7 +8,7 @@ import { SILAH, KOSU, HAREKET } from './silahlar.js';
 import * as S from './sahne.js';
 import { cal } from './ses.js';
 import * as P from './guc.js';
-import { takimVar } from './armagan.js';
+import { takimVar, DAL } from './armagan.js';
 import { hafifSec, agirSec, sonEtki } from './hareketler.js';
 import { ustVur, ustYara, ustB, etkiRenk, etkiSoyle, etkiDegdi, yereCak, cekis } from './ustalik.js';
 /** Bir inişin ve odanın bütün durumu */
@@ -90,7 +90,8 @@ function bitirAdim(dt) {
 }
 /** İkinci diyardan sonra artan zorluk. Derinlik 20. bölümden sona doğru artar; öfke, Erlik kaç kez yenildiyse o kadardır. İlk diyar hep aynıdır */
 const derinK = () => max(0, min(1, (G.kapi - 20) / 30)), ofkeN = () => G.kapi > 10 ? G.ofke || 0 : 0;
-export const zorHasar = () => (1 + tune.derin_hasar * derinK()) * (1 + tune.ofke_hasar * ofkeN()), zorHiz = () => (1 + tune.derin_hiz * derinK()) * (1 + tune.ofke_hiz * ofkeN()), zorCan = () => (1 + tune.derin_can * derinK()) * (1 + tune.ofke_can * ofkeN());
+let dolu = 0; const agacK = () => min(1, Object.keys(DAL).reduce((a, i) => a + dal(i), 0) / (dolu ||= Object.values(DAL).reduce((a, d) => a + d[2].length, 0))) * max(0, min(1, (40 - G.kapi) / 10));
+export const zorHasar = () => (1 + tune.agac_hasar * agacK()) * (1 + tune.derin_hasar * derinK()) * (1 + tune.ofke_hasar * ofkeN()), zorHiz = () => (1 + tune.derin_hiz * derinK()) * (1 + tune.ofke_hiz * ofkeN()), zorCan = () => (1 + tune.agac_can * agacK()) * (1 + tune.derin_can * derinK()) * (1 + tune.ofke_can * ofkeN());
 export function iyiles(n) { const o = G.o, e = o.can; o.can = min(o.maxC, o.can + n); const f = Math.round(o.can - e); if (f > 0) yazSayi(o, 2.4, f, '#9ff0a8', 20, '+'); return f; }
 export function kutKazan(n) { n = Math.round(n * (1 + tune.ofke_kut * (G.ofke || 0))); G.kutBu += n; kayit.kut += n; kayit.topSal += n; G.olay('kut', n); }
 export function oyuncuAdim(dt) {

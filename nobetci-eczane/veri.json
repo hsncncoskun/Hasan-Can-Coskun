@@ -905,6 +905,15 @@
     "konum": null
    },
    {
+    "ad": "Çamlıca Eczanesi",
+    "ilce": "Yüreğir",
+    "adres": "Selahattin Eyyübi Mah. 3795 Sok. No:44 Özel İsa Alataş Tıp Merkezi Civarı Mehmet Adil İkiz Ortaokulu Yolunun Güney Karşısı",
+    "tel": [
+     "03223290022"
+    ],
+    "konum": null
+   },
+   {
     "ad": "Güney Adana Eczanesi",
     "ilce": "Yüreğir",
     "adres": "Dervişler Mah. Kozan Cad. No:346 Z/05 Altınkoza Hastanesi Karşısı",
@@ -919,15 +928,6 @@
     "adres": "Süleyman Vahit Cd. Eski Adana Devlet Hastanesi Acil Çıkışı Karşı Arası 600 Mt İlerisi Anadolu Mahallesi Yolu Üzeri",
     "tel": [
      "03223245959"
-    ],
-    "konum": null
-   },
-   {
-    "ad": "Kozan Şifa Eczanesi",
-    "ilce": "Yüreğir",
-    "adres": "Ulubatlı Hasan Mah. Kozan Cad. PTT Evleri Kavşağı Denizbank Karşısı",
-    "tel": [
-     "03223294195"
     ],
     "konum": null
    }

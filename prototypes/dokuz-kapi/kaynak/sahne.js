@@ -64,8 +64,8 @@ const EGIM = 52 * PI / 180, vb = new T.Vector3;
 /** Kameranın hedefini, (x, z) noktası ekranın güvenli bölümünde kalacak kadar kaydırır. Sınırlar ekranın ortasına göre -1..1 */
 export function kamTut(x, z) {
   const T_ = Math.tan(kamera.fov * PI / 360), d = ekran.uz * tune.kamera_uzaklik / kam.hyakin, dik = ekran.dik, A = sin(EGIM) * d - .9 - kam.y, C = cos(EGIM) * d, Q = sin(EGIM) * d - 1, L = hypot(A, C);
-  const dz = n => (n * T_ * (A * Q + C * C) + C * Q - A * C) / (n * T_ * C - A); /* yan telefonda bey varken alt sınır gevşek: beyin başı can çubuğunun altına girmesin */ kam.hz = sik(kam.hz, z - dz(-tune[dik ? 'guvenli_alt_dik' : 'guvenli_alt'] * (kam.y && !dik ? 1.44 : 1)), z - dz(tune[dik ? 'guvenli_ust_dik' : 'guvenli_ust']));
-  const e = (A * Q + C * (C - z + kam.hz)) / L * T_ * kamera.aspect * tune[dik ? 'guvenli_yan_dik' : 'guvenli_yan'] * (ekran.buyuk && !dik ? .8 : 1); kam.hx = sik(kam.hx, x - e, x + e);
+  const dz = n => (n * T_ * (A * Q + C * C) + C * Q - A * C) / (n * T_ * C - A); /* bey varken sınır gevşek: bey de ekranda, başı can çubuğunun altında kalmasın */ kam.hz = sik(kam.hz, z - dz(-tune[dik ? 'guvenli_alt_dik' : 'guvenli_alt'] * (kam.y ? 1.44 : 1)), z - dz(tune[dik ? 'guvenli_ust_dik' : 'guvenli_ust']));
+  const e = (A * Q + C * (C - z + kam.hz)) / L * T_ * kamera.aspect * tune[dik ? 'guvenli_yan_dik' : 'guvenli_yan'] * (dik ? kam.y ? 1.32 : 1 : ekran.buyuk ? .8 : 1); kam.hx = sik(kam.hx, x - e, x + e);
 }
 export function kameraAdim(dt, hizli) {
   if (hizli) { kam.x = kam.hx; kam.z = kam.hz; kam.yakin = kam.hyakin; } kam.x = yak(kam.x, kam.hx, 5, dt); kam.z = yak(kam.z, kam.hz, 5, dt); kam.yakin = yak(kam.yakin, kam.hyakin, 6, dt); kam.sars = max(0, kam.sars - dt * 1.9); kam.itx = yak(kam.itx, 0, 9, dt); kam.itz = yak(kam.itz, 0, 9, dt);

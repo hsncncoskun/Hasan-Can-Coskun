@@ -815,15 +815,6 @@
     "konum": null
    },
    {
-    "ad": "Ceren Eczanesi",
-    "ilce": "Seyhan",
-    "adres": "Atatürk Caddesi Üstemel Döviz Bürosu Yanı",
-    "tel": [
-     "03225032313"
-    ],
-    "konum": null
-   },
-   {
     "ad": "Ersoylar Eczanesi",
     "ilce": "Seyhan",
     "adres": "Reşatbey Mahallesi Stadyum Karşısı Reşatbey Sağlık Ocağı Yanı",
@@ -865,15 +856,6 @@
     "adres": "Gürselpaşa 1 Nolu ( Rotary ) Sağlık Ocağı Çaprazı Yeşilevler Endüstri Meslek Lisesi İlerisi Şok Market Yanı",
     "tel": [
      "03222610418"
-    ],
-    "konum": null
-   },
-   {
-    "ad": "Nur Stad Eczanesi",
-    "ilce": "Seyhan",
-    "adres": "Eski Stadyum Caddesi Ditaş Apt. Altı Ziraat Bankası Karşısı, Sanatçılar Parkı Yanı",
-    "tel": [
-     "03224538612"
     ],
     "konum": null
    },
@@ -946,15 +928,6 @@
     "adres": "Ulubatlı Hasan Mah. Kozan Cad. PTT Evleri Kavşağı Denizbank Karşısı",
     "tel": [
      "03223294195"
-    ],
-    "konum": null
-   },
-   {
-    "ad": "Uygun Eczanesi",
-    "ilce": "Yüreğir",
-    "adres": "Selahattin Eyyübi Mah. Mustafa Kemal Paşa Bulv. İtfaiye Işıkları Civarı Çd Döner Yanı No:123/B Yüreğir Dominos Pizza Yanı",
-    "tel": [
-     "03223282800"
     ],
     "konum": null
    }

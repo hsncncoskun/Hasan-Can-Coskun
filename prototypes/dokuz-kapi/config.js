@@ -68,6 +68,12 @@
   kargi_guc: a(.78, .5, 1.5, .02),
   yay_guc: a(1.16, .5, 1.5, .02),
   yakin_hasar: a(.84, .5, 1, .02),        // kılıç ve baltayla alınan hasar; dibinde dövüşmenin karşılığı
+  kilic_derin: a(1.04, .5, 1.5, .02),       // silahın onuncu bölümden sonraki hasar çarpanı
+  balta_derin: a(1.06, .5, 1.5, .02),
+  kargi_derin: a(1, .5, 1.5, .02),
+  yay_derin: a(.88, .5, 1.5, .02),
+  kargi_yara: a(1, .5, 2, .02),         // uzaktan vuran silahlarla alınan hasar, onuncu bölümden sonra
+  yay_yara: a(1.2, .5, 2, .02),
   bitir_menzil: a(3.1, 1, 5, .1),
   al_guc: a(.06, 0, .3, .01),          // ilk "al"ın hasar artışı; sonrakiler azalarak ekler
   al_tavan: a(.8, .2, 4, .05),        // al gücünün yaklaştığı en yüksek hasar artışı
@@ -90,6 +96,19 @@
   saldiran_sonra: a(3, 1, 6, 1),       // ikinci diyarda
   saldiran_derin: a(4, 1, 6, 1),       // derin_bolum'den sonra
   derin_bolum: a(20, 10, 50, 1),       // son diyarların zorluğu bu bölümden sonra başlar
+  // Son diyarlar: 20. bölümden 50'ye kadar düzgün artar
+  derin_hasar: a(.3, 0, 2, .05),
+  derin_hiz: a(.12, 0, .5, .01),       // düşmanın hazırlığı ve yürüyüşü
+  derin_can: a(.15, 0, 1, .05),
+  // Ulukayın: büyüyen ağaç ilk üç diyarı da sertleştirir (dolu ağaçta tam, ağaçsız sıfır), dördüncü diyarda söner
+  agac_hasar: a(.15, 0, 2, .05),
+  agac_can: a(.15, 0, 2, .05),
+  // Erlik'in Öfkesi: Erlik'i yenen için onuncu bölümden sonra, yenme sayısı kadar basamak
+  ofke_en: a(5, 0, 10, 1),
+  ofke_hasar: a(.15, 0, .5, .01),
+  ofke_hiz: a(.05, 0, .2, .01),
+  ofke_can: a(.1, 0, .5, .01),
+  ofke_kut: a(.1, 0, .5, .05),
   tepegoz_can: a(2300, 400, 6000, 50),
   yelbegen_can: a(7500, 600, 15000, 50),
   temir_can: a(12000, 800, 30000, 50),
@@ -153,6 +172,13 @@
   zorlu_can: a(1.6, 1, 4, .05),
   zorlu_hasar: a(1.45, 1, 3, .05),
   zorlu_sersem: a(1.35, 1, 3, .05),    // sersemletme çubuğunun büyümesi
+  // Kahramanın ekranda çıkamayacağı bölüm; ortadan kenara oran (1 kenar). Dışındaki yer düğmelerin ve göstergelerin
+  guvenli_yan: a(.54, .2, 1, .02),
+  guvenli_ust: a(.42, .1, 1, .02),
+  guvenli_alt: a(.5, .1, 1, .02),
+  guvenli_yan_dik: a(.5, .2, 1, .02),
+  guvenli_ust_dik: a(.5, .1, 1, .02),
+  guvenli_alt_dik: a(.26, .1, 1, .02),
   bey_kamera: a(1.9, 0, 4, .1),        // yan telefonda beyi can çubuğunun altından indiren kamera payı, m
   kolay_hasar: a(.5, .1, 1, .05),      // "Umay'ın Eli" açıkken alınan hasar çarpanı
 }; })();

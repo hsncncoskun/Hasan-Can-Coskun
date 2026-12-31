@@ -8,7 +8,7 @@ import { SILAH, KOSU, HAREKET } from './silahlar.js';
 import * as S from './sahne.js';
 import { cal } from './ses.js';
 import * as P from './guc.js';
-import { takimVar } from './armagan.js';
+import { takimVar, DAL } from './armagan.js';
 import { hafifSec, agirSec, sonEtki } from './hareketler.js';
 import { ustVur, ustYara, ustB, etkiRenk, etkiSoyle, etkiDegdi, yereCak, cekis } from './ustalik.js';
 /** Bir inişin ve odanın bütün durumu */
@@ -44,7 +44,7 @@ export const atHakki = () => 1 + (arm('cifte') ? 1 : 0); const atBekle = () => t
 const hizi = () => tune.hiz * (1 + .08 * arm('ayak')) * P.hizEk() * (G.o.yavasT > 0 ? .62 : 1), vurHiz = () => G.o.s.hiz * (1 + .1 * arm('keskin')) * P.vurHizEk();
 /** AL gücü: her alış biraz daha az ekler, tavana yaklaşır */
 export const alGuc = (n = G.al) => tune.al_tavan * (1 - Math.exp(-n * tune.al_guc / tune.al_tavan));
-function guc(v) { const o = G.o; return tune[o.silah + '_guc'] * (1 + alGuc()) * (1 + .06 * dal('govde')) * (1 + .12 * arm('ofke')) * (arm('direnc') && o.can < o.maxC * .4 ? 1 + .3 * arm('direnc') : 1) * P.gucEk(); }
+function guc(v) { const o = G.o; return tune[o.silah + '_guc'] * (G.kapi > 10 ? tune[o.silah + '_derin'] : 1) * (1 + alGuc()) * (1 + .06 * dal('govde')) * (1 + .12 * arm('ofke')) * (arm('direnc') && o.can < o.maxC * .4 ? 1 + .3 * arm('direnc') : 1) * P.gucEk(); }
 export const enerji = n => { const o = G.o; const e0 = o.en; o.en = min(tune.enerji, o.en + n * (1 + .4 * arm('sicak'))); if (e0 < tune.enerji_ozel && o.en >= tune.enerji_ozel) cal('hazir', { v: .5 }); };
 /** Yumuşak nişan: çubuğun yönüne yakın düşmanı seç */
 function hedef(yn, menzil, aci) { let e = null, ep = 1e9; for (const d of G.d) { if (d.oldu || d.gizli) continue; const u = hypot(d.x - G.o.x, d.z - G.o.z) - d.r, a = abs(aciF(yn, atan2(d.x - G.o.x, d.z - G.o.z))); if (u > menzil || a > aci) continue; const p = u + a * 2.2; if (p < ep) { ep = p; e = d; } } return e; }
@@ -88,8 +88,12 @@ function bitirAdim(dt) {
   }
   if (b.t >= 1.05) { G.bitis = null; G.odak = null; o.hal = 'serbest'; o.dok = .5; S.kam.hyakin = 1; }
 }
+/** İkinci diyardan sonra artan zorluk. Derinlik 20. bölümden sona doğru artar; öfke, Erlik kaç kez yenildiyse o kadardır. İlk diyar hep aynıdır */
+const derinK = () => max(0, min(1, (G.kapi - 20) / 30)), ofkeN = () => G.kapi > 10 ? G.ofke || 0 : 0;
+let dolu = 0; const agacK = () => min(1, Object.keys(DAL).reduce((a, i) => a + dal(i), 0) / (dolu ||= Object.values(DAL).reduce((a, d) => a + d[2].length, 0))) * max(0, min(1, (40 - G.kapi) / 10));
+export const zorHasar = () => (1 + tune.agac_hasar * agacK()) * (1 + tune.derin_hasar * derinK()) * (1 + tune.ofke_hasar * ofkeN()), zorHiz = () => (1 + tune.derin_hiz * derinK()) * (1 + tune.ofke_hiz * ofkeN()), zorCan = () => (1 + tune.agac_can * agacK()) * (1 + tune.derin_can * derinK()) * (1 + tune.ofke_can * ofkeN());
 export function iyiles(n) { const o = G.o, e = o.can; o.can = min(o.maxC, o.can + n); const f = Math.round(o.can - e); if (f > 0) yazSayi(o, 2.4, f, '#9ff0a8', 20, '+'); return f; }
-export function kutKazan(n) { G.kutBu += n; kayit.kut += n; kayit.topSal += n; G.olay('kut', n); }
+export function kutKazan(n) { n = Math.round(n * (1 + tune.ofke_kut * (G.ofke || 0))); G.kutBu += n; kayit.kut += n; kayit.topSal += n; G.olay('kut', n); }
 export function oyuncuAdim(dt) {
   const o = G.o, q = G.kontrol ? yon() : { x: 0, y: 0, h: 0 }; o.t += dt; if (o.yavasT > 0) o.yavasT -= dt; o.dok = max(0, o.dok - dt); o.zinT += dt; if (o.zinT > .75 && o.hal === 'serbest') o.zin = 0; hakDoldur(dt); if (o.kal > 0) o.kal -= dt; if (o.kalkan > 0 && (o.kalkT -= dt) <= 0) { o.kalkan = 0; o.buzK = 0; }
   if (G.kontrol) for (const e of ['hafif', 'agir', 'ozel', 'kacin', 'karsila']) if (bas(e)) o.tam = { e, t: tune.tampon }; if (o.tam.t > 0) o.tam.t -= dt; else o.tam.e = null; if (G.kontrol && tut('hafif') && !o.tam.e && o.hal !== 'atil') o.tam = { e: 'hafif', t: .05 };
@@ -132,7 +136,7 @@ export function oyuncuVur(ha, k = {}) {
       if (k.d && !k.d.oldu) { k.d.sersemKat(tune.karsila_sersem * (k.d.boss ? .55 : 1)); if (!k.d.oldu && k.d.hal !== 'sersem') k.d.irkilt(.7); } if (arm('kalkan')) { for (const d of canliD()) if (hypot(d.x - o.x, d.z - o.z) < 6.5) { S.simsek(o.x, 1.4, o.z, d.x, 1.3, d.z); hasarVer(d, 30 * arm('kalkan'), { sersem: 18, tur: 'tanri', el: 'gok', x: d.x - o.x, z: d.z - o.z, itme: 4 }); } cal('simsek', { v: .6 }); } P.karsiladi(k.d); ustVur('karsila'); return 'karsila'; }
     ha *= 1 - tune.karsila_kes; cal('blok', { v: .7 }); S.sac(o.x + sin(o.yn) * .6, 1.3, o.z + cos(o.yn) * .6, 8, { r: '#c9d4dc' }); k = { ...k, itme: (k.itme || 5) * .6, blok: 1 };
   }
-  ha *= (G.zorlu ? tune.zorlu_hasar : 1) * tune.d_hasar * (1 + tune.d_hasar_artis * (min(G.kapi, 10) - 1) + tune.d_hasar_derin * max(0, G.kapi - 10)) * (kayit.kolay ? tune.kolay_hasar : 1) * (o.silah === 'kilic' || o.silah === 'balta' ? tune.yakin_hasar : 1) * P.alinanEk(); if (o.silah === 'balta' && o.hal === 'saldir' && damga('zirh')) ha *= .5; ha = max(1, Math.round(ha)); if (o.kalkan > 0) { const e = min(o.kalkan, ha); o.kalkan -= e; ha -= e; if (o.kalkan <= 0) P.zirhKirildi(); if (ha <= 0) { o.dok = .3; cal('blok', { v: .6 }); return 'vur'; } }
+  ha *= (G.zorlu ? tune.zorlu_hasar : 1) * tune.d_hasar * (1 + tune.d_hasar_artis * (min(G.kapi, 10) - 1) + tune.d_hasar_derin * max(0, G.kapi - 10)) * (kayit.kolay ? tune.kolay_hasar : 1) * zorHasar() * (o.silah === 'kilic' || o.silah === 'balta' ? tune.yakin_hasar : G.kapi > 10 ? tune[o.silah + '_yara'] : 1) * P.alinanEk(); if (o.silah === 'balta' && o.hal === 'saldir' && damga('zirh')) ha *= .5; ha = max(1, Math.round(ha)); if (o.kalkan > 0) { const e = min(o.kalkan, ha); o.kalkan -= e; ha -= e; if (o.kalkan <= 0) P.zirhKirildi(); if (ha <= 0) { o.dok = .3; cal('blok', { v: .6 }); return 'vur'; } }
   o.can -= ha; o.dok = G.kapi > tune.derin_bolum ? tune.hasar_sonrasi_derin : tune.hasar_sonrasi; o.yanT = .22; G.istat.alinan = (G.istat.alinan || 0) + ha; yaz3(o.x, 2.3, o.z, '-' + ha, '#ff6a4a', 22); S.sars(.25 + min(.5, ha / 50)); dur(.05); titret(50); cal('vur_agir', { v: .45, hiz: 1.15 }); cal('yara', { v: .62, gec: .02 }); G.kirmizi = 1; const u = hypot(k.x || 0, k.z || 0) || 1; o.vx = (k.x || 0) / u * (k.itme ?? 6); o.vz = (k.z || 0) / u * (k.itme ?? 6); S.sac(o.x, 1.2, o.z, 10, { r: '#e9dfca', h: 5 });
   if (o.can <= 0) { if (G.yenidenHak > 0) { G.yenidenHak--; o.can = Math.round(o.maxC * .4); o.dok = 2; cal('sal', { v: 1 }); S.halka(o.x, o.z, 6, '#ffc34d', .7, .6); S.parla(o.x, 2, o.z, '#ffc34d', 160); yavaslat(.8); yaz3(o.x, 3, o.z, 'Yeniden tomurcuk', '#ffc34d', 24); for (const d of canliD()) if (hypot(d.x - o.x, d.z - o.z) < 6) d.sersemKat(40); G.olay('dirildi'); return 'vur'; } o.can = 0; bitirV(); o.hal = 'ol'; o.t = 0; o.f.oyna(HAREKET.ol); HAREKET.ol.kal = true; G.oldu = { kim: k.d ? k.d.ad : k.kim || 'Yeraltı', tur: k.d ? k.d.tur : k.tur || 'alan' }; yavaslat(1.2); cal('ol', { v: 1 }); G.olay('oldu'); return 'vur'; }
   if (arm('besik') && !G.besikOldu && o.can < o.maxC * .3) { G.besikOldu = 1; o.kalkan = max(o.kalkan || 0, 25 * arm('besik')); o.kalkT = max(o.buzK ? o.kalkT : 0, 12); cal('sal', { v: .6 }); yaz3(o.x, 2.9, o.z, "Umay'ın beşiği", '#fff3cf', 20); }

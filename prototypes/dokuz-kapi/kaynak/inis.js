@@ -55,13 +55,13 @@ export const yeniSoz = kim => SOZ.find(s => s.kim === kim && !s.hep && !kayit.go
 export function konus(kim) { let s = R.konusuldu[kim] ? null : yeniSoz(kim); if (!s) { const l = SOZ.filter(x => x.kim === kim && x.hep && x.k(kayit)), y = l.filter(x => !kayit.gorulen.includes(x.id)); s = sec(y.length ? y : l); } R.konusuldu[kim] = 1; if (!kayit.gorulen.includes(s.id)) kayit.gorulen.push(s.id); yaz(kayit); U.konusAc(s.s); }
 
 // ---- İniş ----
-const bosIn = () => ({ armagan: {}, damga: [], al: 0, sal: 0, kutBu: 0, akce: 20 * dal('kese'), oz: 0, kapi: 0, yenidenHak: dal('tomurcuk'), umayHak: 0, muska: 0, yukN: 0, agirN: 0, cark: tune.cark + dal('kismet'), istat: {}, olayV: [], olayD: 0, dokunulmaz: false, oldu: null });
+const bosIn = () => ({ armagan: {}, damga: [], al: 0, sal: 0, kutBu: 0, akce: 20 * dal('kese'), oz: 0, kapi: 0, yenidenHak: dal('tomurcuk'), umayHak: 0, muska: 0, yukN: 0, agirN: 0, cark: tune.cark + dal('kismet'), istat: {}, ofke: 0, olayV: [], olayD: 0, dokunulmaz: false, oldu: null });
 export function inisBasla() {
-  R.enEski = kayit.enDerin;   kayit.inis++; kayit.yol = null; yaz(kayit); evTemizle(); tohumla(params.has('seed') ? +params.get('seed') : (Date.now() ^ random() * 1e9) | 0); Object.assign(G, bosIn()); R.sure = 0; R.yer = 'inis'; const o = G.o; o.maxC = maxCan(); o.can = o.maxC; o.en = 40; o.cg = 0; o.kalkan = 0; o.buzK = 0; o.f.u.uIsi.value = 1.6;
+  R.enEski = kayit.enDerin;   kayit.inis++; kayit.yol = null; yaz(kayit); evTemizle(); tohumla(params.has('seed') ? +params.get('seed') : (Date.now() ^ random() * 1e9) | 0); Object.assign(G, bosIn()); G.ofke = min(tune.ofke_en, kayit.zafer || 0); R.sure = 0; R.yer = 'inis'; const o = G.o; o.maxC = maxCan(); o.can = o.maxC; o.en = 40; o.cg = 0; o.kalkan = 0; o.buzK = 0; o.f.u.uIsi.value = 1.6;
   const g = sec(Object.keys(TANRI)); kapiyaGir(1, { t: 'tanri', g }); if (dal('tohum')) { const h = sec(Object.keys(TANRI)); R.bek = { t: .5, f: () => U.kartAc({ baslik: TANRI[h].ad, tanri: h, soz: 'Göğün tohumu tuttu. Bununla başla.', kart: kartlar(h), yenile: () => kartlar(h) }, c => { al(c); }) }; }
 }
 // Yarım kalan iniş: her kapıda yazılır. Ölünce, bırakınca ya da bitince silinir; ölüm her zaman en başa döndürür
-const YOL = ['armagan', 'damga', 'al', 'sal', 'kutBu', 'akce', 'oz', 'yenidenHak', 'umayHak', 'muska', 'yukN', 'agirN', 'cark', 'istat', 'olayV', 'olayD', 'enSoz'];
+const YOL = ['armagan', 'damga', 'al', 'sal', 'kutBu', 'akce', 'oz', 'yenidenHak', 'umayHak', 'muska', 'yukN', 'agirN', 'cark', 'istat', 'ofke', 'olayV', 'olayD', 'enSoz'];
 function yolYaz(k, odul, tohum) { const o = G.o, y = { k, odul, tohum, sonD: R.sonD, sure: R.sure, can: o.can, en: o.en, cg: o.cg, silah: o.silah, enEski: R.enEski }; for (const a of YOL) y[a] = G[a]; kayit.yol = JSON.parse(JSON.stringify(y)); yaz(kayit); }
 export const yolSil = () => { if (kayit.yol) { kayit.yol = null; yaz(kayit); } };
 export function devamEt() {
@@ -83,6 +83,7 @@ export function kapiyaGir(k, odul) {
   const o = G.o; o.x = 0; o.z = d.b - 1.6; o.vx = o.vz = 0; o.yn = PI; o.f.kok.rotation.y = PI; o.hal = 'serbest'; o.donY = o.donE = 0; o.zin = 0; o.yavasT = 0; o.f.birak(); { const g = o.f.tut.sil || o.f.tut.silL; if (g) g.g.visible = true; } o.dok = 1; kapiBasi(); o.atHak = atHakki(); S.kam.hx = 0; S.kam.hz = 0; S.kameraAdim(.016, true); R.bekD = bey ? 1.2 : tr === 'azman' ? 1.2 : .9;
   R.baslik = b === 1 ? { a: `${diyarNo(k) + 1}. Diyar`, b: dy.ad, c: dy.soz, t: 0, s: G.ders ? 2.6 : 4.2 } : { a: `${dy.ad}, ${b}. bölüm`, b: bey ? BEYAD(k) : { azman: 'Azman', sinav: R.sinav?.ad, konak: 'Konak', olay: 'Karşılaşma' }[tr] || (G.zorlu ? 'Zorlu kapı' : `${b}. Kapı`), c: odulSoz(odul, tr), t: 0, s: 2.8 }; if (b === 1 && !G.ders) R.bekD = 2.4; if (R.hizli) { R.hizli = 0; R.bekD = .9; R.baslik.s = 1.8; } muzik(parca(k, tr)).then(() => { if (G.kapi === k && R.yer === 'inis') hazirla(son ? 'son' : parca(k + 1, nt)); }); if (tr === 'konak') konakKur(); if (olay) olayKur(); if (k === 41 && !kayit.gorulen.includes('taht')) { kayit.gorulen.push('taht'); yaz(kayit); R.bek = { t: .6, f: () => U.resimAc(TAHT) }; } G.olay('kapi', k); if (b === 1 && diyarNo(k)) { const z = ZINCIR[o.silah][diyarNo(k)]; U.bildir('Yeni hareket: ' + z.ad, ETKI[z.etki][1]); }
   if (k > 1 && R.asama === 'savas' && !bey && !kayit.gorulen.includes('ust')) { kayit.gorulen.push('ust'); U.bildir('Vuruşlarını karıştır', 'Hafif, ağır, özel, kaçınıp vurma. Çeşit arttıkça akçe kazanırsın, çağrın çabuk dolar.'); }
+  if (G.ofke && k === 1 && !kayit.gorulen.includes('ofke' + G.ofke)) { kayit.gorulen.push('ofke' + G.ofke); U.bildir(`Erlik'in Öfkesi ${G.ofke}`, 'Onu yendiğini unutmadı. 10. bölümden sonra düşmanlar daha çabuk ve sert. Kut da daha çok.'); }
   if (G.zorlu && !kayit.gorulen.includes('zorlu')) { kayit.gorulen.push('zorlu'); U.bildir('Zorlu kapı', 'Düşmanlar daha dayanıklı ve sert. Sonunda kadim armağan var.'); }
 }
 // ---- Konak: ateş, Çerçi ----
@@ -174,4 +175,6 @@ export function inisAdim(dt) {
   // Kamera: oyuncu ile en yakın düşmanların arası, oda dışına taşmadan
   let hx = o.x, hz = o.z; if (G.odak) { hx = G.odak.x; hz = G.odak.z; } else { let w = 1; for (const d of G.d) if (!d.oldu) { const u = hypot(d.x - o.x, d.z - o.z), k = d.boss ? .8 : .22 * max(0, 1 - u / 13); hx += d.x * k; hz += d.z * k; w += k; } hx /= w; hz /= w; const mx = S.ekran.dik ? 3.6 : 5.5, mz = 4.2; hx = sik(hx, o.x - mx, o.x + mx); hz = sik(hz, o.z - mz, o.z + mz); }
   const gx = max(0, S.oda.a + .6 - Math.tan(S.kamera.fov * PI / 360) * S.kamera.aspect * S.ekran.uz), gz = max(1.2, S.oda.b - (S.ekran.dik ? 6.5 : 4.6)); if (!G.odak) { hx = sik(hx, -gx, gx); hz = sik(hz, -gz - .6, gz); } S.kam.hx = hx; S.kam.hz = hz - (G.boss && !G.odak ? S.ekran.h < 520 ? tune.bey_kamera : 1.2 : 0); if (R.yer === 'ev') { S.kam.hyakin = 1.04; S.kam.hz -= 1.3; } else if (!G.bitis) S.kam.hyakin = G.boss && !G.boss.azman ? (S.ekran.dik ? .84 : S.ekran.h < 520 ? .7 : .82) : 1; S.kam.y = G.boss ? .6 : 0;
+  // Kahraman köşede bile düğmelerin ve göstergelerin dışında kalan orta bölümde: oda sınırı bundan sonra gelir
+  if (!G.odak && !G.bitis) S.kamTut(o.x, o.z);
 }

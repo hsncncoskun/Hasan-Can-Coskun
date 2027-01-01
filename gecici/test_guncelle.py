@@ -29,10 +29,13 @@ class Yedek(unittest.TestCase):
         e = r['2026-12-30'][0]
         self.assertEqual((e['ad'], e['ilce'], e['adres'], e['tel'], e['konum']),
                          ('B Seyhan 0 Eczanesi', 'Seyhan', 'Aladağ Hastanesi Civarı PTT Yanı', ['05055963701'], None))
-    def test_tatil_ve_pazar_gununu_okur(self):
-        # Tatilde nöbet sabah başlar, başlık "1 Ocak Cuma sabahından bir sonraki günün sabahına kadar" olur
-        r = g.ayikla_yedek(yedek_html([('2027-01-01', '1 Ocak Cuma', A)], 'sabahından'))
-        self.assertEqual(sorted(r), ['2027-01-01'])
+    def test_tatil_ve_hafta_sonu_basliklarini_okur(self):
+        # Nöbet tatilde "sabahından", cumartesi "gününden" başlıyor; tarih aynı yerde duruyor
+        for gun, baslik, ne_zaman in [('2027-01-01', '1 Ocak Cuma', 'sabahından'), ('2027-01-02', '2 Ocak Cumartesi', 'gününden')]:
+            with self.subTest(ne_zaman):
+                self.assertEqual(sorted(g.ayikla_yedek(yedek_html([(gun, baslik, A)], ne_zaman))), [gun])
+    def test_haftanin_gunu_tutmuyorsa_almaz(self):
+        self.assertEqual(g.ayikla_yedek(yedek_html([('2027-01-01', '1 Ocak Perşembe', A)])), {})
     def test_basligi_tarihiyle_uyusmayan_gunu_almaz(self):
         r = g.ayikla_yedek(yedek_html([('2026-12-29', '29 Aralık Salı', A), ('2026-12-30', '29 Aralık Salı', B)]))
         self.assertEqual(sorted(r), ['2026-12-29'])

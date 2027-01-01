@@ -21,4 +21,5 @@ jobs:
           print([g.metin(x) for x in re.findall(r'<h2[^>]*>(.*?)</h2>', t, re.S)])
           b = re.split(r'<div[^>]*\bdata-date="(\d{4}-\d\d-\d\d)"[^>]*>', t)
           for d, x in zip(b[1::2], b[2::2]): print('GÜN', d, x.count('<h3'), sorted(set(re.findall(r'label-info">(.*?)</span>', x))))
+          print({k: (len(v), g.eksikler(v)) for k, v in g.ayikla_yedek(t).items()})
           P

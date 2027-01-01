@@ -7,7 +7,7 @@ def paketle(ad, m):
     B = np.zeros(n, dtype=[('p', '<i2', 4), ('n', 'i1', 4), ('c', 'u1', 4)]); k = 1000 if np.abs(P).max() < 32 else 800; B['p'][:, :3] = np.round(P * k); B['n'][:, :3] = np.round(np.clip(N, -1, 1) * 127); B['c'] = np.round(np.clip(C, 0, 1) * 255); ix = I.astype('<u2').tobytes(); ix += b'\0' * (-len(ix) % 4)
     J = E.hafif(P, N, C, I, .3 if ad.startswith('kule') else .2 if ad.startswith('ev_') else .15 if ad[:5] in ('yigin', 'fabri') else .06 if len(I) < 4000 else .09) if not ad.startswith(('z_', 'yol', 'tepe', 'bulut')) else I[:0]; jx = J.astype('<u2').tobytes(); jx += b'\0' * (-len(jx) % 4); return B.tobytes(), ix, jx, n, I.size, J.size, k
 def main():
-    bpy.ops.wm.read_factory_settings(use_empty=True); cik, yalniz = sys.argv[1], set(sys.argv[2:])
+    bpy.ops.wm.read_factory_settings(use_empty=True); cik, yalniz = sys.argv[1], set(sys.argv[2:]) or set('bariyer gantri levha kemer koni somun semsiye tekne turbin turbin_k saman lamba reklam0 reklam1 teker'.split())   # ötekilerin yerini dokulu heykeller aldı (heykel/)
     import figur, cevre
     L = {}; L.update(figur.hepsi()); L.update(cevre.hepsi()); E.evleri_yap(); E.agaclar()
     def birles(ad):   # ev + çatısı tek model

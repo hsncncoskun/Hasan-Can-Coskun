@@ -127,3 +127,11 @@
   licence: {id: LicenseRef-Project}
   date: 2027-01-01
   ships: true
+
+- path: varlik*.js
+  origin: ai
+  tool: "kaynak/heykel/: FLUX.2 klein 4B cizim (Apache-2.0), BiRefNet kesim (MIT), TRELLIS-image-large ve DINOv2 ile 3B heykel (MIT, Apache-2.0); fast-simplification ve xatlas (MIT) ile sadelestirme; istemler kaynak/heykel/istem.py"
+  model: "FLUX.2 klein, TRELLIS-image-large"
+  licence: {id: LicenseRef-Project}
+  date: 2027-01-01
+  ships: true

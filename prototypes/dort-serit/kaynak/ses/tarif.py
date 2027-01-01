@@ -1,9 +1,9 @@
 # PROTOTYPE - NOT FOR PRODUCTION
 # Ses tarifleri: ad > çeşitler > katmanlar. Katman: kayıt adı ya da (ad, {g: dB, t: sn, h: hız, hp, lp: Hz, son: sn}). _ ile başlayanlar calgi.py'de hesaplanır
 SES = {
-  'a_percin': [[('522529_0', dict(h=h, son=.13, hp=120)), ('333610_0', dict(h=1.3, son=.06, g=-9)), ('614062_0', dict(h=1.8, son=.09, g=-13, hp=600))] for h in (1.25, 1.33, 1.18)],
+  'a_percin': [[('522529_0', dict(h=h, son=.13, hp=120)), ('333610_0', dict(h=1.3, son=.06, g=-9)), ('614062_0', dict(h=1.8, son=.09, g=-13, hp=600)), ('163455_0', dict(h=1.25, son=.24, g=-4))] for h in (1.1, 1.18, 1.04)],
   'a_pompali': [[('522284_0', dict(h=1.05, son=.42)), ('163455_0', dict(h=.95, son=.3, g=-5))], [('184418_0', dict(h=1, son=.42)), ('163455_0', dict(h=1.05, son=.3, g=-6))]],
-  'a_makineli': [[('67584_0', dict(h=h, son=.1, hp=110)), ('482122_0', dict(h=1.1, son=.08, g=-8))] for h in (1.1, 1.2, 1.28)],
+  'a_makineli': [[('67584_0', dict(h=h, son=.1, hp=110)), ('482122_0', dict(h=1.1, son=.08, g=-8)), ('163455_0', dict(h=1.55, son=.16, g=-6))] for h in (1.0, 1.1, 1.16)],
   'a_roket': [[('162402_0', dict(h=.8, son=.5)), ('540068_0', dict(h=1.5, son=.7, g=-6))], [('162401_0', dict(h=.8, son=.5)), ('67544_0', dict(h=1.5, son=.7, g=-6))]],
   'a_kaynak': [[('466831_0', dict(h=1.3, son=.14, g=-3)), ('512471_0', dict(h=.8, son=.12, g=-4))], [('466831_1', dict(h=1.35, son=.14, g=-3)), ('393066_0', dict(h=1.1, son=.12, g=-5))]],
   'isabet': [[('522510_0', dict(h=1.25, son=.16))], [('522507_0', dict(h=1.15, son=.15))], [('482617_0', dict(h=.8, son=.12))]],
@@ -23,4 +23,4 @@ SES = {
   'dugme': [[('333610_0', dict(h=.9, son=.14)), ('578789_0', dict(h=1.8, son=.12, g=-8))]], 'bos': [[('495237_0', dict(h=.7, son=.2, lp=3000))]],
 }
 DEGME = {'a_percin', 'a_makineli', 'isabet', 'levha', 'kir', 'patlaK', 'darbe', 'dugme', 'a_kaynak'}
-DUZEY = dict(a_percin=-27, a_pompali=-20, a_makineli=-27, a_roket=-20, a_kaynak=-27, isabet=-30, levha=-27, kir=-23, kir2=-19, buyuk=-14, patla=-13, patlaK=-19, darbe=-12, silah=-18, kur=-18, kilit=-17, kalkan=-17, kayip=-17, yildirim=-25, firlat=-20, korna=-13, motor=-20, siren=-16, uyari=-20, somun=-25, arti=-18, eksi=-18, guc=-16, dondu=-19, dolu=-18, zafer=-15, bitti=-17, dugme=-23, bos=-24)
+DUZEY = dict(a_percin=-22, a_pompali=-20, a_makineli=-23, a_roket=-20, a_kaynak=-23, isabet=-30, levha=-27, kir=-23, kir2=-19, buyuk=-14, patla=-13, patlaK=-19, darbe=-12, silah=-18, kur=-18, kilit=-17, kalkan=-17, kayip=-17, yildirim=-25, firlat=-20, korna=-13, motor=-20, siren=-16, uyari=-20, somun=-25, arti=-18, eksi=-18, guc=-16, dondu=-19, dolu=-18, zafer=-15, bitti=-17, dugme=-23, bos=-24)

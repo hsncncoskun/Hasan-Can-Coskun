@@ -7,4 +7,6 @@ Overpass: SIL Open Font License 1.1, (c) The Overpass Project Authors
 Simgeler: game-icons.net, CC BY 3.0. Icons made by Carl Olsen, Delapouite, Guard13007, Lorc, Various artists. Zemin kareleri kaldırıldı.
 Ses kayıtları: freesound.org, hepsi CC0 1.0. Liste: kaynak/ses/KAYNAKLAR.tsv
 Müzik: ACE-Step 1.5 ile üretildi (model MIT)
-Modeller: kaynak/figur.py, cevre.py ve evler.py ile Blender'da çizildi
+Ekip, robotlar, patronlar, araçlar, silahlar, evler, ağaçlar, zeminler ve gök resimleri: bu oyun için FLUX.2 klein 4B (Apache-2.0) ile çizildi;
+  arka plan BiRefNet (MIT) ile kesildi, TRELLIS-image-large (MIT) ve DINOv2 (Apache-2.0) ile üç boyuta çevrildi (yapay zekâ). Betikler: kaynak/heykel/
+Tabela direkleri, bariyerler, lambalar ve küçük eşyalar: kaynak/cevre.py ile Blender'da çizildi

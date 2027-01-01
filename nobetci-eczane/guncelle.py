@@ -13,6 +13,7 @@ AYLAR = 'ocak şubat mart nisan mayıs haziran temmuz ağustos eylül ekim kası
 HER_GUN = ('Seyhan Çukurova Yüreğir Sarıçam Ceyhan Yumurtalık Pozantı İmamoğlu Kozan Saimbeyli '
            'Karaisalı Aladağ Tufanbeyli Karataş Feke').split()
 TR = timezone(timedelta(hours=3))
+GUNLER = 'pazartesi salı çarşamba perşembe cuma cumartesi pazar'.split()
 KISALTMA = {'asm', 'ptt', 'bim', 'toki', 'tcdd', 'avm', 'thk', 'çeaş'}
 
 def kucuk(s): return s.replace('I', 'ı').replace('İ', 'i').lower()
@@ -53,9 +54,9 @@ def ayikla_yedek(t):
     gunler = {}
     bolumler = re.split(r'<div[^>]*\bdata-date="(\d{4}-\d\d-\d\d)"[^>]*>', t)
     for gun, govde in zip(bolumler[1::2], bolumler[2::2]):
-        m = re.search(r'<h2[^>]*>\s*(\d{1,2})\s+(\S+)\s+\S+\s+akşamından', govde)
+        m = re.search(r'<h2[^>]*>\s*(\d{1,2})\s+(\S+)\s+([^\s<]+)', govde)
         d = date.fromisoformat(gun)
-        if not m or (int(m[1]), kucuk(m[2])) != (d.day, AYLAR[d.month - 1]): continue
+        if not m or (int(m[1]), kucuk(m[2]), kucuk(m[3])) != (d.day, AYLAR[d.month - 1], GUNLER[d.weekday()]): continue
         liste = []
         for b in re.split(r'<li class="media">', govde)[1:]:
             ad = re.search(r'<h3>(.*?)<span class="label[^>]*>(.*?)</span>', b, re.S)

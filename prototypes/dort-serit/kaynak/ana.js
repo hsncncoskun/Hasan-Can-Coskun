@@ -127,4 +127,4 @@ window.game = { get scene() { return scene === 'giris' ? 'title' : scene === 'so
 cizKur(tuval, UCUZ); fit(); if (params.get('scene') === 'figures') { git('figures'); } else { giris(); if (params.get('scene') === 'play') basla(+params.get('bolum') || 1); } last = saat.now(); fit();
 Promise.all(['900 90px Overpass', '700 38px Overpass'].map(f => document.fonts.load(f, '+×÷−0123Ağşı').catch(() => 0))).then(() => { S.yazilar(); rakamHazir(); sonCiz = ''; }); hazir().then(() => { document.body.classList.add('hazir'); sonCiz = ''; });
 if (params.get('manual') === '1') drawFrame(); else { requestAnimationFrame(kare); setInterval(() => { if (document.visibilityState === 'visible' && saat.now() - last > .1) tick(); }, 50); }
-if ('serviceWorker' in navigator && location.protocol === 'https:' && !params.has('manual')) navigator.serviceWorker.register('sw.js').catch(() => { });
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && !params.has('manual')) navigator.serviceWorker.register('sw.js').catch(() => { });

@@ -815,15 +815,6 @@
     "konum": null
    },
    {
-    "ad": "Ceren Eczanesi",
-    "ilce": "Seyhan",
-    "adres": "Atatürk Caddesi Üstemel Döviz Bürosu Yanı",
-    "tel": [
-     "03225032313"
-    ],
-    "konum": null
-   },
-   {
     "ad": "Ersoylar Eczanesi",
     "ilce": "Seyhan",
     "adres": "Reşatbey Mahallesi Stadyum Karşısı Reşatbey Sağlık Ocağı Yanı",
@@ -865,15 +856,6 @@
     "adres": "Gürselpaşa 1 Nolu ( Rotary ) Sağlık Ocağı Çaprazı Yeşilevler Endüstri Meslek Lisesi İlerisi Şok Market Yanı",
     "tel": [
      "03222610418"
-    ],
-    "konum": null
-   },
-   {
-    "ad": "Nur Stad Eczanesi",
-    "ilce": "Seyhan",
-    "adres": "Eski Stadyum Caddesi Ditaş Apt. Altı Ziraat Bankası Karşısı, Sanatçılar Parkı Yanı",
-    "tel": [
-     "03224538612"
     ],
     "konum": null
    },
@@ -923,6 +905,15 @@
     "konum": null
    },
    {
+    "ad": "Çamlıca Eczanesi",
+    "ilce": "Yüreğir",
+    "adres": "Selahattin Eyyübi Mah. 3795 Sok. No:44 Özel İsa Alataş Tıp Merkezi Civarı Mehmet Adil İkiz Ortaokulu Yolunun Güney Karşısı",
+    "tel": [
+     "03223290022"
+    ],
+    "konum": null
+   },
+   {
     "ad": "Güney Adana Eczanesi",
     "ilce": "Yüreğir",
     "adres": "Dervişler Mah. Kozan Cad. No:346 Z/05 Altınkoza Hastanesi Karşısı",
@@ -937,24 +928,6 @@
     "adres": "Süleyman Vahit Cd. Eski Adana Devlet Hastanesi Acil Çıkışı Karşı Arası 600 Mt İlerisi Anadolu Mahallesi Yolu Üzeri",
     "tel": [
      "03223245959"
-    ],
-    "konum": null
-   },
-   {
-    "ad": "Kozan Şifa Eczanesi",
-    "ilce": "Yüreğir",
-    "adres": "Ulubatlı Hasan Mah. Kozan Cad. PTT Evleri Kavşağı Denizbank Karşısı",
-    "tel": [
-     "03223294195"
-    ],
-    "konum": null
-   },
-   {
-    "ad": "Uygun Eczanesi",
-    "ilce": "Yüreğir",
-    "adres": "Selahattin Eyyübi Mah. Mustafa Kemal Paşa Bulv. İtfaiye Işıkları Civarı Çd Döner Yanı No:123/B Yüreğir Dominos Pizza Yanı",
-    "tel": [
-     "03223282800"
     ],
     "konum": null
    }

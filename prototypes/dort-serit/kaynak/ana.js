@@ -55,7 +55,7 @@ const kam = { x: 0, y: 12, z: 16, hx: 0, hy: 1, hz: -7, gir: 1 };
 const SURU = [['teneke', -2.1, 7], ['varil', 1.9, 8.5], ['dolap', -.4, 10.5], ['lastik', 3.9, 11], ['tup', -3.9, 11.5], ['camasirci', 2.6, 14], ['taksi', -2.6, 17], ['teneke', .6, 7.8], ['varil', -5, 16], ['dolap', 5, 17]];   // başlıktaki sürü
 function kameraKur(dt, ani) {
   const a = kamera.aspect, tan = Math.tan(kamera.fov * Math.PI / 360), dik = a < 1, oyun = scene === 'play' || scene === 'pause' || scene === 'son'; let d, hx, hy, hz, eg, yaw = 0;
-  if (oyun) { eg = dik ? .47 : .36; d = Math.max(dik ? 15.5 : 15, 5.0 / (tan * a) + 3); hz = dik ? -d * .33 : -7.5; hx = (o?.x || 0) * .3; hy = .8; if (o?.patron && o.patron.f !== 'olu') { d += 1.5; hz -= 1.5; } }
+  if (oyun) { eg = dik ? .47 : .36; d = Math.max(dik ? 15.5 : 15, 5.0 / (tan * a) + 3); hz = dik ? -d * .33 : -6.3; hx = (o?.x || 0) * .3; hy = .8; if (o?.patron && o.patron.f !== 'olu') { d += 1.5; hz -= 1.5; } }
   else { eg = .13; d = dik ? 9.4 : 6.6; hx = dik ? -.1 : 2.1; hy = scene === 'garaj' ? 2.4 : dik ? .35 : 1.1; if (scene === 'garaj' && dik) hy = -.7, d = 9.6; hz = -1; yaw = Math.sin(t * .22) * .22 + .12; }
   const px = hx + Math.sin(yaw) * Math.cos(eg) * d, py = hy + Math.sin(eg) * d, pz = hz + Math.cos(yaw) * Math.cos(eg) * d, f = ani ? 1 : 1 - Math.exp(-dt * 4.5); kam.x += (px - kam.x) * f; kam.y += (py - kam.y) * f; kam.z += (pz - kam.z) * f; kam.hx += (hx - kam.hx) * f; kam.hy += (hy - kam.hy) * f; kam.hz += (hz - kam.hz) * f;
   const s = kayit.sakin ? 0 : S.sars * .42; kamera.position.set(kam.x + Math.sin(t * 71) * s, kam.y + Math.sin(t * 83 + 1) * s, kam.z); kamera.lookAt(kam.hx + Math.sin(t * 59) * s * .5, kam.hy, kam.hz); kamera.updateProjectionMatrix();

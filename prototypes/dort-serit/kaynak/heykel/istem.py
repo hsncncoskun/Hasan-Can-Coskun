@@ -47,7 +47,7 @@ D = {
 }
 P = "Wide cinematic landscape matte painting, AAA game sky backdrop, horizon line exactly at the lower quarter of the image, no road, no people, no text, highly detailed, dramatic light"
 M = {
- 'g_sahil': "turquoise Mediterranean sea and headlands with white villages, golden late afternoon sun, towering glowing cumulus clouds, warm haze", 'g_bozkir': "endless golden steppe with distant purple mesa mountains and wind turbines, huge orange sunset sky with streaked clouds",
+ 'g_sahil': "deep vivid azure blue summer sky, sparkling turquoise Mediterranean sea and green headlands with white villages, towering bright white cumulus clouds with crisp edges, clear air, saturated colors, midday sun", 'g_bozkir': "endless golden steppe with distant purple mesa mountains and wind turbines, huge orange sunset sky with streaked clouds",
  'g_dag': "gigantic jagged snowy mountain peaks, cold blue morning, sun rays breaking through storm clouds, pine forests far below", 'g_sehir': "vast futuristic night city skyline with thousands of lights, neon purple and cyan glow, moon behind clouds, light haze", 'g_hurda': "apocalyptic scrapyard horizon with silhouettes of cranes and burning factories, smoke columns, deep red and orange burning sky",
 }
 J = {'640_640': [dict(ad=a + '_1', istem=f"{t}. {K} {S}", tohum=3) for a, t in F.items()] + [dict(ad=a + '_1', istem=f"{t}. {b}. {N} {S}", tohum=3) for a, (t, b) in G.items()], '768_768': [dict(ad=a, istem=f"{Z}: {t}. No text.", tohum=2) for a, t in D.items()], '1280_640': [dict(ad=a, istem=f"{P}: {t}.", tohum=2) for a, t in M.items()]}

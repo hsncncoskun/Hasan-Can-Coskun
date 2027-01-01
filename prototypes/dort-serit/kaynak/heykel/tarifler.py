@@ -26,4 +26,4 @@ T = {
 # zemin: ışık, doygunluk, kabartma gücü
 YER = {'z_asfalt': (1.0, .8, 2.6), 'z_sahil': (1.05, 1.05, 2.6), 'z_kum': (1.1, 1.0, 1.8), 'z_bozkir': (1.05, 1.05, 2.8), 'z_dag': (1.05, .95, 2.2), 'z_sehir': (.95, .9, 2.4), 'z_hurda': (1.05, 1.0, 3.0)}
 # gök: ufkun alttan oranı, ışık, doygunluk
-GOK = {a: (.25, 1.0, 1.05) for a in ('g_sahil', 'g_bozkir', 'g_dag', 'g_sehir', 'g_hurda')}
+GOK = {'g_sahil': (.27, 1.12, 1.2, .84, 1, 1.24), 'g_bozkir': (.3, 1.0, 1.05), 'g_dag': (.2, 1.0, 1.05), 'g_sehir': (.3, 1.1, 1.05), 'g_hurda': (.27, 1.1, 1.05)}

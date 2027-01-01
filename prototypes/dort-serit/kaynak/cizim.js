@@ -45,7 +45,8 @@ class Yigin {   // aynı modelin bütün kopyaları
 }
 const IYI = new T.Color(1, 1, 1);
 /** ad modelini m yerine koy. renk: çarpan, tohum: pencere ışığı, parla: beyaza kayma (vuruldu), hal: + buz, - yanık; poz: [evre, sol kol, sağ kol, adım boyu] */
-export function koy(ad, m, renk = IYI, tohum = 0, parla = 0, hal = 0, poz) { const y = cizer.get(ad); if (!y) { if (PK) throw Error('model yok: ' + ad); return; } if (y.n >= y.c) y.kur(y.c * 2); const i = y.n++; m.toArray(y.m.instanceMatrix.array, i * 16); const c = y.m.instanceColor.array, e = y.ek.array, j = i * 3; c[j] = renk.r; c[j + 1] = renk.g; c[j + 2] = renk.b; e[j] = tohum; e[j + 1] = parla || 0; e[j + 2] = hal || 0; if (y.pv) { const p = y.pz.array, q = i * 4; p[q] = poz?.[0] || 0; p[q + 1] = poz?.[1] || 0; p[q + 2] = poz?.[2] || 0; p[q + 3] = poz?.[3] || 0; } }
+const eksik = new Set();
+export function koy(ad, m, renk = IYI, tohum = 0, parla = 0, hal = 0, poz) { const y = cizer.get(ad); if (!y) { if (PK && !eksik.has(ad)) { eksik.add(ad); console.error('model yok: ' + ad); } return; } if (y.n >= y.c) y.kur(y.c * 2); const i = y.n++; m.toArray(y.m.instanceMatrix.array, i * 16); const c = y.m.instanceColor.array, e = y.ek.array, j = i * 3; c[j] = renk.r; c[j + 1] = renk.g; c[j + 2] = renk.b; e[j] = tohum; e[j + 1] = parla || 0; e[j + 2] = hal || 0; if (y.pv) { const p = y.pz.array, q = i * 4; p[q] = poz?.[0] || 0; p[q + 1] = poz?.[1] || 0; p[q + 2] = poz?.[2] || 0; p[q + 3] = poz?.[3] || 0; } }
 export const varMi = ad => cizer.has(ad), boyu = ad => KEM.get(ad);
 const _q = new T.Quaternion(), _e = new T.Euler(), _p = new T.Vector3(), _s = new T.Vector3(), _a = new T.Vector3(), _b = new T.Vector3();
 export const yeni = () => new T.Matrix4();
@@ -146,7 +147,7 @@ export function gokyuzu(A, B = A, t = 0) { const a = HAVA[A], b = HAVA[B]; for (
 export function suKoy(v, kay) { su.visible = v; su.material.uniforms.k.value = kay; }
 export function olcu(w, h, dpr) { R.setPixelRatio(dpr); R.setSize(w, h, false); R.getDrawingBufferSize(U.uRes.value); K.aspect = w / h; K.updateProjectionMatrix(); if (son) { for (const r of son) r.dispose(); son = null; } }
 export function ciz() {
-  K.updateMatrixWorld(); R.info.reset(); _a.set(0, 0, -100); buk(_a); _b.copy(_a).sub(K.position).multiplyScalar((K.position.z + 190) / (K.position.z - _a.z)).add(K.position); { const o = 2, h = K.aspect < 1 ? 150 : 176, u = arka.material.uniforms.u.value; arka.scale.set(h * o, h, 1); arka.position.set(K.position.x * .9, _b.y + (.5 - u) * h, -190); }
+  K.updateMatrixWorld(); R.info.reset(); _a.set(0, 0, -100); buk(_a); _b.copy(_a).sub(K.position).multiplyScalar((K.position.z + 190) / (K.position.z - _a.z)).add(K.position); { const o = 2, h = K.aspect < 1 ? 98 : 176, u = arka.material.uniforms.u.value; arka.scale.set(h * o, h, 1); arka.position.set(K.position.x * .9, _b.y + (.5 - u) * h, -190); }
   for (const y of cizer.values()) { y.m.count = y.n; y.m.visible = y.n > 0; if (y.n) { const g = (b, k) => { b.clearUpdateRanges(); b.addUpdateRange(0, y.n * k); b.needsUpdate = true; }; g(y.m.instanceMatrix, 16); g(y.m.instanceColor, 3); g(y.ek, 3); if (y.pv) g(y.pz, 4); } y.n = 0; }
   for (const [m, n] of [[isiM, isiN], [rkM, rkN]]) { m.geometry.instanceCount = n; m.visible = n > 0; for (const k of ['aP', 'aQ', 'aC']) { const a = m.geometry.attributes[k]; a.clearUpdateRanges(); a.addUpdateRange(0, n * 4); a.needsUpdate = true; } } isiN = rkN = 0; for (const l of LV) if (l.kul && --l.can <= 0) { l.kul = ''; l.m.visible = false; }
   if (ucuz) { R.setRenderTarget(null); R.render(S, K); } else {

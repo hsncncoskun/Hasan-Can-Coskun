@@ -1,0 +1,23 @@
+L1	pass	evidence/bolgeler.jpg	Arkadan ve üstten 3B, gölgeli maketler
+L2	pass	evidence/ekranlar.jpg	Tabelalar ve panolar otoyol emayesi gibi
+L3	pass	evidence/play.png	Örnek verilmedi
+L4	pass	evidence/bolgeler.jpg	Dört şerit dik ve yan ekranda görünür
+F1	pass	ana.js:106	Dokunma denemesinde 100 piksel sürükleme ekibi sağa, 240 piksel sola kaydırdı
+F2	pass	evidence/bolgeler.jpg	Vurulan artı büyür, eksi yükselir
+F3	pass	yol.js:30	25 bölümde 104 güç, 20 büyüyen, 15 dönen, 27 kilitli tabela, 73 kemer çıkıyor
+F4	pass	evidence/bolgeler.jpg	Beş silah beş karede; sandıktan çıkar
+F5	pass	evidence/figures.png	Yedi düşman ayrı siluette
+F6	pass	evidence/patronlar.jpg	Beş patron, saldırı anları
+F7	pass	evidence/bolgeler.jpg	Beş bölge; 1, 5, 10, 15, 20 ve 25. bölümler ve sonsuz yolun ilk 5 dakikası kuralda sonuna dek çalıştı
+F8	pass	evidence/bolgeler.jpg	Kamyon ekibin şeridinde ilerler
+F9	pass	evidence/garaj.png	Yükseltme somunu düşürdü, yenilemede kayıt kaldı
+F10	pass	ana.js:72	Anahtarlar çalıştı, ses motoru açık; kulakla dinlenmedi
+M1	pass	evidence/play.png	Sayı ekibin üstünde
+M2	pass	evidence/bolgeler.jpg	Artıdan geçince sayı arttı
+M3	pass	evidence/bolgeler.jpg	Tenekeler parçalanır
+M4	pass	yol.js:98	Eksi vuruldukça sayı yükselir
+M5	pass	evidence/ekranlar.jpg	Somun sonuç ekranında, garajda harcandı
+C1	pass	yol.js:54	İlk üç bölümde yeni düşmanlar teker teker gelir
+C2	pass	yol.js:54	Dördüncü bölümden sonra dalga 2-4 şeride yayılır
+C3	pass	evidence/patronlar.jpg	Kırmızı şerit uyarısı ve darbe
+C4	pass	evidence/ekranlar.jpg	Kaybedince somun kalır, yeniden denenir

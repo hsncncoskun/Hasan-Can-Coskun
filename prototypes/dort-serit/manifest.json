@@ -1,0 +1,1 @@
+{ "name": "Dört Şerit", "short_name": "Dört Şerit", "lang": "tr", "start_url": "./", "scope": "./", "display": "fullscreen", "background_color": "#2f97e6", "theme_color": "#2f97e6", "icons": [{ "src": "gorsel/ikon-180.png", "sizes": "180x180", "type": "image/png" }, { "src": "gorsel/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }] }

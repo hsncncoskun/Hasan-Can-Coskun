@@ -1,0 +1,129 @@
+# Where each file came from, one entry per file.
+
+- path: ses/yol1.mp3
+  origin: ai
+  tool: "ACE-Step 1.5 turbo, kaynak/muzik_isle.py"
+  licence: {id: MIT}
+  date: 2027-01-01
+  ships: true
+
+- path: ses/yol2.mp3
+  origin: ai
+  tool: "ACE-Step 1.5 turbo, kaynak/muzik_isle.py"
+  licence: {id: MIT}
+  date: 2027-01-01
+  ships: true
+
+- path: ses/patron.mp3
+  origin: ai
+  tool: "ACE-Step 1.5 turbo, kaynak/muzik_isle.py"
+  licence: {id: MIT}
+  date: 2027-01-01
+  ships: true
+
+- path: ses/garaj.mp3
+  origin: ai
+  tool: "ACE-Step 1.5 turbo, kaynak/muzik_isle.py"
+  licence: {id: MIT}
+  date: 2027-01-01
+  ships: true
+
+- path: gorsel/overpass-latin-400-normal.woff2
+  origin: licensed
+  tool: "npm @fontsource/overpass"
+  source: {vendor: "The Overpass Project Authors", product: "Overpass", url: "https://www.npmjs.com/package/@fontsource/overpass"}
+  licence: {id: OFL-1.1}
+  date: 2027-01-01
+  ships: true
+
+- path: gorsel/overpass-latin-700-normal.woff2
+  origin: licensed
+  tool: "npm @fontsource/overpass"
+  source: {vendor: "The Overpass Project Authors", product: "Overpass", url: "https://www.npmjs.com/package/@fontsource/overpass"}
+  licence: {id: OFL-1.1}
+  date: 2027-01-01
+  ships: true
+
+- path: gorsel/overpass-latin-900-normal.woff2
+  origin: licensed
+  tool: "npm @fontsource/overpass"
+  source: {vendor: "The Overpass Project Authors", product: "Overpass", url: "https://www.npmjs.com/package/@fontsource/overpass"}
+  licence: {id: OFL-1.1}
+  date: 2027-01-01
+  ships: true
+
+- path: gorsel/overpass-latin-ext-400-normal.woff2
+  origin: licensed
+  tool: "npm @fontsource/overpass"
+  source: {vendor: "The Overpass Project Authors", product: "Overpass", url: "https://www.npmjs.com/package/@fontsource/overpass"}
+  licence: {id: OFL-1.1}
+  date: 2027-01-01
+  ships: true
+
+- path: gorsel/overpass-latin-ext-700-normal.woff2
+  origin: licensed
+  tool: "npm @fontsource/overpass"
+  source: {vendor: "The Overpass Project Authors", product: "Overpass", url: "https://www.npmjs.com/package/@fontsource/overpass"}
+  licence: {id: OFL-1.1}
+  date: 2027-01-01
+  ships: true
+
+- path: gorsel/overpass-latin-ext-900-normal.woff2
+  origin: licensed
+  tool: "npm @fontsource/overpass"
+  source: {vendor: "The Overpass Project Authors", product: "Overpass", url: "https://www.npmjs.com/package/@fontsource/overpass"}
+  licence: {id: OFL-1.1}
+  date: 2027-01-01
+  ships: true
+
+- path: gorsel/ikon-180.png
+  origin: code
+  tool: "bu oyun icin SVG olarak cizildi"
+  licence: {id: LicenseRef-Project}
+  date: 2027-01-01
+  ships: true
+
+- path: gorsel/ikon-512.png
+  origin: code
+  tool: "bu oyun icin SVG olarak cizildi"
+  licence: {id: LicenseRef-Project}
+  date: 2027-01-01
+  ships: true
+
+- path: kaynak/varlik.bin.z
+  origin: code
+  tool: "Blender, kaynak/modeller.py"
+  licence: {id: LicenseRef-Project}
+  date: 2027-01-01
+  ships: true
+
+- path: kaynak/efekt.bin
+  origin: cc0
+  tool: "kaynak/ses/karistir.py; kayitlar kaynak/ses/KAYNAKLAR.tsv"
+  source: {vendor: "freesound.org", product: "KAYNAKLAR.tsv listesindeki kayitlar", url: "https://freesound.org"}
+  licence: {id: CC0-1.0}
+  date: 2027-01-01
+  ships: true
+
+- path: kaynak/ses/ham
+  origin: cc0
+  tool: "freesound.org kayitlarindan kesilen parcalar"
+  source: {vendor: "freesound.org", product: "KAYNAKLAR.tsv", url: "https://freesound.org"}
+  licence: {id: CC0-1.0}
+  date: 2027-01-01
+  ships: false
+
+- path: kaynak/ikon.js
+  origin: licensed
+  tool: "npm @iconify-json/game-icons"
+  source: {vendor: "Carl Olsen, Delapouite, Guard13007, Lorc, Various artists", product: "game-icons.net", url: "https://game-icons.net"}
+  licence: {id: CC-BY-3.0}
+  date: 2027-01-01
+  ships: true
+
+- path: oyun.js
+  origin: code
+  tool: "esbuild, kaynak/yap.sh; icinde three.js 0.188 (MIT)"
+  licence: {id: LicenseRef-Project}
+  date: 2027-01-01
+  ships: true

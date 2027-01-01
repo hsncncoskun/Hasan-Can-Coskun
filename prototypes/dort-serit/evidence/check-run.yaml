@@ -1,0 +1,134 @@
+# The one-shot's small check (check-run/1).
+# Written by one-shot-check.sh --record: the results are /prototype's reading of
+# evidence/self-check.tsv; never edited by hand.
+kind: check-run/1
+engine: web
+browser: "HeadlessChrome/159.0.0.0"
+time: "2027-01-01 15:48:09"
+checks:
+  - id: boots
+    result: pass
+    evidence:
+      - "evidence/self-check.tsv"
+  - id: shot
+    result: pass
+    evidence:
+      - "evidence/play.png"
+  - id: outlines
+    result: pass
+    evidence:
+      - "evidence/figures.png"
+  - id: brief-words
+    result: pass
+    evidence:
+      - "evidence/brief-words.tsv"
+  - id: emoji
+    result: pass
+    evidence:
+      - "evidence/self-check.tsv"
+  - id: nearest-game
+    result: pass
+    evidence:
+      - "evidence/nearest-game.txt"
+brief_checklist:
+  - id: L1
+    result: pass
+    evidence: "evidence/bolgeler.jpg"
+    item: "Look: 3D, yukarıdan ve arkadan; ışığı, gölgesi ve ayrıntısı özenli oyuncak maket; her düşmanın ayrı silueti. *(you said: kaliteli)*"
+  - id: L2
+    result: pass
+    evidence: "evidence/ekranlar.jpg"
+    item: "Signature: arayüz ve çarpanlar otoyol tabelası dilinde. *(guessed)*"
+  - id: L3
+    result: pass
+    evidence: "evidence/play.png"
+    item: "References: yok"
+  - id: L4
+    result: pass
+    evidence: "evidence/bolgeler.jpg"
+    item: "View: 3D · Camera: ekibin arkasında ve üstünde, dört şerit de görünür. *(guessed)*"
+  - id: F1
+    result: pass
+    evidence: "ana.js:106"
+    item: "Dört şerit, sürükleyerek kayma, kendiliğinden ateş"
+  - id: F2
+    result: pass
+    evidence: "evidence/bolgeler.jpg"
+    item: "Artı, eksi, çarpı ve bölü tabelaları; vurdukça değişir"
+  - id: F3
+    result: pass
+    evidence: "yol.js:30"
+    item: "Özel tabelalar: alev, buz, yıldırım, delici, hız, kalkan, büyüyen çarpan, dönen çark, kilitli çarpan, mermi kemeri"
+  - id: F4
+    result: pass
+    evidence: "evidence/bolgeler.jpg"
+    item: "Beş silah: perçin, pompalı, makineli, roket, kaynak ışını"
+  - id: F5
+    result: pass
+    evidence: "evidence/figures.png"
+    item: "Yedi düşman: Teneke, Lastik, Varil, Dolap, Çamaşırcı, Tüp, Taksi Dev"
+  - id: F6
+    result: pass
+    evidence: "evidence/patronlar.jpg"
+    item: "Beş patron: Kepçe, Vinç Örümcek, Tır, Silindir, Hurda Kral"
+  - id: F7
+    result: pass
+    evidence: "evidence/bolgeler.jpg"
+    item: "Beş bölge, yirmi beş bölüm ve sonsuz yol"
+  - id: F8
+    result: pass
+    evidence: "evidence/bolgeler.jpg"
+    item: "Korna ile çağrılan kamyon"
+  - id: F9
+    result: pass
+    evidence: "evidence/garaj.png"
+    item: "Garaj: kalıcı güçlendirme, kayıt"
+  - id: F10
+    result: pass
+    evidence: "ana.js:72"
+    item: "Müzik, ses, titreşim ve ayarlar"
+  - id: M1
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Ekip yürür, üstünde sayısı yazar."
+  - id: M2
+    result: pass
+    evidence: "evidence/bolgeler.jpg"
+    item: "İlk tabelalar gelir, artının altından geçince ekip büyür."
+  - id: M3
+    result: pass
+    evidence: "evidence/bolgeler.jpg"
+    item: "Tenekeler gelir ve vurulunca dağılır."
+  - id: M4
+    result: pass
+    evidence: "yol.js:98"
+    item: "Eksi tabela vurulunca sayısı artıya döner."
+  - id: M5
+    result: pass
+    evidence: "evidence/ekranlar.jpg"
+    item: "Bölüm sonunda somun kazanılır ve garajda ekip güçlenir."
+  - id: C1
+    result: pass
+    evidence: "yol.js:54"
+    item: "İlk üç bölüm öğretir."
+  - id: C2
+    result: pass
+    evidence: "yol.js:54"
+    item: "Dördüncü bölümde düşmanla iyi tabela ayrı şeritlere düşer, seçim zorlaşır."
+  - id: C3
+    result: pass
+    evidence: "evidence/patronlar.jpg"
+    item: "Her bölgenin sonunda şeritleri vuran bir patron vardır."
+  - id: C4
+    result: pass
+    evidence: "evidence/ekranlar.jpg"
+    item: "Ekip sıfıra inince bölüm baştan başlar, kazanılan somun kalır."
+measures:
+  - id: step-time
+    value: 4.100
+    unit: ms
+    by: browser
+    detail: "mean 0.079 ms, slowest 4.100 ms, 190 steps"
+not_assessed:
+  - what: "keep"
+    why: "the brief has no Keep section"

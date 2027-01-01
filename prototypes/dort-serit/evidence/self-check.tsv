@@ -1,0 +1,48 @@
+time	2027-01-01 15:48:09
+not_assessed	keep	the brief has no Keep section
+checklist	L1	pass	evidence/bolgeler.jpg	Look: 3D, yukarıdan ve arkadan; ışığı, gölgesi ve ayrıntısı özenli oyuncak maket; her düşmanın ayrı silueti. *(you said: kaliteli)*	Arkadan ve üstten 3B, gölgeli maketler
+checklist	L2	pass	evidence/ekranlar.jpg	Signature: arayüz ve çarpanlar otoyol tabelası dilinde. *(guessed)*	Tabelalar ve panolar otoyol emayesi gibi
+checklist	L3	pass	evidence/play.png	References: yok	Örnek verilmedi
+checklist	L4	pass	evidence/bolgeler.jpg	View: 3D · Camera: ekibin arkasında ve üstünde, dört şerit de görünür. *(guessed)*	Dört şerit dik ve yan ekranda görünür
+checklist	F1	pass	ana.js:106	Dört şerit, sürükleyerek kayma, kendiliğinden ateş	Dokunma denemesinde 100 piksel sürükleme ekibi sağa, 240 piksel sola kaydırdı
+checklist	F2	pass	evidence/bolgeler.jpg	Artı, eksi, çarpı ve bölü tabelaları; vurdukça değişir	Vurulan artı büyür, eksi yükselir
+checklist	F3	pass	yol.js:30	Özel tabelalar: alev, buz, yıldırım, delici, hız, kalkan, büyüyen çarpan, dönen çark, kilitli çarpan, mermi kemeri	25 bölümde 104 güç, 20 büyüyen, 15 dönen, 27 kilitli tabela, 73 kemer çıkıyor
+checklist	F4	pass	evidence/bolgeler.jpg	Beş silah: perçin, pompalı, makineli, roket, kaynak ışını	Beş silah beş karede; sandıktan çıkar
+checklist	F5	pass	evidence/figures.png	Yedi düşman: Teneke, Lastik, Varil, Dolap, Çamaşırcı, Tüp, Taksi Dev	Yedi düşman ayrı siluette
+checklist	F6	pass	evidence/patronlar.jpg	Beş patron: Kepçe, Vinç Örümcek, Tır, Silindir, Hurda Kral	Beş patron, saldırı anları
+checklist	F7	pass	evidence/bolgeler.jpg	Beş bölge, yirmi beş bölüm ve sonsuz yol	Beş bölge; 1, 5, 10, 15, 20 ve 25. bölümler ve sonsuz yolun ilk 5 dakikası kuralda sonuna dek çalıştı
+checklist	F8	pass	evidence/bolgeler.jpg	Korna ile çağrılan kamyon	Kamyon ekibin şeridinde ilerler
+checklist	F9	pass	evidence/garaj.png	Garaj: kalıcı güçlendirme, kayıt	Yükseltme somunu düşürdü, yenilemede kayıt kaldı
+checklist	F10	pass	ana.js:72	Müzik, ses, titreşim ve ayarlar	Anahtarlar çalıştı, ses motoru açık; kulakla dinlenmedi
+checklist	M1	pass	evidence/play.png	Ekip yürür, üstünde sayısı yazar.	Sayı ekibin üstünde
+checklist	M2	pass	evidence/bolgeler.jpg	İlk tabelalar gelir, artının altından geçince ekip büyür.	Artıdan geçince sayı arttı
+checklist	M3	pass	evidence/bolgeler.jpg	Tenekeler gelir ve vurulunca dağılır.	Tenekeler parçalanır
+checklist	M4	pass	yol.js:98	Eksi tabela vurulunca sayısı artıya döner.	Eksi vuruldukça sayı yükselir
+checklist	M5	pass	evidence/ekranlar.jpg	Bölüm sonunda somun kazanılır ve garajda ekip güçlenir.	Somun sonuç ekranında, garajda harcandı
+checklist	C1	pass	yol.js:54	İlk üç bölüm öğretir.	İlk üç bölümde yeni düşmanlar teker teker gelir
+checklist	C2	pass	yol.js:54	Dördüncü bölümde düşmanla iyi tabela ayrı şeritlere düşer, seçim zorlaşır.	Dördüncü bölümden sonra dalga 2-4 şeride yayılır
+checklist	C3	pass	evidence/patronlar.jpg	Her bölgenin sonunda şeritleri vuran bir patron vardır.	Kırmızı şerit uyarısı ve darbe
+checklist	C4	pass	evidence/ekranlar.jpg	Ekip sıfıra inince bölüm baştan başlar, kazanılan somun kalır.	Kaybedince somun kalır, yeniden denenir
+webgl	ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+browser	HeadlessChrome/159.0.0.0
+console	play	0	Access to manifest at 'file:///tmp/tmp.YzMTbscMCd/game/manifest.json' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-experimental-site-token-provider, chrome-extension, chrome-untrusted, data, http, https, isolated-ap...
+console	play	765	[.WebGL-0x221c01bb7600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+scene	play	0	title
+saved	play	0	localstorage	dort-serit
+scene	play	1	play
+digits	log	900 116px Overpass, sans-serif	proportional	29
+measure	step-time	play	0.079	4.100	190
+lane	play	stop	3.2	758
+console	play	0	[.WebGL-0x221c01bb7600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+console	play	0	[.WebGL-0x221c01bb7600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+uncaught	play	0
+text	play	html	25,19,86,39	24.0	6.57	inside	1. bölüm
+text	play	html	45,72,54,91	24.0	16.44	inside	0
+text	play	html	812,301,827,333	24.0	14.86	inside	6
+text	play	html	1199,663,1237,680	19.5	8.44	inside	Korna
+text	play	html	46,645,312,688	24.0	11.06	inside	Fareyi sürükle ya da okları kullan. Ateş kendiliğinden.
+text	play	html	562,207,718,257	55.5	3.14	inside	1. bölüm
+text	play	html	601,263,679,285	24.0	16.44	inside	Sahil Yolu
+screen	play	drawn
+shot	play	prototypes/dort-serit/evidence/play.png
+responds	changed	4

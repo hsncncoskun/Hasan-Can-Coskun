@@ -53,7 +53,7 @@ function parcaciklar(dt, kay) {
 const FIG = [], kacan = []; const EN = 38, kacKisi = n => Math.min(EN, n <= 12 ? n : Math.round(12 + (n - 12) ** .6));
 const yuva = (i, n) => { const s = kis(Math.ceil(Math.sqrt(n * .6)), 1, 5), r = Math.floor(i / s), k = r === Math.floor((n - 1) / s) ? (n - 1) % s + 1 : s, c = i % s; return [(c - (k - 1) / 2) * .5 + (r % 2 && k === s && s > 1 ? .12 : 0), r * .62]; };
 /** silahın elde durduğu yer: [x, y, z, büyüklük] */
-const EL = { percin: [.05, .8, .34, 1], pompali: [.05, .8, .32, 1], makineli: [.05, .72, .34, 1], roket: [.13, 1.1, .14, 1], kaynak: [.05, .8, .34, 1] };
+const EL = { percin: [-.13, .87, .4, 1.15], pompali: [-.13, .96, .42, 1.2], makineli: [-.13, .9, .42, 1.15], roket: [-.2, 1.26, .12, 1.05], kaynak: [-.13, .88, .42, 1.15] };
 function isci(x, y, z, i, evre, silah, geri, dy, uzak, k = 1, parla = 0, kos = 1) {
   const u = uzak ? '~' : '', b = Math.abs(Math.cos(evre)) * .06 * kos; yer(M1, x, y + b, z, -.07 * kos - geri * .06, PI + dy, Math.sin(evre) * .03 * kos, k); koy('isci' + u, M1, BEYAZ, 0, parla, 0, [evre, geri * -.16, geri * -.16, .62 * kos]);
   if (silah) { const e = EL[silah]; koy('sil_' + silah + u, M3.copy(M1).multiply(yer(M2, e[0], e[1] + geri * .03, e[2] - geri * .1, -.03 - geri * .05, 0, 0, e[3])), BEYAZ, 0, parla); }
@@ -154,6 +154,6 @@ export function dunya(o, B, yol, dt, { kosu = 1, bosta = 0 } = {}) {
   if (o) { ekip(o, dt, kosu); kacanlar(dt, kay); for (const d of o.dus) dusman(d, o.n); tabelalar(o); mermiler(o); patron(o, dt); uyarilar(o); kamyonCiz(o); canlar(); hasarlar(dt, kay); } parcaciklar(dt, kay);
 }
 /** hiçbir oyun yokken: giriş ve garaj sahnesi */
-export function vitrin(x, z, silah, n, dt, don = 0) { for (let i = 0; i < n; i++) { const a = (i - (n - 1) / 2) * 1.15; isci(x + a, 0, z + Math.abs(a) * .35, i, t * .8 + i, silah, Math.max(0, Math.sin(t * 1.4 + i)) * .06, don - PI + a * -.12, 0, 1, 0, .0); isi(P_.golge, x + a, .03, z + Math.abs(a) * .35, 1.3, 1.1, 0, 0, 0, .5, 1, 0, 1); } }
+export function vitrin(x, z, silah, n, dt, don = 0) { for (let i = 0; i < n; i++) { const a = (i - (n - 1) / 2) * 1.15; isci(x + a, 0, z + Math.abs(a) * .35, i, t * .8 + i, silah[i], Math.max(0, Math.sin(t * 1.4 + i)) * .06, don - PI + a * -.12, 0, 1, 0, .0); isi(P_.golge, x + a, .03, z + Math.abs(a) * .35, 1.3, 1.1, 0, 0, 0, .5, 1, 0, 1); } }
 export function sekil(L, yerlestir) { L.forEach((k, i) => { const [x, z] = yerlestir(i); k.ciz(x, z); }); }
 export { dusman as dusmanCiz, patron as patronCiz, isci as isciCiz, hasarlar };

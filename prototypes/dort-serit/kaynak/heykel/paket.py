@@ -82,6 +82,7 @@ def yaz():
     P = 3 * 900000; n = -(-len(H) // P)
     for i in range(n): open(f'{OYUN}/varlik{i + 1}.js', 'w').write('// PROTOTYPE - NOT FOR PRODUCTION\n(globalThis.VARLIK ||= [])[%d] = "%s";\n' % (i, base64.b64encode(H[i * P:i * P + P]).decode()))
     import re; h = open(OYUN + '/index.html').read(); open(OYUN + '/index.html', 'w').write(re.sub(r'<!-- varlik -->.*?<!-- /varlik -->', lambda _: '<!-- varlik -->' + ''.join(f'<script src="varlik{i + 1}.js"></script>' for i in range(n)) + '<!-- /varlik -->', h, flags=re.S))
+    h = open(OYUN + '/sw.js').read(); open(OYUN + '/sw.js', 'w').write(re.sub(r'/\*n\*/\d+/\*n\*/', f'/*n*/{n}/*n*/', h))
     print('paket', round(len(H) / 1e6, 2), 'MB', n, 'parça', len(B), 'kayıt')
 if __name__ == '__main__':
     for a in sys.argv[2:]: (zemin if a.startswith('z_') else gok if a.startswith('g_') else hazirla)(a)

@@ -52,6 +52,7 @@ let isabetS = 0, sonIsa = 0; function olay(e) {
 let sonSom = 0, sonSomT = 0;
 // ---- kamera: dört şerit hep görünür
 const kam = { x: 0, y: 12, z: 16, hx: 0, hy: 1, hz: -7, gir: 1 };
+const SURU = [['teneke', -2.1, 7], ['varil', 1.9, 8.5], ['dolap', -.4, 10.5], ['lastik', 3.9, 11], ['tup', -3.9, 11.5], ['camasirci', 2.6, 14], ['taksi', -2.6, 17], ['teneke', .6, 7.8], ['varil', -5, 16], ['dolap', 5, 17]];   // başlıktaki sürü
 function kameraKur(dt, ani) {
   const a = kamera.aspect, tan = Math.tan(kamera.fov * Math.PI / 360), dik = a < 1, oyun = scene === 'play' || scene === 'pause' || scene === 'son'; let d, hx, hy, hz, eg, yaw = 0;
   if (oyun) { eg = dik ? .47 : .36; d = Math.max(dik ? 15.5 : 15, 5.0 / (tan * a) + 3); hz = dik ? -d * .33 : -7.5; hx = (o?.x || 0) * .3; hy = .8; if (o?.patron && o.patron.f !== 'olu') { d += 1.5; hz -= 1.5; } }
@@ -107,7 +108,7 @@ const guncelle = {
 function step() { if (bas('KeyM')) { kayit.ses = kayit.muzik = kayit.ses ? 0 : 1; sakla(); ses.duzey(); } if (scene !== 'pause') t += STEP; guncelle[scene](STEP); hit.clear(); if (scene !== 'figures' && scene !== 'pause') kameraKur(STEP); }
 let sonCiz = ''; function drawFrame(dt = STEP) {
   if (scene === 'figures') return sekiller(); if (scene === 'pause' && sonCiz === 'pause') return; sonCiz = scene; const g = scene === 'pause' ? 0 : dt * (scene === 'play' ? ag : 1);
-  if (o) S.dunya(o, bolge, o.yol, g, { kosu: o.faz === 'yuru' ? o.hizK : o.faz === 'kazandi' ? .8 : 0 }); else { S.dunya(null, bolge, 40, g); S.hasarlar(g, 0); S.vitrin(0, 0, 'percin', 3, g, scene === 'garaj' ? Math.PI + Math.sin(t * .3) * .5 : Math.PI + .1); const A = M0; koy('kamyon', yer(A, 2.5, 0, -4.6, 0, -.5, 0, 1)); koy('sandik', yer(A, -2.9, 0, -2.2, 0, .5)); koy('koni', yer(A, 2.1, 0, .6)); koy('koni', yer(A, -2.3, 0, .3)); } ciz();
+  if (o) S.dunya(o, bolge, o.yol, g, { kosu: o.faz === 'yuru' ? o.hizK : o.faz === 'kazandi' ? .8 : 0 }); else { S.dunya(null, bolge, 40, g); S.hasarlar(g, 0); if (scene === 'garaj') S.vitrin(0, 0, 'percin', 3, g, Math.sin(t * .3) * .5); else { S.vitrin(0, .4, 'percin', 3, g, Math.PI + .1); for (const [i, [a, x, z]] of SURU.entries()) S.dusmanCiz({ x, z, fz: i * 1.7, yas: t * .5, vur: 0, buz: 0, yan: 0, at: 0, r: DUS[a].r, kapi: 0, can: 1, id: 's' + i, t: a }); } const A = M0; if (scene === 'garaj') koy('kamyon', yer(A, 3.1, 0, -5, 0, -.5, 0, 1)); koy('sandik', yer(A, -2.9, 0, -2.2, 0, .5)); koy('koni', yer(A, 2.1, 0, .6)); koy('koni', yer(A, -2.3, 0, .3)); } ciz();
 } const M0 = yeni();
 // ---- bütün düşmanlar ve patronlar yan yana
 function sekiller() {

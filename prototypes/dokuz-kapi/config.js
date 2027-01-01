@@ -125,6 +125,8 @@
   dalga_bolum: a(.22, 0, .6, .02),      // bölüm başına bütçe artışı
   sinav_sure: a(32, 15, 90, 1),        // "dayan" sınavı, sn
   olay_sans: a(.34, 0, 1, .02),        // kapılardan birinin karşılaşma olma olasılığı
+  muska_sans: a(.05, 0, 1, .01),       // Çerçi'nin rafında muska çıkma ihtimali (ölümden döndürür, aşırı nadir)
+  muska_fiyat: a(300, 50, 900, 10),    // muskanın taban akçe fiyatı, diyarla artar
   konak_can: a(.35, 0, 1, .05),        // konaktaki ateşin yenilediği can oranı
   bey_can: a(.4, 0, 1, .05),           // bey yenilince yenilenen can oranı
   // ---- ödül ----

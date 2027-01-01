@@ -35,7 +35,7 @@ export const ARMAGAN = {
 };
 /** Takım: aynı tanrıdan 2 ve 4 armağan */
 export const TAKIM = {
-  ulgen: ['Yıldırım hasarın %25 artar.', 'Yıldırımın yakındaki bir düşmana daha sıçrar.'], odana: ['Ateş hasarın %25 artar.', 'Ateşinin değdiği her düşman yanmaya başlar.'], yelana: ['%10 hızlı koşarsın.', 'Kaçındıktan sonraki iki saniye %25 fazla vurursun.'], umay: ['En yüksek canın 15 artar.', 'Bu inişte bir kez ölümden dönersin.'],
+  ulgen: ['Yıldırım hasarın %25 artar.', 'Yıldırımın yakındaki bir düşmana daha sıçrar.'], odana: ['Ateş hasarın %25 artar.', 'Ateşinin değdiği her düşman yanmaya başlar.'], yelana: ['%10 hızlı koşarsın.', 'Kaçındıktan sonraki iki saniye %25 fazla vurursun.'], umay: ['En yüksek canın 15 artar.', 'Temizlediğin her kapıda canının %5\'i yenilenir.'],
   kizagan: ['Bütün hasarın %8 artar.', 'Zincirin 10 vuruşu geçince %20 fazla vurursun.'], ayaz: ['Üşütmen iki kat uzun sürer.', 'Donan düşman çözülürken patlar: 30 hasar.'], yerana: ['Aldığın hasar %8 azalır.', 'Bir düşman sersemleyince çevresinden taş dikenler çıkar: 28 hasar.'],
 };
 /** Birleşik güç: iki tanrıdan da armağanı olana çıkar */
@@ -56,7 +56,7 @@ export function kartlar(tanri, kadim, say = tune.kart) {
   const d = Object.keys(BIRLESIK).filter(i => !G.armagan[i] && BIRLESIK[i][0].includes(tanri) && BIRLESIK[i][0].every(t => takim(t) > 0)); if (d.length && rng() < tune.birlesik) l[Math.floor(rng() * l.length)] = (id => ({ tur: 'birlesik', id, ad: BIRLESIK[id][1], kat: 3, yeni: { k: 1, sev: 1 }, tanri }))(d[Math.floor(rng() * d.length)]); return l;
 }
 export function armaganAl(c) {
-  const o = G.o, u2 = takim('umay'); if (cagriMi(c.id)) { for (const id in G.armagan) if (cagriMi(id) && id !== c.id) delete G.armagan[id]; o.cg = tune.cagri; c.ilk = 1; } G.armagan[c.id] = { ...c.yeni, kat: c.kat }; const e = o.maxC; o.maxC = maxCan(); if (o.maxC !== e) o.can = Math.min(o.maxC, Math.max(1, o.can + o.maxC - e)); if (c.id === 'cifte') o.atHak = atHakki(); if (u2 < 4 && takim('umay') >= 4 && !G.umayHak) { G.umayHak = 1; G.yenidenHak++; }
+  const o = G.o; if (cagriMi(c.id)) { for (const id in G.armagan) if (cagriMi(id) && id !== c.id) delete G.armagan[id]; o.cg = tune.cagri; c.ilk = 1; } G.armagan[c.id] = { ...c.yeni, kat: c.kat }; const e = o.maxC; o.maxC = maxCan(); if (o.maxC !== e) o.can = Math.min(o.maxC, Math.max(1, o.can + o.maxC - e)); if (c.id === 'cifte') o.atHak = atHakki();
 }
 export const damgalar = () => SILAH[G.o.silah].damga.filter(d => !damga(d[0])).map(d => ({ tur: 'damga', id: d[0], ad: d[1], soz: d[2], tip: d[3] }));
 /** Kapının üstündeki ödül: tanrı, can, damga, kut, öz, akçe */
@@ -68,6 +68,6 @@ export const odulBilgi = o => o.t === 'bey' ? { ad: { tepegoz: 'Tepegöz', yelbe
 // ---- Ulukayın'ın dalları: kalıcı güç ----
 export const DAL = {
   kok: ['Derin Kök', 'En yüksek canın 12 artar.', [15, 25, 40, 60, 90, 130, 180, 240]], govde: ['Sert Gövde', 'Hasarın %6 artar.', [15, 25, 40, 60, 90, 130, 180, 240]], dal: ['Ağır Dal', 'Düşmanı %10 çabuk sersemletirsin.', [20, 45, 90, 150]], yaprak: ['Hafif Yaprak', 'Kaçınma %12 çabuk dolar.', [20, 45, 90, 150]],
-  halka: ['Yaş Halkası', 'Karşılama için biraz daha uzun zamanın olur.', [20, 40, 70, 120]], recine: ['Altın Reçine', 'Salınan can %15 fazla kut verir.', [25, 50, 90, 140]], tomurcuk: ['Yeniden Tomurcuk', 'Her inişte bir kez, ölünce ayağa kalkarsın.', [80, 180, 320]], tohum: ['Göğün Tohumu', 'İnişe bir armağanla başlarsın.', [70]], kismet: ['Kısmet Dalı', 'Kartları bir kez daha yeniden çekersin.', [30, 70, 130]],
+  halka: ['Yaş Halkası', 'Karşılama için biraz daha uzun zamanın olur.', [20, 40, 70, 120]], recine: ['Altın Reçine', 'Salınan can %15 fazla kut verir.', [25, 50, 90, 140]], tomurcuk: ['Yeniden Tomurcuk', 'Her inişte bir kez, ölünce ayağa kalkarsın. Ağacın en değerli dalı.', [1000]], tohum: ['Göğün Tohumu', 'İnişe bir armağanla başlarsın.', [70]], kismet: ['Kısmet Dalı', 'Kartları bir kez daha yeniden çekersin.', [30, 70, 130]],
   kese: ['Çerçi Kesesi', 'İnişe 20 akçeyle başlarsın, düşmanlar %10 fazla akçe bırakır.', [25, 50, 90, 140]], ates: ['Ocak Başı', 'Konaktaki ateş canının %10\'unu daha yeniler.', [30, 60, 100]], armagan: ['Göğün Gözü', 'Kadim armağanlar %4 daha sık çıkar.', [60, 120, 200]],
 };

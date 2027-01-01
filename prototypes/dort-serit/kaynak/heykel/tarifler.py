@@ -4,6 +4,12 @@ import numpy as np
 KIZIL, KOR, SARI, CAM = (0, .045, .7, .62), (.075, .05, .75, .8), (.145, .05, .72, .85), (.5, .07, .45, .6)
 ASAGI = {'kolUL': (.22, -1, .05), 'kolAL': (.1, -1, .22)}
 def kisi(kUL, kAL, kuc, bUL, bAL, buc, kalca, govde, bas, yari, **o): return dict(ek=dict(kalca=(0, kalca, 0), govde=(0, govde, 0), bas=(0, bas, 0), kolUL=kUL, kolAL=kAL, bacUL=bUL, bacAL=bAL), uc=dict(kolAL=kuc, bacAL=buc, bas=(0, 1, 0)), yari=yari, hedef=o.pop('hedef', ASAGI), **o)
+def _ag(n, **w): a = np.zeros((n, 5)); [a.__setitem__((slice(None), i), v) for i, v in ((int(k[1]), v) for k, v in w.items())]; return a
+def kepce_kol(v):   # ön kol: sağ kol, yandaki ikinci kepçe: sol kol
+    x, y, z = v.T; on = ((z > .175) & (y > -.02)) | ((y > .195) & (x < .24) & (z > .03)); yan = (x > .215) & (y > .1) & ~on
+    return _ag(len(v), k0=yan * 1., k1=on * 1.), [(.18, .2, 0), (.14, .13, .06)] + [(0, 0, 0)] * 4
+def orumcek_bacak(v):   # bacaklar iki takım hâlinde sırayla kalkar
+    x, y, z = v.T; k = np.clip((np.abs(x) - .1) / .05, 0, 1) * (y < .08); a = (x > 0) ^ (z < .12) ^ (z < -.05); return _ag(len(v), k2=k * a, k3=k * ~a), [(0, 0, 0)] * 2 + [(0, 0, .2)] * 4
 T = {
  'isci': kisi((.17, .77, 0), (.3, .66, 0), (.47, .54, 0), (.1, .47, 0), (.14, .28, 0), (.17, .02, .02), .5, .58, .84, dict(govde=.12, bas=.08, omuz=.05, kolU=.05, kolA=.05, bacU=.07, bacA=.07, kalca=.08), boy=1.5, sirt=1.45, ucgen=3600, doku=768, uzak=(1000, 320), met=.12, pur=.62, isik=1.12,
    hedef={'kolUL': (-.1, -.8, .6), 'kolAL': (-.62, .1, .8), 'kolUR': (.12, -.95, .25), 'kolAR': (.45, .12, .9)}),
@@ -15,7 +21,7 @@ T = {
  'taksi': kisi((.28, .82, 0), (.37, .64, 0), (.43, .38, 0), (.13, .5, 0), (.17, .34, 0), (.22, .03, .03), .5, .62, .9, dict(govde=.2, bas=.16, omuz=.06, kolU=.09, kolA=.09, bacU=.08, bacA=.09, kalca=.07), boy=4.2, ucgen=7000, doku=1024, uzak=(1800, 384), met=.25, pur=.42),
  'kral': kisi((.26, .78, 0), (.33, .6, 0), (.42, .38, 0), (.12, .44, 0), (.16, .28, 0), (.2, .03, .03), .48, .58, .84, dict(govde=.18, bas=.08, omuz=.07, kolU=.09, kolA=.1, bacU=.08, bacA=.1, kalca=.08), boy=6.0, ucgen=11000, doku=1024, uzak=0, isima=[KOR, KIZIL], met=.55, pur=.5, isik=1.25),
  'lastik': dict(don=180, boy=1.95, ucgen=3600, uzak=(1000, 320), isima=[KOR, KIZIL], met=.3, pur=.55, isik=1.15),
- 'kepce': dict(boy=4.9, ucgen=11000, doku=1024, uzak=0, isima=[KIZIL], met=.3, pur=.5, don=0), 'orumcek': dict(boy=4.6, ucgen=11000, doku=1024, uzak=0, isima=[KIZIL], met=.35, pur=.48), 'tir': dict(boy=4.6, ucgen=10000, doku=1024, uzak=0, isima=[(0, .03, .85, .8)], met=.4, pur=.35, isik=1.2), 'silindir': dict(boy=4.3, ucgen=10000, doku=1024, uzak=0, isima=[(0, .03, .85, .85)], met=.4, pur=.48, isik=1.1),
+ 'kepce': dict(boy=4.9, ucgen=11000, doku=1024, uzak=0, isima=[KIZIL], met=.3, pur=.5, don=28, agir=kepce_kol), 'orumcek': dict(agir=orumcek_bacak, isik=.82, boy=4.6, ucgen=11000, doku=1024, uzak=0, isima=[KIZIL], met=.35, pur=.48), 'tir': dict(boy=4.6, ucgen=10000, doku=1024, uzak=0, isima=[(0, .03, .85, .8)], met=.4, pur=.35, isik=1.2), 'silindir': dict(boy=4.3, ucgen=10000, doku=1024, uzak=0, isima=[(0, .03, .85, .85)], met=.4, pur=.48, isik=1.1),
  'kamyon': dict(boy=3.0, ucgen=7000, doku=1024, uzak=0, met=.25, pur=.42),
  'sandik': dict(boy=1.35, ucgen=1600, doku=512, uzak=(400, 256), isima=[KOR, SARI], met=.3, pur=.55), 'enkaz0': dict(boy=1.5, ucgen=3200, uzak=(900, 320), met=.35, pur=.5), 'enkaz1': dict(boy=1.9, ucgen=3000, uzak=(900, 320), met=.3, pur=.5),
  **{'sil_' + a: dict(boy=e, eksen=2, don=-90, orta=1, ucgen=1500, doku=384, uzak=(260, 192), met=.55, pur=.42, isima=i, kal=78) for a, e, i in (('percin', .95, []), ('pompali', .95, []), ('makineli', 1.05, []), ('roket', 1.25, []), ('kaynak', 1.0, [CAM]))},

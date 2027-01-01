@@ -79,7 +79,7 @@ function isiKur() {
     }` })); isiM.frustumCulled = false; isiM.renderOrder = 5; S.add(isiM);
 }
 // ---- sayılar: canlar ve düşen hasar. Rakamlar tek dokudan, hepsi tek çağrıda, her şeyin üstünde
-const HARF = '0123456789,BM−+×÷%! ', RN_ = 420, rP = new Float32Array(RN_ * 4), rQ = new Float32Array(RN_ * 4), rC = new Float32Array(RN_ * 4); let rkM, rkN = 0, rkEn = [], rkT;
+const HARF = '0123456789,BM−+×÷%. ', RN_ = 420, rP = new Float32Array(RN_ * 4), rQ = new Float32Array(RN_ * 4), rC = new Float32Array(RN_ * 4); let rkM, rkN = 0, rkEn = [], rkT;
 export function rakamHazir() { const c = rkT.image, x = c.getContext('2d'); x.clearRect(0, 0, 1024, 512); x.font = '900 104px Overpass, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; [...HARF].forEach((h, i) => { const X = (i % 8) * 128 + 64, Y = (i >> 3) * 160 + 84; rkEn[i] = h === ' ' ? .25 : x.measureText(h).width / 128; x.lineWidth = 24; x.strokeStyle = 'rgba(8,10,16,.95)'; x.strokeText(h, X, Y); x.fillStyle = '#fff'; x.fillText(h, X, Y); }); x.beginPath(); x.roundRect ? x.roundRect(4 * 128 + 6, 2 * 160 + 60, 116, 40, 12) : x.rect(4 * 128 + 6, 2 * 160 + 60, 116, 40); x.fillStyle = '#fff'; x.fill(); rkT.needsUpdate = true; }
 function rakamKur() {
   const c = document.createElement('canvas'); c.width = 1024; c.height = 512; rkT = new T.CanvasTexture(c); rkT.colorSpace = T.NoColorSpace; rkT.anisotropy = 4; rkT.flipY = false; rakamHazir(); const g = new T.InstancedBufferGeometry(), b = new T.PlaneGeometry(1, 1); g.setAttribute('position', b.attributes.position); g.setAttribute('uv', b.attributes.uv); g.setIndex(b.index); for (const [k, a] of [['aP', rP], ['aQ', rQ], ['aC', rC]]) g.setAttribute(k, new T.InstancedBufferAttribute(a, 4).setUsage(T.DynamicDrawUsage));

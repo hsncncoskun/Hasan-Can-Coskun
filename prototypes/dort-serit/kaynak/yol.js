@@ -17,7 +17,7 @@ export const SILAH = {
 export const GUC = { alev: 'Alev', buz: 'Buz', yildirim: 'Yıldırım', delici: 'Delici', hiz: 'Hızlı atış', kalkan: 'Kalkan' };
 export const BOLGE = ['sahil', 'bozkir', 'dag', 'sehir', 'hurda'], BPAT = Object.keys(PATRON), BOLUM = 25;
 export const guzel = v => { v = Math.round(v); const a = Math.abs(v); if (a < 20) return v; const k = a < 100 ? 5 : a < 1000 ? 10 : 10 ** (Math.floor(Math.log10(a)) - 1); return Math.round(v / k) * k; };
-export const yaz = n => { n = Math.round(n); return n < 10000 ? '' + n : n < 1e6 ? (n / 1e3).toFixed(n < 1e5 ? 1 : 0).replace('.', ',') + 'B' : (n / 1e6).toFixed(1).replace('.', ',') + 'M'; };
+export const yaz = n => { n = Math.round(n); return n < 10000 ? '' + n : n < 1e5 ? (n / 1e3 | 0) + '.' + String(n % 1000).padStart(3, '0') : n < 1e6 ? Math.round(n / 1e3) + 'B' : (n / 1e6).toFixed(1).replace('.', ',') + 'M'; };
 export const beklenenEkip = (b, t) => t.ekip + t.ekip_art * (b - 1), baski = (b, i, sat, t) => t.zorluk + t.zor_art * (b - 1) + .22 * i / sat;
 
 /** Bölümün planı: konumları ve değerleri beklenen ekibe (E) göre yazılır */
@@ -76,7 +76,7 @@ function dogur(o, e) {
   else if (e.k === 'engel') o.eng.push({ id: o.id++, x: orta(e.serit), z, can: Math.round(e.can * k), enc: Math.round(e.can * k), tip: e.serit % 2 });
   else if (e.k === 'sandik') o.san.push({ id: o.id++, x: orta(e.serit), z, can: Math.round(e.can * k), enc: Math.round(e.can * k), v: e.v });
   else if (e.k === 'kemer') o.kem.push({ id: o.id++, x: orta(e.serit), z }); else if (e.k === 'somun') o.som.push({ id: o.id++, x: e.x, z });
-  else if (e.k === 'patron') { o.patron = { t: e.t, x: 0, z: 46, hz: 24, can: guzel(e.can * k), enc: guzel(e.can * k), f: 'gel', ft: 0, E: Math.max(e.E, o.n * .8), D: e.E * k, g: e.g, sayac: 0, tab: 5, cag: 4, vur: 0, a: 0 }; o.olay.push({ t: 'patron', ad: e.t }); }
+  else if (e.k === 'patron') { o.patron = { t: e.t, x: 0, z: 46, hz: 17, can: guzel(e.can * k), enc: guzel(e.can * k), f: 'gel', ft: 0, E: Math.max(e.E, o.n * .8), D: e.E * k, g: e.g, sayac: 0, tab: 5, cag: 4, vur: 0, a: 0 }; o.olay.push({ t: 'patron', ad: e.t }); }
 }
 const tabela = (q, e, k) => { const s = { t: q.t, v: q.v, ilk: q.v, buyu: q.buyu || 0, vur: 0, bir: 0, E: e.E }; if (q.kilit) s.kilit = s.kilitE = Math.round(e.E * k * 5); if (q.yuz) { s.yuz = q.yuz; s.yi = 0; } return s; };
 export const yuzu = s => s.yuz ? s.yuz[s.yi] : s;
@@ -119,7 +119,7 @@ const uyar = (o, L, sure, tip, h = 1) => { o.uyari.push({ L, t: 0, sure, tip, h 
 function patronAdim(o, dt) {
   const p = o.patron, T = o.tune, hizli = p.can < p.enc * .5 ? .75 : 1, sr = serit(o.x); p.ft += dt; p.vur -= dt; p.a += dt; if (p.f === 'olu') { if (p.ft > 2.4) { o.patron = null; bitir(o); } return; }
   if (p.f === 'gel') { p.z += (p.hz - p.z) * dt * 1.4; if (p.ft > 2.2) { p.f = 'dolas'; p.ft = 0; } return; }
-  p.tab -= dt; if (p.tab <= 0) { p.tab = 8.5; const E = p.E, r = o.r, S = [null, null, null, null], a = r() * 4 | 0, c = (a + 1 + (r() * 3 | 0)) % 4, q = ['alev', 'hiz', 'kalkan', 'buz', 'yildirim', 'delici'][r() * 6 | 0]; S[a] = { t: '+', v: guzel(E * .16) }; S[c] = r() < .5 ? { t: 'g', v: q } : { t: '*', v: 1, buyu: 1 }; for (let i = 0; i < 4; i++) S[i] ||= r() < .6 ? { t: '+', v: -guzel(E * .25) } : null; o.satir.push({ id: o.id++, z: 20, E, yeni: 1, S: S.map(s => s && tabela(s, p, 1)) }); }
+  p.tab -= dt; if (p.tab <= 0) { p.tab = 8.5; const E = p.E, r = o.r, S = [null, null, null, null], a = r() * 4 | 0, c = (a + 1 + (r() * 3 | 0)) % 4, q = ['alev', 'hiz', 'kalkan', 'buz', 'yildirim', 'delici'][r() * 6 | 0]; S[a] = { t: '+', v: guzel(E * .16) }; S[c] = r() < .5 ? { t: 'g', v: q } : { t: '*', v: 1, buyu: 1 }; for (let i = 0; i < 4; i++) S[i] ||= r() < .6 ? { t: '+', v: -guzel(E * .25) } : null; o.satir.push({ id: o.id++, z: 15.5, E, yeni: 1, S: S.map(s => s && tabela(s, p, 1)) }); }
   p.cag -= dt; if (p.cag <= 0 && p.t !== 'tir') { p.cag = 6.5 * hizli; const q = o.r() * 4 | 0, t = p.t === 'silindir' ? 'tup' : o.r() < .7 ? 'teneke' : 'lastik', n = t === 'teneke' ? 3 : 2; for (let j = 0; j < n; j++) dusman(o, t, orta((q + (t === 'teneke' ? 0 : j * 2)) % 4) + (t === 'teneke' ? (j % 2 - .5) * .5 : 0), p.z - 1 + j * 1.8, p.D); }
   if (p.f === 'dolas') {
     const h = p.t === 'silindir' ? o.x * .5 : Math.sin(p.a * .55) * 2.9; p.x += (h - p.x) * dt * 1.3; if (p.t !== 'silindir') p.z += (p.hz - p.z) * dt * 2; else { p.z -= dt * 1.9 / hizli; if (p.z < 3) { kaybet(o, o.n * T.patron_vurus * 1.3, p.x, 'patron'); ol(o, 'ez', { x: p.x }); p.z = 17; } }
@@ -131,7 +131,7 @@ function patronAdim(o, dt) {
       else { const g = o.r() * 4 | 0; if (p.sayac % 3 === 0) uyar(o, [0, 1, 2, 3].filter(i => i !== g), sure + .45, 'kepce', 1.3); else if (p.sayac % 3 === 1) { uyar(o, [sr], sure, 'kepce'); uyar(o, [(sr + 1) % 4], sure + .55, 'kepce'); } else uyar(o, [sr, (sr + 2) % 4], sure, 'araba'); p.f = 'vur'; p.hed = orta(sr); }
     }
   } else if (p.f === 'vur') { if (!o.uyari.length && p.ft > .6) { p.f = 'dolas'; p.ft = 0; } }
-  else if (p.f === 'hazir') { p.x += (p.hed - p.x) * dt * 6; p.z += (38 - p.z) * dt * 3; if (p.ft > T.uyari + .25) { p.f = 'hucum'; p.ft = 0; ol(o, 'hucum', {}); } }
+  else if (p.f === 'hazir') { p.x += (p.hed - p.x) * dt * 6; p.z += (27 - p.z) * dt * 3; if (p.ft > T.uyari + .25) { p.f = 'hucum'; p.ft = 0; ol(o, 'hucum', {}); } }
   else if (p.f === 'hucum') { p.z -= dt * 34; if (p.z < -16) { p.z = 52; p.f = 'dolas'; p.ft = -1; p.x = 0; } }
 }
 function bitir(o) { if (o.sonsuz) { const b = o.plan.b + 2; o.tur = (o.tur || 0) + 1; o.plan = planla(b, o.tune, o.r, Math.max(o.plan.E * .5, o.n * .8), o.yol + 44); o.sira = 0; ol(o, 'tur', { k: o.tur }); } else { o.faz = 'kazandi'; o.yildiz = o.n >= o.plan.E * .8 ? 3 : o.n >= o.plan.E * .4 ? 2 : 1; o.somun += Math.round((10 + o.b * 2 + o.yildiz * 5) * o.tune.somun); ol(o, 'kazandi', {}); } }

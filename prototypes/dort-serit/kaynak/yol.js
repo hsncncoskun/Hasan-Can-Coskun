@@ -5,8 +5,8 @@ export const rastgele = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Mat
 /** Sayı hesabı: o.n hem ekibin gücü hem canı. Bir atış hedefin canından tam o.n düşürür, değen düşman kalan canı kadar götürür.
  *  can: beklenen gücün katı [en az, en çok], hiz: kendi yürüyüşü, r: yarı en, p: korna ve somun */
 export const DUS = {
-  teneke: { ad: 'Teneke', can: [.45, .95], hiz: 2.4, r: .58, p: 2, boy: 1.5 }, lastik: { ad: 'Lastik', can: [.5, .9], hiz: 8.5, r: .5, p: 3, boy: 1.6 }, varil: { ad: 'Varil', can: [2.1, 2.9], hiz: 1.7, r: .85, p: 6, boy: 2.1 },
-  dolap: { ad: 'Dolap', can: [1.2, 1.9], kapi: 1.5, hiz: 1.9, r: .85, p: 7, boy: 2.1 }, camasirci: { ad: 'Çamaşırcı', can: [2.2, 2.9], hiz: 1.2, r: .85, p: 8, boy: 2.3 }, tup: { ad: 'Tüp', can: [1.1, 1.8], hiz: 3.8, r: .58, p: 4, boy: 1.9 }, taksi: { ad: 'Taksi Dev', can: [6.5, 7.9], hiz: .9, r: 1.3, p: 24, boy: 3.9 }
+  teneke: { ad: 'Teneke', can: [.45, .95], hiz: 2.4, r: .58, p: 2, boy: 1.8 }, lastik: { ad: 'Lastik', can: [.5, .9], hiz: 8.5, r: .5, p: 3, boy: 1.95 }, varil: { ad: 'Varil', can: [2.1, 2.9], hiz: 1.7, r: .85, p: 6, boy: 2.45 },
+  dolap: { ad: 'Dolap', can: [1.2, 1.9], kapi: 1.5, hiz: 1.9, r: .85, p: 7, boy: 2.45 }, camasirci: { ad: 'Çamaşırcı', can: [2.2, 2.9], hiz: 1.2, r: .85, p: 8, boy: 2.7 }, tup: { ad: 'Tüp', can: [1.1, 1.8], hiz: 3.8, r: .58, p: 4, boy: 2.25 }, taksi: { ad: 'Taksi Dev', can: [6.5, 7.9], hiz: .9, r: 1.3, p: 24, boy: 4.2 }
 };
 export const PATRON = { kepce: { ad: 'Kepçe', r: 1.9 }, orumcek: { ad: 'Vinç Örümcek', r: 1.9 }, tir: { ad: 'Tır', r: 1.5 }, silindir: { ad: 'Silindir', r: 2.1 }, kral: { ad: 'Hurda Kral', r: 1.9 } };
 /** ara: iki atış arası sn, s: yan yana atış, yay: açılma, men: menzil payı, alan: patlama yarıçapı, del: delip geçme. Her atış tam güç vurur */

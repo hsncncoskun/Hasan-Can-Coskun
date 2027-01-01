@@ -22,6 +22,10 @@ def ayna(e):
     return e
 def bir(ad, t, H, uzak):
     h = {k: v.copy() if hasattr(v, 'copy') else v for k, v in H.items()}; t0 = time.time(); u, d = (t.get('uzak', (800, 256)) if uzak else (t.get('ucgen', 3000), t.get('doku', 768)))
+    if 'ek' in t and t.get('don'): a = np.deg2rad(t['don']); R = np.array([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]]); t = {**t, 'don': 0}; H = {**H}; [x.__setitem__(k, x[k] @ R.T) for x in (h, H) for k in ('v', 'n', 'gx') if k in x]   # önce yüzünü bize çevir
+    if t.get('sirt', 1):   # resimde görünmeyen yüz karanlık çıkar: aydınlık yüzün parlaklığına çek
+        from scipy.spatial import cKDTree; nz = h['n'][cKDTree(h['v']).query(h['gx'], workers=4)[1]][:, 2]; L = h['gc'].mean(-1); yz = [float(np.clip(L[q], 0, .75).mean()) for q in (nz > .45, nz < -.45)]; yn = 1 if yz[0] < yz[1] else -1; G = min(3.4, max(yz) / max(.01, min(yz)) * .92 * t.get('sirt', 1))
+        if G > 1.05: k = np.clip((nz * yn + .25) / .7, 0, 1); k = (k * k * (3 - 2 * k))[:, None]; h['gc'] = np.clip(h['gc'] * (1 + (G - 1) * k), 0, max(.9, 1e-3)).astype(np.float32); print(ad, 'sırt x', round(G, 2), 'ön' if yn > 0 else 'arka', flush=True)
     v, f, uv, n, rs, kb = isle(h, u, d); ham = rs; rs = netlestir(rs, t.get('net', .55), t.get('doy', 1.12)); rs = np.clip(rs * t.get('isik', 1.05), 0, 1) ** t.get('gama', .95); m = isima(ham, t.get('isima', []))
     if 'isi_yer' in t: m *= t['isi_yer'](v, uv, f, d) if callable(t['isi_yer']) else 1
     kb[..., 2] = m; o = dict(ad=ad + ('~' if uzak else ''), met=t.get('met', .3), pur=t.get('pur', .6), isi=t.get('isi', 2.6))

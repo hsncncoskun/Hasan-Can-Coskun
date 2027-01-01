@@ -55,6 +55,8 @@ def bir(ad, t, H, uzak):
     if pv: o.update(ag=np.clip(ag, 0, 1), pv=[((p - of) * s).round(4).tolist() for p in pv])
     print(o['ad'], 'köşe', len(V), 'üçgen', len(f), 'renk', len(o['r']) // 1024, 'kabartma', len(o['k']) // 1024, 'KB ölçü', np.ptp(V, 0).round(2), 'ışıma', round(float((m > .3).mean()) * 100, 1), '%', round(time.time() - t0), 'sn', flush=True); return o
 def hazirla(ad):
+    if ad == 'ev_sehir':
+        import kule; rs, m = kule.doku(); v, n, uv, f = kule.kule(); kb = np.stack([np.full_like(m, .5), np.full_like(m, .5), m], -1); print(ad, 'elle', len(v), len(f)); pickle.dump([dict(ad=ad + u, met=.1, pur=.55, isi=2.4, v=v, n=n, uv=uv, f=f, r=webp(kucult(rs, b) if b < 1024 else rs, 84), k=webp(kucult(kb, b // 2), 88, True)) for u, b in (('', 1024), ('~', 512))], open(f'{D}/hazir/{ad}.pkl', 'wb')); return
     t = T[ad]; H = yukle(f"{D}/h/{t.get('dosya', ad + '_1_a')}.npz"); pickle.dump([bir(ad, t, H, 0)] + ([bir(ad, t, H, 1)] if t.get('uzak', 1) else []), open(f'{D}/hazir/{ad}.pkl', 'wb'))
 # ---- dikişsiz zemin: kenarları karıştırır, ışık farkını düzler, kabartmayı parlaklıktan çıkarır
 def dikissiz(m, k=.1):

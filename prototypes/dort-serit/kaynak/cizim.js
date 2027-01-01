@@ -8,7 +8,7 @@ const ham = unzlibSync(paket), hb = new DataView(ham.buffer, ham.byteOffset).get
 /** gök üstü, ufuk (sis), güneş, güneş gücü, gök ışığı, yer ışığı, çevre gücü, yıldız, lamba, yansıma gücü, sis başı, sis sonu, ıslaklık, engebe, gölge tonu, ışık tonu */
 const HAVA = {
   sahil: ['#3b9be8', '#f2d9b4', '#ffe2b0', 3.9, '#bfe0ff', '#a98d62', 1.0, 0, 0, .8, 46, 104, .0, .55, '#e6eeff', '#fff6e6'], bozkir: ['#4f8fd0', '#f3b57a', '#ffcf8c', 4.0, '#d0daf0', '#b8823f', .9, 0, 0, .75, 44, 102, 0, 1.0, '#e8e4ff', '#fff2dc'],
-  dag: ['#4f86c8', '#c3d3e8', '#fff0dc', 3.3, '#c4dcff', '#8fa4c6', 1.15, 0, 0, .9, 38, 96, .12, 1, '#dfeaff', '#fffaf0'], sehir: ['#0b1036', '#4a3a86', '#9fb0ff', 1.5, '#6a78e0', '#4c3a80', 1.1, 1, 1, 1.0, 40, 100, 1, 0, '#dfe2ff', '#fff0fa'], hurda: ['#4a2a48', '#e0743c', '#ffa468', 3.1, '#c89ab0', '#8a4a38', .95, .1, .8, .8, 36, 96, .2, .8, '#f0e0ff', '#ffeeda']
+  dag: ['#4f86c8', '#c3d3e8', '#fff0dc', 3.3, '#c4dcff', '#8fa4c6', 1.15, 0, 0, .9, 38, 96, .12, 1, '#dfeaff', '#fffaf0'], sehir: ['#0b1036', '#4a3a86', '#9fb0ff', 1.5, '#6a78e0', '#4c3a80', 1.1, 1, 1, 1.0, 40, 100, 1, 0, '#dfe2ff', '#fff0fa'], hurda: ['#4a2a48', '#d98a5c', '#ffc093', 3.0, '#c89ab0', '#8a4a38', .95, .1, .8, .8, 36, 96, .2, .8, '#f0e0ff', '#ffeeda']
 }; for (const k in HAVA) HAVA[k] = HAVA[k].map(v => typeof v === 'string' ? new T.Color(v) : v);
 const c_ = () => ({ value: new T.Color() }), f_ = (v = 0) => ({ value: v });
 export const U = { uUst: c_(), uAlt: c_(), uRes: { value: new T.Vector2(1, 1) }, uYildiz: f_(), uLamba: f_(), uT: f_(), uGunes: c_(), uBuk: { value: new T.Vector2(0, .0009) }, uSis: { value: new T.Vector2(40, 90) }, uUfuk: f_(.7), uYol: f_(), uIslak: f_(), uEng: f_(.5), uSahil: f_(1) };

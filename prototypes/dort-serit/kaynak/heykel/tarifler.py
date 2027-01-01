@@ -30,6 +30,6 @@ T = {
  'palmiye': dict(boy=6.6, ucgen=3600, doku=512, uzak=(1000, 320), met=0, pur=.8, isik=1.15), 'cam': dict(boy=7.5, ucgen=3000, doku=512, uzak=(800, 320), met=0, pur=.9, isik=1.1), 'agac': dict(boy=4.8, ucgen=3000, doku=512, uzak=(800, 320), met=0, pur=.9, isik=1.1),
 }
 # zemin: ışık, doygunluk, kabartma gücü
-YER = {'z_asfalt': (1.0, .8, 2.6), 'z_sahil': (1.05, 1.05, 2.6), 'z_kum': (1.1, 1.0, 1.8), 'z_bozkir': (1.05, 1.05, 2.8), 'z_dag': (1.05, .95, 2.2), 'z_sehir': (.95, .9, 2.4), 'z_hurda': (1.05, 1.0, 3.0)}
+YER = {'z_asfalt': (1.0, .8, 2.6), 'z_sahil': (1.05, 1.05, 2.6), 'z_kum': (1.1, 1.0, 1.8), 'z_bozkir': (1.05, 1.05, 2.8), 'z_dag': (1.05, .95, 2.2), 'z_sehir': (.95, .9, 2.4), 'z_hurda': (1.02, .42, 3.0)}
 # gök: ufkun alttan oranı, ışık, doygunluk
 GOK = {'g_sahil': (.262, 1.1, .9, 1.06, 1.12, 1.0), 'g_bozkir': (.3, 1.0, 1.05), 'g_dag': (.2, 1.0, 1.05), 'g_sehir': (.3, 1.1, 1.05), 'g_hurda': (.27, 1.1, 1.05)}

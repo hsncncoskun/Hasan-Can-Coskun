@@ -7,10 +7,10 @@ def liste(on, ilceler=None, n=2):
     return [{'ad': f'{on} {i} {k} Eczanesi', 'ilce': i, 'adres': 'Adres', 'tel': ['03220000000'], 'konum': None}
             for i in (ilceler or g.HER_GUN) for k in range(n)]
 
-def yedek_html(gunler):
+def yedek_html(gunler, ne_zaman='akşamından'):
     s = '<ul><li data-date="2026-12-29"><a href="#">29 Aralık Salı</a></li></ul>'
     for gun, baslik, l in gunler:
-        s += f'<div class="active" data-date="{gun}">\n<h2 class="duty">{baslik} akşamından bir sonraki günün sabahına kadar nöbetçi eczaneler</h2><ul class="media-list">'
+        s += f'<div class="active" data-date="{gun}">\n<h2 class="duty">{baslik} {ne_zaman} bir sonraki günün sabahına kadar nöbetçi eczaneler</h2><ul class="media-list">'
         for e in l:
             s += (f'<li class="media"><div class="media-body"><h3><a  href="x.html">{e["ad"]} <span class="label label-info">{e["ilce"]}</span> \n</a>\n</h3>'
                   f'<span class="list-pharmacy-address"><i class="fa" aria-hidden="true"></i> <b>Aladağ</b> Hastanesi Civarı Ptt Yanı</span>'
@@ -29,6 +29,10 @@ class Yedek(unittest.TestCase):
         e = r['2026-12-30'][0]
         self.assertEqual((e['ad'], e['ilce'], e['adres'], e['tel'], e['konum']),
                          ('B Seyhan 0 Eczanesi', 'Seyhan', 'Aladağ Hastanesi Civarı PTT Yanı', ['05055963701'], None))
+    def test_tatil_ve_pazar_gununu_okur(self):
+        # Tatilde nöbet sabah başlar, başlık "1 Ocak Cuma sabahından bir sonraki günün sabahına kadar" olur
+        r = g.ayikla_yedek(yedek_html([('2027-01-01', '1 Ocak Cuma', A)], 'sabahından'))
+        self.assertEqual(sorted(r), ['2027-01-01'])
     def test_basligi_tarihiyle_uyusmayan_gunu_almaz(self):
         r = g.ayikla_yedek(yedek_html([('2026-12-29', '29 Aralık Salı', A), ('2026-12-30', '29 Aralık Salı', B)]))
         self.assertEqual(sorted(r), ['2026-12-29'])

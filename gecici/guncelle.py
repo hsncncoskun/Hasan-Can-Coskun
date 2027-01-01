@@ -53,7 +53,7 @@ def ayikla_yedek(t):
     gunler = {}
     bolumler = re.split(r'<div[^>]*\bdata-date="(\d{4}-\d\d-\d\d)"[^>]*>', t)
     for gun, govde in zip(bolumler[1::2], bolumler[2::2]):
-        m = re.search(r'<h2[^>]*>\s*(\d{1,2})\s+(\S+)\s+\S+\s+akşamından', govde)
+        m = re.search(r'<h2[^>]*>\s*(\d{1,2})\s+(\S+)\s+\S+\s+(?:akşamından|sabahından)', govde)
         d = date.fromisoformat(gun)
         if not m or (int(m[1]), kucuk(m[2])) != (d.day, AYLAR[d.month - 1]): continue
         liste = []

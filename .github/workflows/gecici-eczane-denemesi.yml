@@ -13,3 +13,12 @@ jobs:
       - run: cd gecici && python3 -m unittest test_guncelle 2>&1 | tail -3
       - name: Gerçek kaynaklarla dene
         run: python3 gecici/guncelle.py; echo "çıkış $?"; echo BASLA; cat gecici/veri.json; echo; echo BITTI
+      - name: Başlıklar
+        run: |
+          cd gecici && python3 - <<'P'
+          import guncelle as g, re
+          t = g.indir(g.YEDEK)
+          print([g.metin(x) for x in re.findall(r'<h2[^>]*>(.*?)</h2>', t, re.S)])
+          b = re.split(r'<div[^>]*\bdata-date="(\d{4}-\d\d-\d\d)"[^>]*>', t)
+          for d, x in zip(b[1::2], b[2::2]): print('GÜN', d, x.count('<h3'), sorted(set(re.findall(r'label-info">(.*?)</span>', x))))
+          P

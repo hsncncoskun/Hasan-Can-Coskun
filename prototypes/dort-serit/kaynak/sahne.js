@@ -1,6 +1,6 @@
 // PROTOTYPE - NOT FOR PRODUCTION
 // Sahne: kuralların (yol.js) anlık hâlini çizime çevirir; parçacıklar, patlamalar, yürüyüşler ve bölgelerin çevresi
-import { T, U, koy, yer, yeni, isi, P_, levha, gokyuzu, hava, suKoy, kamera, varMi, rakam, cubuk, yuk, aci } from './cizim.js';
+import { ekranda, T, U, koy, yer, yeni, isi, P_, levha, gokyuzu, hava, suKoy, kamera, varMi, rakam, cubuk, yuk, aci } from './cizim.js';
 import { DUS, PATRON, SILAH, orta, YARI, yuzu, tabelaYazi, yaz, rastgele, GUC } from './yol.js';
 import IKON from './ikon.js';
 const PI = Math.PI, rs = Math.random, kis = (v, a, b) => Math.max(a, Math.min(b, v)), M1 = yeni(), M2 = yeni(), M3 = yeni(), RN = new Map(), renk = c => { if (!RN.has(c)) RN.set(c, new T.Color(c)); return RN.get(c); }, BEYAZ = renk('#ffffff');
@@ -30,7 +30,7 @@ export function gor(o, e) {
     case 'yildirim': cizgi.push({ x: e.x, z: -e.z, x2: e.x2, z2: -e.z2, t: 0 }); break;
     case 'enkaz': patlat(X, Z, 2); sacil(X, .8, Z, 20, ['#3f8fb8', '#b8483a', '#2b2e33', '#c9d0d4'], 8, .28); break;
     case 'silah': parlat(P_.halka, X, .1, Z, 2, 1, .8, .2, .5, { bu: 1.4, yat: 1 }); sacil(X, .7, Z, 18, ['#c98a45', '#8f5c2a', '#ffc21a'], 7, .24); parlat(P_.parilti, X, 1, Z, 4, 1, .85, .3, .3); break;
-    case 'kayip': for (let i = 0; i < Math.min(7, e.k); i++) kacan.push({ x: o.x + (rs() - .5) * o.w * 1.4, z: .3 + rs() * .8, vx: (rs() - .5) * 9, vy: 4 + rs() * 3, vz: 2 + rs() * 3, y: .2, a: 0, w: (rs() - .5) * 14, t: 0, k: rs() * 3 | 0 }); aciT = 1; pufla(o.x, .6, .4, 5, { renk: '#b9a898', s: .22 }); sarsil(.2 + Math.min(.4, e.k / (o.n + e.k + 1))); break;
+    case 'kayip': for (let i = 0; i < Math.min(5, e.k) && kacan.length < 12; i++) kacan.push({ x: o.x + (rs() - .5) * o.w * 1.4, z: .3 + rs() * .8, vx: (rs() - .5) * 9, vy: 4 + rs() * 3, vz: 2 + rs() * 3, y: .2, a: 0, w: (rs() - .5) * 14, t: 0, k: rs() * 3 | 0 }); aciT = 1; pufla(o.x, .6, .4, 5, { renk: '#b9a898', s: .22 }); sarsil(.2 + Math.min(.4, e.k / (o.n + e.k + 1))); break;
     case 'kalkan': parlat(P_.halka, o.x, 1, 1, 4, .6, 1.6, 2.2, .5, { bu: .6, guc: 1.4 }); parlat(P_.parilti, o.x, 1, 1, 5, .3, .9, 1.4, .35); break;
     case 'tabela': { const r = e.iyi > 0 ? [.4, 1.9, .7] : e.iyi < 0 ? [1.9, .35, .2] : [.7, .7, .7]; parlat(P_.halka, o.x, .08, .6, 3, ...r, .55, { bu: 1.2, yat: 1 }); parlat(P_.parilti, o.x, 1, .5, 5, ...r, .35); if (e.iyi > 0) for (let i = 0; i < 14; i++) parlat(P_.parilti, o.x + (rs() - .5) * 2.2, .3, rs() * 3, .5, ...r, .5 + rs() * .5, { vy: 3 + rs() * 3 }); break; }
     case 'guc': parlat(P_.halka, o.x, .08, .6, 3, 1, .85, .25, .6, { bu: 1.4, yat: 1 }); for (let i = 0; i < 22; i++) parlat(P_.parilti, o.x + (rs() - .5) * 2.2, .2, rs() * 3, .6, 1, .8, .3, .5 + rs() * .6, { vy: 3 + rs() * 4 }); break;
@@ -66,10 +66,16 @@ function ekip(o, dt, kosu) {
   if (o.kalkan > 0) { const r = o.w * 2 + 2; isi(P_.cember, o.x, .05, o.w * 1.1, r, r + o.w * 1.6, .4, 1.3, 1.7, .6 + .12 * Math.sin(t * 5), 0, 0, 1); }
   for (const [g, c] of [['alev', [2, .8, .15]], ['buz', [.5, 1.4, 1.8]], ['yildirim', [.9, .9, 2]]]) if (o.guc[g] && rs() < .3) parlat(P_.parilti, o.x + (rs() - .5) * o.w * 2, .4 + rs(), rs() * 2, .5, ...c, .5, { vy: 2, kay: 0 });
 }
-function kacanlar(dt, kay) { for (let i = kacan.length; i--;) { const c = kacan[i]; c.t += dt; if (c.t > .9) { kacan.splice(i, 1); continue; } c.vy -= 17 * dt; c.x += c.vx * dt; c.y = Math.max(0, c.y + c.vy * dt); c.z += c.vz * dt + kay * .5; c.a += c.w * dt; const s = 1 - Math.max(0, c.t - .6) / .3; yer(M1, c.x, c.y + .4, c.z, c.a, 0, c.a * .5, s); koy('isci~', M3.copy(M1).multiply(yer(M2, 0, -.6, 0)), BEYAZ, 0, .15, 0, [c.a, -1, -1, 1]); } }
+function kacanlar(dt, kay) { for (let i = kacan.length; i--;) { const c = kacan[i]; c.t += dt; if (c.t > .9) { kacan.splice(i, 1); continue; } c.vy -= 17 * dt; c.x += c.vx * dt; c.y = Math.max(0, c.y + c.vy * dt); c.z += c.vz * dt + kay * .5; c.a += c.w * dt; const s = 1 - Math.max(0, c.t - .6) / .3; yer(M1, c.x, c.y + .4, c.z, c.a, 0, c.a * .5, s); koy('isci~', M3.copy(M1).multiply(yer(M2, 0, -.6, 0)), BEYAZ, 0, 0, 0, [c.a, -1, -1, 1]); } }
 // ---- düşmanlar
 /** can yazısı: bir atışta gidecekse yeşil, çok canlıysa kırmızıya döner */
-function canYaz(id, can, x, y, z, n, boy = .62, cub = 0) {
+const canL = []; const canYaz = (...a) => { canL.push(a); };
+/** yazılar yakından uzağa konur; üst üste binen yukarı kayar, üç denemede yer bulamayan yazılmaz */
+function canlar() {
+  canL.sort((a, b) => b[4] - a[4]); const kutu = [], tg = Math.tan(kamera.fov * Math.PI / 360) * 2; for (const a of canL) { const [id, can, x, y, z, , boy = .62, cub] = a, u = Math.hypot(kamera.position.z - z, kamera.position.y), h = boy * (u / 20) ** .6 / (u * tg), en = h * (.3 + .29 * yaz(can).length) / kamera.aspect; let Y = y, ol = id === 'p'; for (let d = 0; d < 4 && !ol; d++) { const [ex, ey] = ekranda(x, Y, z); if (!kutu.some(k => Math.abs(k[0] - ex) < (k[2] + en) * .92 && Math.abs(k[1] - ey) < (k[3] + h) * .4)) { kutu.push([ex, ey, en, h]); ol = true; } else Y += boy * (u / 20) ** .6 * .55; } if (ol) canCiz(id, can, x, Y, z, a[5], boy, cub || 0); }
+  canL.length = 0;
+}
+function canCiz(id, can, x, y, z, n, boy = .62, cub = 0) {
   const v = sarsK.get(id) || 0, uz = (Math.hypot(kamera.position.z - z, kamera.position.y) / 20) ** .6, q = can / Math.max(1, n), c = q <= 1 ? [.62, 1, .4] : q <= 3 ? [1, 1, 1] : q <= 8 ? [1, .86, .42] : [1, .6, .45], s = boy * uz * (1 + v * 2.2); rakam(yaz(can), x, y, z, s, ...(v > .12 ? [1, .42, .3] : c)); if (cub) cubuk(x, y, z, s, 2, cub, ...(q <= 1 ? [.45, 1, .3] : [1, .35, .25]));
 }
 function dusman(d, n = 1e9) {
@@ -145,7 +151,7 @@ function cevre(B, yol, dt) {
 const AG = renk('#f0d890'), SOG = renk('#dfe9ff'), TN = Array.from({ length: 8 }, (_, i) => new T.Color().setScalar(.7 + i * .09)), MV = ['#ffffff', '#c9d4ff', '#ffd9c4'].map(renk);
 export function dunya(o, B, yol, dt, { kosu = 1, bosta = 0 } = {}) {
   t += dt; U.uT.value = t; U.uBuk.value.x = Math.sin(yol * .011) * .00075; U.uBuk.value.y = .0009; aciT = Math.max(0, aciT - dt * 2.2); aci(aciT * aciT * .55); sars *= Math.exp(-dt * 6.5); cevre(B, yol, dt); const kay = (dunya.yol === undefined ? 0 : kis(yol - dunya.yol, 0, 2)); dunya.yol = yol;
-  if (o) { ekip(o, dt, kosu); kacanlar(dt, kay); for (const d of o.dus) dusman(d, o.n); tabelalar(o); mermiler(o); patron(o, dt); uyarilar(o); kamyonCiz(o); hasarlar(dt, kay); } parcaciklar(dt, kay);
+  if (o) { ekip(o, dt, kosu); kacanlar(dt, kay); for (const d of o.dus) dusman(d, o.n); tabelalar(o); mermiler(o); patron(o, dt); uyarilar(o); kamyonCiz(o); canlar(); hasarlar(dt, kay); } parcaciklar(dt, kay);
 }
 /** hiçbir oyun yokken: giriş ve garaj sahnesi */
 export function vitrin(x, z, silah, n, dt, don = 0) { for (let i = 0; i < n; i++) { const a = (i - (n - 1) / 2) * 1.15; isci(x + a, 0, z + Math.abs(a) * .35, i, t * .8 + i, silah, Math.max(0, Math.sin(t * 1.4 + i)) * .06, don - PI + a * -.12, 0, 1, 0, .0); isi(P_.golge, x + a, .03, z + Math.abs(a) * .35, 1.3, 1.1, 0, 0, 0, .5, 1, 0, 1); } }

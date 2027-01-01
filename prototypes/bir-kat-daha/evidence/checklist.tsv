@@ -1,0 +1,22 @@
+F1	pass	evidence/play.png	Sallanan ev, dokununca iner; ışık sütunu iniş yerini gösterir
+F2	pass	ana.js:68	Çatının iki yarısı iner, saçak olur
+F3	pass	evidence/figures.png	Sekiz ev ayrı biçimde
+F4	pass	kule.js:18	Ağırlık merkezi taşınca üstü yıkılır; ekranda görüldü
+F5	pass	kule.js:59	Zincir puanı ve 5 tam oturuşta can
+F6	pass	kule.js:62	10. katta meydan indi, ekranda görüldü
+F7	pass	cizim.js:10	21, 33, 46. kat çekimlerinde gün, akşam, gece ayrı
+F8	pass	ana.js:128	Kulenin tamamı ve rekor göründü
+L1	pass	evidence/play.png	Sıcak maket görünümü, sekiz ayrı ev, sarı vinç, katla değişen ışık
+L2	pass	brief.md:25	Referans verilmedi
+L3	pass	evidence/play.png	Çapraz, yukarıdan, kuleyle yükselen kamera
+M1	pass	evidence/play.png	Açılışta arsa ve sallanan ilk ev
+M2	pass	cizim.js:72	Işık sütunu iniş yerinde
+M3	pass	ana.js:37	İniş ve toz ekranda görüldü
+M4	pass	ana.js:68	Saçaklar ekranda görüldü
+M5	pass	ana.js:50	Yazı ekranda görüldü; çanın çaldığı koddan, nasıl duyulduğu dinlenmedi
+M6	not_assessed	-	Oyuncunun hızına bağlı; 8. katta çatıların üstüne çıktığı görüldü
+C1	not_assessed	config.js	Kolaylık hissi ancak oynayınca belli olur
+C2	pass	kule.js:32	iki_yon 6, salinti_kat 12, ruzgar_kat 20
+C3	pass	kule.js:43	Dokunarak üç can bitirildi, bitiş ekranı geldi
+C4	pass	kule.js:51	Üstü yıkıldı, bir baret gitti
+C5	pass	kule.js:10	10. katta indi, altı yıkılmaz

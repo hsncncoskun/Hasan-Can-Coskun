@@ -1,0 +1,82 @@
+# Where each file in assets/ and vendor/ came from, one entry per file. The field names are the
+# provenance record's, so the entries carry over when the game grows.
+# - path: assets/hit.wav      # relative to this game's folder
+#   origin: ai                # ai | bought | cc0 | you | outsourced | template | plugin | licensed | code | unknown
+#   tool: "what made or fetched it: the generator, or the script for code"
+#   model: "the model ID, when a model made it or an AI wrote its code"
+#   source: {vendor: "who made or sold it", product: "its name", url: "where from"}   # a download
+#   licence: {id: CC0-1.0}    # a download: the SPDX id where one exists
+#   date: 2026-01-31
+#   ships: true               # false for a file only the build uses
+#   placeholder: true         # until it is replaced; leave the line out otherwise
+
+- path: ses/gun.mp3
+  origin: ai
+  tool: "ACE-Step 1.5 turbo, kaynak/muzik_isle.py"
+  licence: {id: MIT}
+  date: 2027-01-01
+  ships: true
+
+- path: ses/bulut.mp3
+  origin: ai
+  tool: "ACE-Step 1.5 turbo, kaynak/muzik_isle.py"
+  licence: {id: MIT}
+  date: 2027-01-01
+  ships: true
+
+- path: ses/gece.mp3
+  origin: ai
+  tool: "ACE-Step 1.5 turbo, kaynak/muzik_isle.py"
+  licence: {id: MIT}
+  date: 2027-01-01
+  ships: true
+
+- path: gorsel/titan-latin.woff2
+  origin: licensed
+  tool: "npm @fontsource/titan-one"
+  source: {vendor: "Rodrigo Fuenzalida", product: "Titan One", url: "https://www.npmjs.com/package/@fontsource/titan-one"}
+  licence: {id: OFL-1.1}
+  date: 2027-01-01
+  ships: true
+
+- path: gorsel/titan-latin-ext.woff2
+  origin: licensed
+  tool: "npm @fontsource/titan-one"
+  source: {vendor: "Rodrigo Fuenzalida", product: "Titan One", url: "https://www.npmjs.com/package/@fontsource/titan-one"}
+  licence: {id: OFL-1.1}
+  date: 2027-01-01
+  ships: true
+
+- path: gorsel/figtree-latin.woff2
+  origin: licensed
+  tool: "npm @fontsource-variable/figtree"
+  source: {vendor: "Erik Kennedy", product: "Figtree", url: "https://www.npmjs.com/package/@fontsource-variable/figtree"}
+  licence: {id: OFL-1.1}
+  date: 2027-01-01
+  ships: true
+
+- path: gorsel/figtree-latin-ext.woff2
+  origin: licensed
+  tool: "npm @fontsource-variable/figtree"
+  source: {vendor: "Erik Kennedy", product: "Figtree", url: "https://www.npmjs.com/package/@fontsource-variable/figtree"}
+  licence: {id: OFL-1.1}
+  date: 2027-01-01
+  ships: true
+
+- path: gorsel/ikon-180.png
+  origin: code
+  tool: "oyunun kendi ekranından"
+  date: 2027-01-01
+  ships: true
+
+- path: gorsel/ikon-512.png
+  origin: code
+  tool: "oyunun kendi ekranından"
+  date: 2027-01-01
+  ships: true
+
+- path: oyun.js
+  origin: code
+  tool: "kaynak/yap.sh: modeller kaynak/evler.py (Blender), sesler kaynak/ses/karistir.py (freesound CC0, kaynak/ses/KAYNAKLAR.tsv), three.js 0.188 (MIT)"
+  date: 2027-01-01
+  ships: true

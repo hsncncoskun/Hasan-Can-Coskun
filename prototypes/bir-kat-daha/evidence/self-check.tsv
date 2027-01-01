@@ -1,0 +1,48 @@
+time	2027-01-01 10:50:38
+keep	lines	0	pinned	0
+briefword	3d	shown	evidence/play.png
+checklist	L1	unlisted	-	Look: sıcak, oyuncak maketi gibi 3D; yumuşak kenarlı, ayrıntılı sekiz ayrı ev (cumbalı, yayla, sahil, bakkal, apartman, taş, ince ev, sera); kiremit kırmızısı çatı, kireç beyazı ve ahşap duvar, sarı vinç; ışık katla birlikte öğleden gün batımına, geceye döner. Her şey çizilmiş ya da modellenmiş, emoji yok. *(guessed)*	
+checklist	L2	unlisted	-	References: yok, kullanıcı ad vermedi.	
+checklist	L3	unlisted	-	View: 3D · Camera: dik telefonda çapraz ve biraz yukarıdan bakan, kuleyle yükselen kamera *(guessed)*	
+checklist	F1	unlisted	-	Vinçle sallanan evi tek dokunuşla bırakma, ineceği yeri gösteren iz	
+checklist	F2	unlisted	-	Üstüne ev inince açılıp saçak olan çatı	
+checklist	F3	unlisted	-	Siluet, boy, en ve ağırlığı ayrı sekiz ev	
+checklist	F4	unlisted	-	Gerçek ağırlık merkezine göre yatan, sallanan ve yıkılan kule	
+checklist	F5	unlisted	-	Tam oturan evde puan zinciri; art arda beş tam oturuş bir can geri verir	
+checklist	F6	unlisted	-	Her 10 katta geniş meydan	
+checklist	F7	unlisted	-	Mahalleden uzaya değişen gökyüzü: kuşlar, bulutlar, balonlar, uçak, yıldızlar	
+checklist	F8	unlisted	-	Oyun sonunda kulenin tamamını gösteren kamera, kat ve puan rekoru	
+checklist	M1	unlisted	-	Oyun mahallede, boş arsanın üstünde sallanan ilk evle açılır.	
+checklist	M2	unlisted	-	Arsadaki ışıklı iz evin nereye ineceğini gösterir.	
+checklist	M3	unlisted	-	Oyuncu dokunur, ev iner, toz kalkar.	
+checklist	M4	unlisted	-	İkinci ev inerken alttaki çatı ikiye açılıp saçak olur.	
+checklist	M5	unlisted	-	Ortasına tam denk gelen ev yerine oturur, çan çalar ve "Tam oturdu" yazar.	
+checklist	M6	unlisted	-	İlk dakikanın sonunda kule mahallenin çatılarını aşar.	
+checklist	M7	unlisted	-	*(guessed)*	
+checklist	C1	unlisted	-	İlk beş ev kolaydır.	
+checklist	C2	unlisted	-	6. evden sonra vinç iki yönde sırayla sallanır ve hızlanır, 12. evden sonra kule de sallanır, 20. evden sonra rüzgâr inen evi iter.	
+checklist	C3	unlisted	-	Düşen ev bir can götürür, üç can biter bitmez oyun biter.	
+checklist	C4	unlisted	-	Ağırlık merkezi bir evin dışına taşarsa üstü yıkılır ve bir can gider.	
+checklist	C5	unlisted	-	Her 10 katta bir inen geniş meydan altını sağlama alır.	
+checklist	C6	unlisted	-	*(guessed)*	
+webgl	ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+browser	HeadlessChrome/159.0.0.0
+console	play	759	Access to manifest at 'file:///tmp/tmp.AS13B9fzBr/game/manifest.json' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-experimental-site-token-provider, chrome-extension, chrome-untrusted, data, http, https, isolated-ap...
+console	play	764	[.WebGL-0x352c01a65200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+scene	play	0	title
+saved	play	0	localstorage	bir-kat-daha
+scene	play	1	play
+measure	step-time	play	0.129	19.700	264
+lane	play	stop	4.4	877
+console	play	0	[.WebGL-0x352c01a65200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+console	play	0	[.WebGL-0x352c01a65200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+uncaught	play	0
+text	play	html	615,0,665,80	24.0	1.81	inside	0
+text	play	html	612,84,668,103	24.0	14.65	inside	12 puan
+text	play	html	1203,679,1251,697	22.5	14.65	inside	Rüzgâr
+text	play	html	540,549,740,591	24.0	13.64	inside	Güzel. Şimdi evi ortaya denk getir, kule dik kalsın.
+text	play	html	549,137,731,171	40.5	1.48	inside	Üstü yıkıldı
+text	play	html	607,181,673,200	24.0	14.65	inside	2 ev gitti
+screen	play	drawn
+shot	play	prototypes/bir-kat-daha/evidence/play.png
+responds	changed	76

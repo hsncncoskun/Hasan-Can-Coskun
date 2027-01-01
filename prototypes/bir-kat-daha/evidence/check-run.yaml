@@ -1,0 +1,130 @@
+# The one-shot's small check (check-run/1).
+# Written by one-shot-check.sh --record: the results are /prototype's reading of
+# evidence/self-check.tsv; never edited by hand.
+kind: check-run/1
+engine: web
+browser: "HeadlessChrome/159.0.0.0"
+time: "2027-01-01 10:50:38"
+checks:
+  - id: boots
+    result: pass
+    evidence:
+      - "evidence/self-check.tsv"
+  - id: shot
+    result: pass
+    evidence:
+      - "evidence/play.png"
+  - id: outlines
+    result: pass
+    evidence:
+      - "evidence/figures.png"
+  - id: brief-words
+    result: pass
+    evidence:
+      - "evidence/brief-words.tsv"
+  - id: emoji
+    result: pass
+    evidence:
+      - "evidence/self-check.tsv"
+  - id: nearest-game
+    result: pass
+    evidence:
+      - "evidence/nearest-game.txt"
+brief_checklist:
+  - id: L1
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Look: sıcak, oyuncak maketi gibi 3D; yumuşak kenarlı, ayrıntılı sekiz ayrı ev (cumbalı, yayla, sahil, bakkal, apartman, taş, ince ev, sera); kiremit kırmızısı çatı, kireç beyazı ve ahşap duvar, sarı vinç; ışık katla birlikte öğleden gün batımına, geceye döner. Her şey çizilmiş ya da modellenmiş, emoji yok. *(guessed)*"
+  - id: L2
+    result: pass
+    evidence: "brief.md:25"
+    item: "References: yok, kullanıcı ad vermedi."
+  - id: L3
+    result: pass
+    evidence: "evidence/play.png"
+    item: "View: 3D · Camera: dik telefonda çapraz ve biraz yukarıdan bakan, kuleyle yükselen kamera *(guessed)*"
+  - id: F1
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Vinçle sallanan evi tek dokunuşla bırakma, ineceği yeri gösteren iz"
+  - id: F2
+    result: pass
+    evidence: "ana.js:68"
+    item: "Üstüne ev inince açılıp saçak olan çatı"
+  - id: F3
+    result: pass
+    evidence: "evidence/figures.png"
+    item: "Siluet, boy, en ve ağırlığı ayrı sekiz ev"
+  - id: F4
+    result: pass
+    evidence: "kule.js:18"
+    item: "Gerçek ağırlık merkezine göre yatan, sallanan ve yıkılan kule"
+  - id: F5
+    result: pass
+    evidence: "kule.js:59"
+    item: "Tam oturan evde puan zinciri; art arda beş tam oturuş bir can geri verir"
+  - id: F6
+    result: pass
+    evidence: "kule.js:62"
+    item: "Her 10 katta geniş meydan"
+  - id: F7
+    result: pass
+    evidence: "cizim.js:10"
+    item: "Mahalleden uzaya değişen gökyüzü: kuşlar, bulutlar, balonlar, uçak, yıldızlar"
+  - id: F8
+    result: pass
+    evidence: "ana.js:128"
+    item: "Oyun sonunda kulenin tamamını gösteren kamera, kat ve puan rekoru"
+  - id: M1
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Oyun mahallede, boş arsanın üstünde sallanan ilk evle açılır."
+  - id: M2
+    result: pass
+    evidence: "cizim.js:72"
+    item: "Arsadaki ışıklı iz evin nereye ineceğini gösterir."
+  - id: M3
+    result: pass
+    evidence: "ana.js:37"
+    item: "Oyuncu dokunur, ev iner, toz kalkar."
+  - id: M4
+    result: pass
+    evidence: "ana.js:68"
+    item: "İkinci ev inerken alttaki çatı ikiye açılıp saçak olur."
+  - id: M5
+    result: pass
+    evidence: "ana.js:50"
+    item: "Ortasına tam denk gelen ev yerine oturur, çan çalar ve \"Tam oturdu\" yazar."
+  - id: M6
+    result: not_run
+    mark: not assessed
+    why: "Oyuncunun hızına bağlı; 8. katta çatıların üstüne çıktığı görüldü"
+    item: "İlk dakikanın sonunda kule mahallenin çatılarını aşar *(guessed)*."
+  - id: C1
+    result: not_run
+    mark: not assessed
+    why: "Kolaylık hissi ancak oynayınca belli olur"
+    evidence: "config.js"
+    item: "İlk beş ev kolaydır."
+  - id: C2
+    result: pass
+    evidence: "kule.js:32"
+    item: "6. evden sonra vinç iki yönde sırayla sallanır ve hızlanır, 12. evden sonra kule de sallanır, 20. evden sonra rüzgâr inen evi iter."
+  - id: C3
+    result: pass
+    evidence: "kule.js:43"
+    item: "Düşen ev bir can götürür, üç can biter bitmez oyun biter."
+  - id: C4
+    result: pass
+    evidence: "kule.js:51"
+    item: "Ağırlık merkezi bir evin dışına taşarsa üstü yıkılır ve bir can gider."
+  - id: C5
+    result: pass
+    evidence: "kule.js:10"
+    item: "Her 10 katta bir inen geniş meydan altını sağlama alır *(guessed)*."
+measures:
+  - id: step-time
+    value: 19.700
+    unit: ms
+    by: browser
+    detail: "mean 0.129 ms, slowest 19.700 ms, 264 steps"

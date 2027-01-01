@@ -1,0 +1,10 @@
+PROTOTYPE - NOT FOR PRODUCTION
+Bir Kat Daha, kullanılan parçalar
+
+three.js 0.188: MIT, (c) 2010-2026 three.js authors
+fflate (three.js içinden): MIT, (c) Arjun Barrett
+Titan One: SIL Open Font License 1.1, (c) 2011 Rodrigo Fuenzalida, Reserved Font Name Titan
+Figtree: SIL Open Font License 1.1, (c) 2022 The Figtree Project Authors
+Ses kayıtları: freesound.org, hepsi CC0 1.0. Liste: kaynak/ses/KAYNAKLAR.tsv
+Müzik: ACE-Step 1.5 ile üretildi (model MIT)
+Modeller: kaynak/evler.py ile bu oyun için çizildi
